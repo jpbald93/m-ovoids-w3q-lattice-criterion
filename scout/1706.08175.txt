@@ -1,0 +1,3334 @@
+arXiv:1706.08175v3 [math.CO] 15 Dec 2018
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+Abstract. We compute the elementary divisors of the adjacency and Laplacian matrices
+of families of polar graphs. These graphs have as vertices the isotropic one-dimensional
+subspaces of finite vector spaces with respect to non-degenerate forms, with adjacency
+given by orthogonality.
+
+1. Introduction
+Let Γ = (Ṽ, Ẽ) be an undirected simple connected graph. Let A be the adjacency matrix
+of Γ with respect to some arbitrary ordering of Ṽ. Let D be the diagonal matrix with Dii
+being the degree of the ith vertex of Γ. Then L := D − A is called the Laplacian matrix
+of Γ. Multiplication by A and L are endomorphisms of ZṼ, the free Z module with Ṽ
+as a basis set. The cokernel of A is called the Smith group S (Γ) of Γ. The finite part
+of cokernel of L is called the critical group K(Γ) of Γ. As a consequence of Kirchhoff’s
+Matrix Tree Theorem, the order of K(Γ) is equal to the number of spanning trees of Γ (cf.
+[14]). The critical groups of various graphs arise in combinatorics in the context of chip
+firing games (cf. [1]), as the abelian sandpile group in statistical mechanics (cf. [6]), and
+also in arithmetic geometry. One may refer to [11] for a discussion on these connections.
+It is therefore of some interest to compute the Smith groups and critical groups of graphs.
+In this paper, we calculate the Smith groups and critical groups of families of polar
+graphs. These graphs are strongly regular graphs (SRGs) associated with finite classical
+polar spaces. Given a finite classical polar space P associated with a quadratic, symplectic
+or hermitian space V, the polar graph Γ(V) is the graph whose vertex set is the set P0
+of points of P (isotropic 1-dimensional subspaces of V) and whose adjacency is defined
+by orthogonality with respect to the underlying form. We have six infinite families of
+polar graphs arising from the six families of finite classical polar spaces. Throughout the
+paper the Smith and critical groups of Γ(V) will be denoted by S and K respectively. The
+computation of S and K is equivalent to finding the elementary divisors of A and L, so can
+be carried out one prime at a time. The group G(V) of form-preserving isomorphisms on
+V acts a group of automorphisms of Γ(V). We use properties of strongly regular graphs
+and modular representation theory of G(V) to compute S and K. This methodology is an
+extension of the methodologies used for other computations in the literature, as found in
+[2], [5], [12] and [7].
+Our results giving the elementary divisors of S and K for every polar graph are stated in
+§3. The structures of K and S depend on the relationship of primes to various combinatorial
+parameters of Γ(V) which we treat first in §2. Then in §3 the multiplicity of elementary
+divisors are given in twelve tables, corresponding to S and K for each of the six families
+of polar spaces.
+Key words and phrases. invariant factors, elementary divisors, Smith normal form, critical group, sandpile
+group, adjacency matrix, Laplacian, Polar graph.
+This work was partially supported by a grant from the Simons Foundation (#204181 to Peter Sin).
+1
+
+2
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+We now describe our approach in more detail. Let us consider a matrix X ∈ Mn×n (Z), a
+prime ℓ, and a positive integer a ∈ Z≥0 . By e0 we denote the ℓ-rank of X and for a , 0 let
+ea be the multiplicity of ℓa as an elementary divisor of the finite part of Zn /X (Zn ). Let Zℓ
+be the ring of ℓ-adic integers and Fℓ = Zℓ /ℓZℓ the field of ℓ-elements. In §4, we establish
+some general results on elementary divisors by relating them to the Zℓ -modules Ma := {y ∈
+Znℓ |Xy ∈ ℓa Znℓ } and the Fℓ -modules M a := (Ma + ℓZnℓ )/ℓZnℓ . By the structure theorem for
+finitely generated modules over a principal ideal domain, we have ea = dim(M a /M a+1 ).
+Suppose X is now either the adjacency matrix A or the Laplacian matrix L of Γ(V).
+As Γ(V) is a strongly regular graph, X has three distinct eigenvalues. When a prime ℓ
+divides at most two of the three eigenvalues, the reduction X ℓ of X modulo ℓ has nonzero eigenvalues. If ℓ divides all three eigenvalues, then X ℓ is nilpotent. The division into
+the nilpotent and non-nilpotent cases is an important one from a technical point of view,
+and is also reflected in structure of S and K. The nilpotence of X ℓ is characterized by a
+few arithmetic conditions together with the geometry on V. Table 13 of §5 encodes this
+characterization.
+The non-nilpotent case turns out to be much easier to handle than the nilpotent case;
+general properties of strongly regular graphs and elementary linear algebra suffice. In §6
+we compute the ℓ-elementary divisors of S and K when X ℓ is not nilpotent. In this case,
+we show that each Mi is either im(X ℓ − αI) or ker(X − αI) for some eigenvalue α of X.
+When X ℓ is nilpotent, we use more representation theory. As G(V) preserves adjacency,
+X may be viewed as a Zℓ G(V)-endomorphism of the Zℓ G(V)-permutation module Zℓ P0 ,
+and the modules M a introduced above are Fℓ G(V)-submodules of the Fℓ G(V)-permutation
+module Fℓ P0 . The action of G(V) on P0 has permutation rank 3. The submodule structure
+of the permutation module Fℓ P0 has been determined in [10], [9], [8], and [13] in crosscharacteristics, that is, when ℓ is not equal to the characteristic of the underlying field
+of the polar space. From the submodule structures determined in [10], [9], [8], and [13]
+it can be seen that the length of Fℓ P0 is at most 6. Thus we expect at most five distinct
+ℓ-elementary divisors for S and K. Using the information about submodules we locate
+the submodules M i in the submodule lattice and thereby determine the dimensions of the
+submodules M i . This detailed analysis, which forms the bulk of the paper, is carried out in
+§7 to §13. The identification of the submodules M i of Fℓ P0 is a further refinement of the
+detailed picture of the submodule structure of permutation modules for classical groups,
+and may be of independent interest.
+2. Definitions and Notation
+Definition 1. A strongly regular graph (SRG) with parameters (ṽ, k̃, λ̃, µ̃) is a k̃-regular
+graph on ṽ vertices such that:
+(1) Any two adjacent vertices have λ̃ neighbours;
+(2) Any two non-adjacent vertices have µ̃ neighbours.
+Let q = pt be a power of a prime, and let Fq , Fq2 be finite fields of order q, and q2 respectively. Let V be either a vector space over Fq endowed with a non-degenerate symplectic
+form, a quadratic form, or a vector space over Fq2 carrying a non-degenerate Hermitian
+form. By q̃, we denote the size of the underlying field associated with V. We note that
+q̃ = q2 in the Hermitian case and is q in the other cases.
+Let P0 be the set of all singular 1-spaces in V. Given two distinct v, u ∈ P0 , we say
+v ∼ u if and only if v and u are orthogonal. Let Γ(V) be the graph on P0 , whose adjacency
+is defined by the relation ∼. Based on the parity of dim(V) and the geometry on V, we
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+3
+
+classify Γ(V) into six families. We associate a parameter h ∈ {0, 12 , 1, 32 , 2} with each family.
+Another parameter associated with each family is the dimension of the maximal totally
+q̃z − 1
+isotropic subspace of V, denoted by z. The graph Γ(V) is a graph on (q̃z−1+h + 1)
+q̃ − 1
+vertices, where q̃ is the size of the underlying field. Any strongly regular Γ(V) is isomorphic
+to one of the following graphs.
+(1) When V = F2m
+q is a symplectic space (with m ≥ 2), we denote Γ(V) by Γ s (q, m). In
+this case h = 1, z = m, and Sp(2m, q) ≤ Aut(Γ s (q, m)).
+(2) When V = Fq2m+1 is an endowed with a non-degenerate quadratic form (with m ≥
+2), we denote Γ(V) by Γo (q, m). In this case h = 1, z = m, and O(2m, q) ≤
+Aut(Γo (q, m)).
+(3) When V = F2m
+q (with m ≥ 3) is endowed with a non-degenerate elliptic quadratic
+form, we denote Γ(V) by Γo− (q, m). In this case h = 2, z = m − 1, and O− (2m, q) ≤
+Aut(Γo− (q, m)).
+(4) When V = F2m
+q (with m ≥ 3) is endowed with a non-degenerate hyperbolic
+quadratic form, we denote Γ(V) by Γo+ (q, m). In this case h = 0, z = m, and
+O+ (2m, q) ≤ Aut(Γo+ (q, m)).
+(5) When V = F2m
+(with m ≥ 2) is endowed with a non-degenerate Hermitian quaq2
+dratic form, we denote Γ(V) by Γue (q, m). In this case h = 21 , z = m, and
+U(2m, q2) ≤ Aut(Γue (q, m)).
+(6) When V = Fq2m+1
+(with m ≥ 2) is endowed with a non-degenerate Hermitian
+2
+quadratic form, we denote Γ(V) by Γuo (q, m). In this case h = 23 , z = m, and
+U(2m + 1, q2 ) ≤ Aut(Γue (q, m)).
+From now on, we assume that Γ(V) is one of the six graphs described above. A polar
+graph is a graph of the form Γ(V). By G(V), we denote the group of form-preserving
+automorphisms of V. For example when Γ(V) = Γ s (q, m), we have
+hdi G(V) = Sp(2m, q).
+d
+We denote the number of j-dimensional subspaces of Fq , by j . By standard counting
+q
+hi
+Q j qd−i+1 −1
+.
+Note
+that
+q
+may
+be
+replaced
+by a variable z to
+arguments we have dj = i=1
+q−1
+q
+hd i
+Q j zd−i+1 −1
+define j := i=1 z−1 .
+z
+By standard arguments (cf. [3] §9.5), we can deduce the following result.
+Lemma 2. The graph Γ(V) is a strongly regular graph with parameters
+" #
+"
+#
+
+
+z
+z−1
+
+
+z−1+h
+z−2+h
++ 1)
+, k := q̃
+(q̃
++ 1),
+ v := (q̃
+
+1
+1
+q̃
+q̃
+
+ .
+"
+#
+
+
+z−2
+k
+
+2 z−3+h
+
++ 1)
+, µ :=
+ λ := (q̃ − 1) + q̃ (q̃
+q̃
+1 q̃
+
+Here q̃ = q2 when Γ(V) is either Γue (q, m) or Γuo (q, m); and q̃ = q in other cases.
+
+Given a matrix X ∈ Mn×m (Z), let Ab(X) be the finite part of Zn /X(Zm ). Now if we
+are given a prime ℓ and a positive integer a, by ea we denote the multiplicity of ℓa as an
+elementary divisor of the matrix X. Then e0 is the ℓ-rank of X and for a > 0, the multiplicity
+of ℓa as an elementary divisor of Ab(X) is ea , by the structure theorem for finitely generated
+abelian groups.
+Throughout the paper, the adjacency and Laplacian matrices of Γ(V) will be denoted by
+A and L. The Smith group of Γ(V) is Ab(A) and the critical group is Ab(L). Throughout
+the paper, S and K will denote the Smith and critical groups of Γ(V) respectively.
+
+4
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+It follows from the definition of strongly regular graphs (cf. [4] Theorem 8.1.2) that A
+satisfies A2 − (µ − λ)A + (µ − k)I = µJ. Here J is the matrix of all ones. By observing that
+P
+1 :=
+y is an eigenvector for A, corresponding to the eigenvalue k, we have (A − kI)(A2 −
+y∈P0
+
+(µ − λ)A + (µ − k)I) = 0. Using this relation, the following Lemma can be derived using
+elementary linear algebra.
+
+Lemma 3. Let A be an adjacency matrix of Γ(V), then L = kI − A is the Laplacian. Let r
+be the positive root of z2 − (µ − λ)z + (µ − k), and s the negative root. Let t = k − r, and
+u = k − s. Then the following hold.
+z−1
+z−2+h
+(1) We have
++ 1), h i
+hz−1i r = q̃ − 1, s = −(q̃
+z−1+h
+z−2+h
+t = 1 (q̃
++ 1), and u = (q̃
++ 1) 1z .
+q̃
+q̃
+(2) A has three eigenvalues, (k, r, s) with multiplicities (1, f, g). Where,
+q̃h (q̃z−2+h + 1)(q̃z − 1)
+q̃(q̃z−1+h + 1)(q̃z−1 − 1)
+f =
+,
+and
+g
+=
+.
+(q̃ − 1)(q̃h−1 + 1)
+(q̃ − 1)(q̃h−1 + 1)
+(3) L has eigenvalues (0, t, u) := (0, k − r, k − s) with multiplicities (1, f, g).
+(4) (z − k)(z − r)(z − s) is the minimal polynomial of A and (z)(z − t)(z − u) is the minimal
+polynomial of L.
+(5) (A − rI)(A − sI) = µJ.
+(6) (L − tI)(L − uI) = −µJ.
+(7) (z − kI)(z − rI) f (z − sI)g is the characteristic polynomial of A.
+(8) z(z − tI) f (z − uI)g is the characteristic polynomial of L.
+
+As A is a non-singular matrix, the order of the Smith group S = |det(A)| and thus,
+|S | = kr f sg . As a consequence of Kirchhoff’s Matrix Tree Theorem (cf. [14]), we have
+t f ug
+.
+|K| =
+v
+3. Main Results
+Our main results are presented in Theorems 4 and 5 below. A Polar graph as defined in
+the previous section is isomorphic to one of Γ s (q, m) (with m ≥ 2), Γo (q, m) (with m ≥ 2),
+Γo− (q, m) (with m ≥ 3), Γo+ (q, m) (with m ≥ 3), Γue (q, m) ( with m ≥ 2), and Γuo (q, m)
+(with m ≥ 2). Theorem 4 describes the Smith groups of polar graphs and Theorem 5 the
+critical groups. Corresponding to the six families of Polar graphs, the six tables following
+Theorem 4 (respectively Theorem 5) encode the multiplicities of elementary divisors of
+the Smith (resp. critical) groups of these families of graphs.
+Given a prime ℓ, the multiplicity ei of ℓi as an elementary divisor of A (respectively L)
+is given in terms of parameters defined in the first two rows of the Tables 1 to 6 (respectively Tables 7 to 12). The parameters x, f, g defined in the first rows of the tables are
+dimensions of certain G(V) representations. In particular, f and g are the multiplicities of
+the eigenvalues r and s (of A) respectively. The second rows define parameter a, d, w (respectively a, b, c, d in the case of L) as ℓ-adic valuations of certain divisors of eigenvalues
+k, r, s of A (respectively t, u of K). We note that vℓ (r) = a + w, vℓ (s) = d, vℓ (k) = a + d,
+vℓ (t) = a + c, and vℓ (u) = b + d.
+Example 1. The 4th and 5th rows of table 7 show that the 2-elementary divisors L when
+Γ(V) = Γ s (q, m) (with q odd)
+i) are 20 , 21 , 2d+1 , 2d+b+1 with multiplicities g + 1, f − g − 1, 1, and g − 1 respectively,
+when m is even;
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+5
+
+ii) and are 20 , 21 , 2a+c , 2a+c+1 with multiplicities g, 1, f − g − 1, and g respectively, when
+m is odd.
+Parameters a, b, c, d, f and g are as defined in the first two rows of table 7.
+Theorem 4. Let V be a either a vector space over Fq endowed with a non-degenerate
+symplectic form, quadratic form, or a vector space over Fq2 carrying a non-degenerate
+Hermitian form. Further assume dim(V) ≥ 4 when V is carrying a symplectic/Hermitian
+form, and dim(V) ≥ 5 when V is endowed with a non-degenerate quadratic form. Consider
+the graph Γ(V), its Smith group S and a prime ℓ | |S |. If ℓ = p, the ℓ-part of S is Z/q2 Z
+when Γ(V) is either Γue (q, m) orΓuo (q, m), and Z/qZ in other cases. If ℓ , p, the elementary
+divisors of S are as described in Tables 1, 2, 3, 4, 5, and 6. In these, δi j is 1 if i = j and 0
+otherwise.
+
+( f, g) :=
+
+
+
+q(qm −1)(qm−1 +1) q(qm +1)(qm−1 −1)
+,
+2(q−1)
+2(q−1)
+
+
+
+
+ h i
+), vℓ (qm−1 + 1), vℓ (q − 1)
+(a, d, w) := vℓ ( m−1
+1
+q
+
+Prime
+ℓ=2
+ℓ,2
+
+Arithmetic conditions
+m is even and q is odd
+m is odd and q is odd
+d=0
+a=w=0
+
+Non-zero divisor multiplicities
+e0 = g + 1, ew = f − g − 1, and ed+w = g + 1.
+e0 = g, ea = 1, ea+w = f − g − 1, and ea+w+1 = g + 1.
+e0 = g + δa,0 , ea = δw,0 ( f ) + 1 + δa,0 (g), and ea+w = f + δw,0 .
+e0 = f , and ed = g + 1.
+
+Table 1. Smith group of Γ s (q, m).
+
+See §6 (set h = 1 and z = m) and §8 for computation of the Smith group of Γ s (q, m).
+q2m − q2 q(qm −1)(qm−1 +1) q(qm +1)(qm−1 −1)
+,
+,
+2(q−1)
+2(q−1)
+q2 − 1
+
+hm−1i
+m−1
++ 1), vℓ (q − 1)
+(a, d, w) := vℓ ( 1 ), vℓ (q
+
+(x, f, g) :=
+
+!
+
+q
+
+Prime
+ℓ=2
+
+ℓ,2
+
+Arithmetic conditions
+m is even and q is odd
+m is odd and q is odd
+d=0
+a=w=0
+
+Non-zero divisor multiplicities
+e0 = x + 1, ed = g − x, ew = f − x − 1, and ed+w = x + 1.
+e0 = x, e1 = g − x + δa,1 , ea = 1 + δa,1 (g − x), ea+w = f − x − 1, and
+ea+w+1 = x + 1.
+e0 = g + δa,0 , ea = δw,0 ( f ) + 1 + δa,0 (g), and ea+w = f + δw,0 .
+e0 = f and ed = g + 1.
+
+Table 2. Smith group of Γo (q, m).
+
+See §6 (set h = 1 and z = m) and §9 for the computation of the Smith group of Γo (q, m).
+
+Prime
+ℓ=2
+ℓ,2
+
+ 2 m−1
+
+
+
+−1)(qm−1 +1) q(qm +1)(qm−2 −1)
+,
+2
+(q
+(q2 −1)
+
+ h i−1)
+m−2
+m−1
++ 1), vℓ (q − 1)
+(a, d, w) := vℓ ( 1 ), vℓ (q
+q
+
+( f, g) :=
+
+q (q
+
+Arithmetic conditions
+m is even and q odd.
+m is odd and q is odd.
+q + 1 ≡ 0 (mod ℓ) and m is even
+q . −1 (mod ℓ) and d = 0
+q . −1 (mod ℓ) and a = w = 0
+
+Non-zero divisor multiplicities
+e0 = g, ea = 1, ea+w = f − g − 1, and ea+d+w = g + 1.
+e0 = g + 1, ew = f − g − 1, ew+1 = g + 1.
+e0 = g, ea = f − g, and ea+d = g + 1
+e0 = g + δa,0 , ea = δw,0 ( f ) + 1 + δa,0 (g), and ea+w = f + δw,0 .
+e0 = f , and ed = g + 1.
+
+Table 3. Smith group of Γo− (q, m).
+
+6
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+See §6 (set h = 2 and z = m − 1) and §10 for computation of the Smith group of
+Γo− (q, m).
+
+Prime
+ℓ=2
+
+
+
+
+
+q(qm −1)(qm−2 +1) q2 (qm−1 +1)(qm−1 −1)
+,
+2
+(q2 −1)
+
+ h (q −1)
+i
+m−1
+m−2
++ 1), vℓ (q − 1)
+(a, d, w) := vℓ ( 1 ), vℓ (q
+q
+
+( f, g) :=
+
+Arithmetic conditions
+m is even and q odd.
+m is odd and q is odd.
+
+q + 1 ≡ 0 (mod ℓ) and m is odd
+ℓ,2
+q . −1 (mod ℓ) and d = 0
+q . −1 (mod ℓ) and a = w = 0
+
+Non-zero divisor multiplicities
+e0 = f , e1 = g + 1 − f , and ew+1 = f .
+e0 = f − 1, ed = g − f + 1 + δa,d , ea = δa,d (g − f + 1) + 1, and
+ea+w+d = f .
+e0 = f − 1, ea = 1 + δa,d (g − f + 1), ed = δa,d + (g − f + 1),
+and ea+b = f .
+e0 = g + δa,0 , ea = δw,0 ( f ) + 1 + δa,0 (g), and ea+w = f + δw,0 .
+e0 = f and ed = g + 1.
+
+Table 4. Smith group of Γo+ (q, m).
+
+See §6 (set h = 0 and z = m) and §11 for the computation of the Smith group of
+Γo+ (q, m).
+h i
+h i
+
+
+2m−1 + 1) 
+ 2m
+q2 m1 2 (q2m−3 + 1) q3 m−1
+
+1 q2 (q
+q
+ (q − 1)(q2m−1 + 1)
+
+,
+,
+(x, f, g) := 
+
+ (q2 − 1)(q − 1)
+q+1
+q−1
+
+ h i
+2m−3 + 1), v (q2 − 1)
+(a, d, w) := vℓ ( m−1
+ℓ
+2 ), vℓ (q
+1
+q
+
+Prime
+
+Arithmetic conditions
+ℓ ∤ m and ℓ ∤ m − 1
+
+ℓ |q+1
+ℓ |m−1
+
+ℓ ∤q+1
+
+ℓ|m
+d=0
+a=w=0
+
+Non-zero divisor multiplicities
+e0 = x + 1, ew = f − x − 1 + δw,d (g − x), ed = δw,d ( f − x − 1) + g − x,
+and ew+d = x + 1.
+e0 = x, ea = 1 + δa,d (g − x), ed = g − x + δa,d , ew+a = f − x − 1, and
+ew+a+d = x + 1.
+e0 = x + 1, ed = g − x, ew = f − x − 1, and ew+d = x + 1.
+e0 = g + δa,0 , ea = δw,0 ( f ) + 1 + δa,0 (g), and ea+w = f + δw,0 .
+e0 = f and ed = g + 1.
+
+Table 5. Smith group of Γue (q, m).
+
+See §6 (set h = 1/2 and z = m) and §12 for the computation of the Smith group of
+Γue (q, m).
+h i
+ 3 hmi
+
+2m−2 − 1) 
+ q 1 2 (q2m−1 + 1) q2 m−1
+
+1 q2 (q
+q
+
+
+( f, g) := 
+,
+
+
+q+1
+q−1
+
+ h i
+2m+1 + 1), v (q2 − 1)
+(a, d, w) := vℓ ( m−1
+ℓ
+2 ), vℓ (q
+1
+q
+
+Prime
+ℓ |q+1
+ℓ ∤q+1
+
+Arithmetic conditions
+ℓ∤m
+ℓ|m
+d=0
+a=w=0
+
+Non-zero divisor multiplicities
+e0 = g, ea = 1, ew+a = f − g − 1, and ew+a+d = g + 1.
+e0 = g + 1, ew = f − g − 1, and ew+d = g + 1.
+e0 = g + δa,0 , ea = δw,0 ( f ) + 1 + δa,0 (g), and ea+w = f + δw,0 .
+e0 = f and ed = g + 1.
+
+Table 6. Smith group of Γuo (q, m).
+
+See §6 (set h = 3/2 and z = m) and §13 for the computation of the Smith group of
+Γuo (q, m).
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+7
+
+Theorem 5. Let V be a either a vector space over Fq endowed with a non-degenerate
+symplectic form, quadratic form, or a vector space over Fq2 carrying a non-degenerate
+Hermitian form. Further assume dim(V) ≥ 4 when V is carrying a symplectic/Hermitian
+form, and dim(V) ≥ 5 when V is endowed with a non-degenerate quadratic form. Consider
+the graph Γ(V), its critical group K and a prime ℓ | |K|. The ℓ-elementary divisors of K are
+as described in Tables 7, 8, 9, 10, 11, and 12. In these, δi j is 1 if i = j and 0 otherwise.
+
+
+ m
+m
+m−1 −1)
+m−1 +1)
+, q(q +1)(q
+( f, g) := q(q −1)(q
+2(q−1)
+2(q−1)
+
+ h i
+h i
+), vℓ ( m1 ), vℓ (qm + 1), vℓ (qm−1 + 1)
+(a, b, c, d) := vℓ ( m−1
+1
+q
+
+Prime
+ℓ=2
+ℓ,2
+
+Arithmetic conditions
+m is even and q is odd
+m is odd and q is odd
+b=d=0
+a=c=0
+
+q
+
+Non-zero divisor multiplicities
+e0 = g + 1, e1 = f − g − 1, ed+1 = 1, and ed+b+1 = g − 1.
+e0 = g, ea = 1, ea+c = f − g − 1, and ea+c+1 = g.
+e0 = g+δa,0 , ea = δc,0 ( f −1)+1+δa,0 (g), and ea+c = f −1+δc,0 .
+e0 = f + δd,0 , ed = δb,0 (g) + 1 + δd,0 ( f ), and eb+d = g − 1 + δb,0
+
+Table 7. Critical group of Γ s (q, m).
+
+See §6 (set h = 1 and z = m) and §8 for computation of the critical group of Γs (q, m).
+!
+q2m − q2 q(qm −1)(qm−1 +1) q(qm +1)(qm−1 −1)
+(x, f, g) :=
+,
+,
+2(q−1)
+2(q−1)
+2
+
+ qh − i1
+h i
+), vℓ ( m1 ), vℓ (qm + 1), vℓ (qm−1 + 1)
+(a, b, c, d) := vℓ ( m−1
+1
+q
+
+Prime
+ℓ=2
+
+Arithmetic conditions
+m is even and q is odd
+m is odd and q is odd
+
+ℓ,2
+
+b=d=0
+a=c=0
+
+q
+
+Non-zero divisor multiplicities
+e0 = x+1, e1 = f −x−1, ed+1 = 1+δb,1 (g−x), eb+d = g−x+δb,1 ,
+and ed+b+1 = x − 1.
+e0 = x, e1 = g − x + δa,1 , ea = δa,1 (g − x) + 1, ea+c = f − x − 1,
+and ea+c+1 = x.
+e0 = g+δa,0 , ea = δc,0 ( f −1)+1+δa,0 (g), and ea+c = f −1+δc,0 .
+e0 = f + δd,0 , ed = δb,0 (g) + 1 + δd,0 ( f ), and eb+d = g − 1 + δb,0
+
+Table 8. Critical group of Γo (q, m).
+
+See §6 (set h = 1 and z = m) and §9 for the computation of the critical group of Γo (q, m).
+
+Prime
+ℓ=2
+
+ℓ,2
+
+
+ 2 m−1
+m
+m−2 −1)
+m−1 +1)
+, q(q +1)(q
+( f, g) := q (q (q−1)(q
+2 −1)
+2 −1)
+(q
+
+ h i
+hm−1i
+m
+m−1
++ 1)
+(a, b, c, d) := vℓ ( m−2
+1 q ), vℓ ( 1 q ), vℓ (q + 1), vℓ (q
+
+Arithmetic conditions
+m is even and q odd.
+m is odd and q is odd.
+q + 1 ≡ 0 (mod ℓ) and m is even
+q + 1 ≡ 0 (mod ℓ) and m is odd
+q . −1 (mod ℓ) and b = d = 0
+q . −1 (mod ℓ) and a = c = 0
+
+Non-zero divisor multiplicities
+e0 = g, ea = 1, ea+1 = f − g − 1, and ea+d+1 = g.
+e0 = g + 1, ec = f − g − 1, ec+1 = 1, and eb+c+1 = g − 1.
+e0 = g, ea = f − g, and ea+d = g
+e0 = g + 1, ec = f − g, and eb+c = g − 1
+e0 = g+δa,0 , ea = δc,0 ( f −1)+1+δa,0 (g), and ea+c = f −1+δc,0 .
+e0 = f + δd,0 , ed = δb,0 (g) + 1 + δd,0 ( f ), and eb+d = g − 1 + δb,0
+
+Table 9. Critical group of Γo− (q, m).
+
+See §6 (set h = 2 and z = m − 1) and §10 for computation of the critcal group of
+Γo− (q, m).
+
+8
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+
+ m
+2 m−1
+m−1 −1)
+m−2 +1)
+, q (q (q+1)(q
+( f, g) := q(q −1)(q
+2 −1)
+2 −1)
+(q
+
+ h i
+h i
+), vℓ ( m1 ), vℓ (qm−1 + 1), vℓ (qm−2 + 1)
+(a, b, c, d) := vℓ ( m−1
+1
+q
+
+q
+
+Prime
+ℓ=2
+
+Arithmetic conditions
+m is even and q odd.
+
+Non-zero divisor multiplicities
+e0 = f , ec+1 = δb,c (g − f + 1) + 1, eb+1 = g − f + 1 + δb,c , and
+eb+c+1 = f − 2.
+e0 = f − 1, ea = 1 + δa,d (g + 1 − f ), ed = g + 1 − f + δa,d , and
+ea+d+1 = f − 1.
+e0 = f − 1, ea = 1 + δa,d (g − f + 1), ed = δa,d + (g − f + 1) and
+ea+d = f − 1.
+e0 = f , ec = 1 + δb,c (g − f + 1), eb = g − f + 1 + δb,c , and
+eb+c = f − 2.
+e0 = g+δa,0 , ea = δc,0 ( f −1)+1+δa,0 (g), and ea+c = f −1+δc,0 .
+e0 = f + δd,0 , ed = δb,0 (g) + 1 + δd,0 ( f ), and eb+d = g − 1 + δb,0
+
+m is odd and q is odd.
+q + 1 ≡ 0 (mod ℓ) and m is odd
+ℓ,2
+
+q + 1 ≡ 0 (mod ℓ) and m is even
+q . −1 (mod ℓ) and b = d = 0
+q . −1 (mod ℓ) and a = c = 0
+
+Table 10. Critical group of Γo+ (q, m).
+
+See §6 (set h = 0 and z = m) and §11 for the computation of the critical group of
+Γo+ (q, m).
+h i
+h i
+
+
+2m−1 + 1) 
+ 2m
+q2 m1 q2 (q2m−3 + 1) q3 m−1
+
+1 q2 (q
+ (q − 1)(q2m−1 + 1)
+
+(x, f, g) := 
+,
+,
+
+ (q2 − 1)(q − 1)
+q+1
+q−1
+
+ h i
+h mi
+m−1
+(a, b, c, d) := vℓ ( 1 2 ), vℓ ( 1 2 ), vℓ (q2m−1 + 1), vℓ (q2m−3 + 1)
+q
+
+Prime
+
+Arithmetic conditions
+ℓ ∤ m and ℓ ∤ m − 1
+
+ℓ |q+1
+ℓ |m−1
+ℓ|m
+ℓ ∤q+1
+
+b=d=0
+a=c=0
+
+q
+
+Non-zero divisor multiplicities
+e0 = x + 1, ed = f − x − 1 + δc,d (g − x), ec = δc,d ( f − x − 1) + g − x, and
+ec+d = x.
+e0 = x, ea = 1 + δa,c (g − x), ec = δa,c + (g − x), ea+d = f − x − 1, and
+ec+d = x.
+e0 = x + 1, ed = f − x − 1, eb+d = g − x + δb,d , e2d = 1 + δb,d (g − x),
+and eb+2d = x − 1.
+e0 = g + δa,0 , ea = δc,0 ( f − 1) + 1 + δa,0 (g), and ea+c = f − 1 + δc,0 .
+e0 = f + δd,0 , ed = δb,0 (g) + 1 + δd,0 ( f ), and eb+d = g − 1 + δb,0
+
+Table 11. Critical group of Γue (q, m).
+
+See §6 (set h = 1/2 and z = m) and §12 for the computation of the critical group of
+Γue (q, m).
+h i
+ 3 hmi
+
+2m−2
+ q 1 2 (q2m−1 + 1) q2 m−1
+− 1) 
+1 q2 (q
+q
+
+
+( f, g) := 
+,
+
+
+q+1
+q−1
+
+ h i
+h
+i
+m
+2m−1 + 1), v (q2m+1 + 1)
+(a, b, c, d) := vℓ ( m−1
+ℓ
+2 ), vℓ ( 1 2 ), vℓ (q
+1
+q
+
+Prime
+ℓ |q+1
+ℓ ∤q+1
+
+Arithmetic conditions
+ℓ∤m
+ℓ|m
+b=d=0
+a=c=0
+
+q
+
+Non-zero divisor multiplicities
+e0 = g, ea = 1, ea+d = f − g − 1, and ea+c+d = g.
+e0 = g + 1, ed = f − g − 1, e2d = 1, eb+2d = g − 1
+e0 = g + δa,0 , ea = δc,0 ( f − 1) + 1 + δa,0 (g), and ea+c = f − 1 + δc,0 .
+e0 = f + δd,0 , ed = δb,0 (g) + 1 + δd,0 ( f ), and eb+d = g − 1 + δb,0
+
+Table 12. Critical group of Γuo (q, m).
+
+See §6 (set h = 3/2 and z = m) and §13 for the computation of the critical group of
+Γuo (q, m).
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+9
+
+Remark. We observe that the two families of polar graphs Γ s (q, m) and Γo (q, m) are SRGs
+with the same parameters but different Smith and critical groups. This is an example
+where Smith and critical groups are distinguishing invariants for two families of isospectral
+graphs.
+4. Smith normal form
+Let R be any PID and T : Rm → Rn be a linear transformation. By the structure theorem
+s
+for finitely generated modules over PIDs, we have {αi }i=1
+⊂ R \ {0} such that αi | αi+1 and
+coker(T )  Rn−s ⊕
+
+s
+M
+
+R/αi R.
+
+i=1
+
+By [T ] we denote the matrix representation of T with respect to standard bases. Then the
+above equation tells us that we can find P ∈ GL(Rn ), and Q ∈ GL(Rm ) such that
+#
+"
+0(s×n−s)
+Y
+,
+P[T ]Q =
+0(m−×s) 0(n−s×n−s)
+where Y = diag(α1 , . . . , α s ). The matrix P[T ]Q is called the Smith normal form of T .
+Let ℓ ∈ R be a prime dividing α s . Given j ∈ Z≥0 , we define e j (ℓ) := |{αi | vℓ (αi ) = j}|.
+Now e j (ℓ) is the multiplicities of ℓ j as an ℓ-elementary divisors of coker(T ). If R = Z, then
+e j (ℓ) is the multiplicity of ℓ j as an elementary divisor of the abelian group coker(T ).
+Let Rℓ be the ℓ-adic completion of R. We have
+M
+e j (ℓ)
+n−s
+Rnℓ /T (Rm
+⊕
+.
+Rℓ /ℓ j Rℓ
+ℓ )  Rℓ
+j>0
+
+j n
+Define M j (T ) := {z ∈ Rm
+ℓ | T (z) ∈ ℓ Rℓ }. For ease of notation, we denote M j (T ) by M j and
+e j (ℓ) by e j . We have Rm
+=
+M
+(T
+)
+⊃
+M1 (T ) ⊃ . . . ⊃ Mn (T ) ⊃ · · · .
+0
+ℓ
+m
+m
+Let F = Rℓ /ℓRℓ . If M ⊂ Rℓ is a submodule, define M = (M + ℓRm
+ℓ )/ℓRℓ . Then M is an
+F-vector space.
+The following Lemma follows from the structure theorem.
+
+Lemma 6. e j := dim(M j (T )/M j+1 (T )).
+So we have,
+dim(M j (T )) − dim(ker(T )) =
+
+X
+
+et .
+
+(1)
+
+t≥ j
+
+Following the notation in §2, given a matrix C ∈ Mn×m (Z), the finite part of Zn /C(Zm ) is
+denoted by Ab(C). The following lemma, which will be applied frequently, is Lemma 3.1
+of [7]. We include a short proof for the convenience of the reader.
+Lemma 7. Let C be an n × m integer matrix. Fix a prime ℓ and let d = vℓ (|Ab(C)|). Let
+Mi := Mi (C) be as defined above and ei := ei (ℓ) be the ℓ-elementary divisors of C. Suppose
+that we have two sequences of integers 0 < t1 < t2 . . . < t j and s1 > s2 . . . > s j > s j+1 =
+dim(ker(C)) satisfying the following conditions.
+(A) dim(Mti ) ≥ si , for all 1 ≤ i ≤ j.
+Pj
+(B) d = (si − si+1 )ti .
+i=1
+
+Then the following hold.
+(a) e0 = m − s1 .
+(b) eti = si − si+1 .
+
+10
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+(c) ea = 0 for a < {t1 . . . ti , . . . t j }.
+Proof. We have
+d=
+
+X
+i≥1
+
+
+
+
+
+j−1  X
+j−1 
+X
+X
+X
+ X
+
+ X 
+
+
+tk
+iei ≥
+iei  +
+iei ≥
+ei  + t j
+ei .
+k=1 tk ≤i<tk+1
+
+i≥t j
+
+k=1
+
+tk ≤i<tk+1
+
+(2)
+
+i≥t j
+
+Application of equation (1) given above the lemma yields
+
+
+
+j−1 
+j−1 
+X
+X
+ 
+
+ X  X
+tk
+ei  +t j
+ei =
+tk (dim(Mtk ) − dim(Mtk+1 )) +t j dim(Mt j ) − dim(ker(C)) .
+k=1
+
+tk ≤i<tk+1
+
+i≥t j
+
+k=1
+
+Now application of conditions (A) and (B) in the statement gives us
+
+j−1 
+j
+X
+
+
+ X
+tk (dim(Mtk ) − dim(Mtk+1 )) + t j dim(Mt j ) − dim(ker(C)) ≥
+(si − si+1 )ti = d. (3)
+k=1
+
+i=1
+
+So the inequalities (2) and (3) are in fact equations and thus the lemma follows.
+
+
+
+The following result is 12.8.4 of [4].
+Lemma 8. Let C be an n × n integer matrix with an integer eigenvalue φ with geometric multiplicity c. Fix a prime ℓ dividing both |Ab (C)| and φ, with vℓ (φ) = d. Then
+dim(Md (C)) ≥ c.
+Proof. Let Vφ be the eigenspace of Qnℓ . Then Vφ ∩ Znℓ is a pure Zℓ -submodule (Zℓ -direct
+summand) of Znℓ of rank c. It is clear that Vφ ∩ Znℓ ⊂ Md (C). As Vφ ∩ Znℓ is pure, we have
+Vφ ∩ Znℓ ⊂ Md (C).
+
+5. Nilpotence of A and K modulo ℓ.
+We recall from §2 that Γ(V) is an SRG with parameters (v, k, λ, µ) specified in Lemma 2.
+Following notations fixed in §2, A will denote the adjacency matrix of Γ(V) and L = kI − A
+will denote the Laplacian matrix. By J, we denote the all-one matrix of same size as A.
+We also recall from Lemma 3 that A has eigenvalues k, r, s, with multiplicities 1, f , and
+g respectively; and that L has eigenvalues 0, t = k − r, u = k − s, with multiplicities 1, f
+, and g respectively. The values of r, s, t, u, f , and g are specified in Lemma 3. We also
+t f ug
+.
+observed that |S | = kr f sg and that |K| =
+v
+r
+, we see that ℓ | |S | if and only if ℓ | q̃rs.
+Deducing from Lemma 3 that k = −q̃s
+q̃ − 1
+tu
+Since
+is an integer, we see that ℓ | |K| if and only if ℓ | tu. In the context of Lemma 8
+v
+and Lemma 7, it is useful to investigate the ℓ-adic valuations of eigenvalues r, s of A; and
+those of eigenvalues t and u of L.
+Given X ∈ Mn×n (Z), by X ℓ we denote the reduction of X modulo ℓ. The matrix X ℓ is
+nilpotent if and only if all eigenvalues of X are divisible by ℓ. Now the discussion in the
+above paragraph and enables us to make the following observations.
+1) Since the q̃ is coprime to both r and s, we see that Aℓ is nilpotent if and only if ℓ | r
+and ℓ | s.
+2) Lℓ is nilpotent if and only if ℓ | t and ℓ | u.
+The following Lemma completely classifies all the pairs (Γ(V), ℓ) for which Aℓ or Lℓ is
+nilpotent.
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+11
+
+Lemma 9. Consider the graph Γ(V) and let X be either the adjacency matrix or the Laplacian matrix of Γ(V). Let ℓ be a prime and X ℓ be the reduction of X (mod ℓ). Then conditions for nilpotence of X ℓ are encoded in Table 13.
+
+Γ(V)
+
+ℓ
+ℓ=2
+ℓ,2
+ℓ=2
+ℓ,2
+ℓ,2
+ℓ,2
+ℓ=2
+ℓ,2
+ℓ,2
+ℓ,2
+
+Γ s (q, m) or Γo (q, m)
+
+Γo− (q, m)
+
+Γo+ (q, m)
+
+Γue (q, m) or Γuo (q, m)
+
+ℓ
+
+Any polar graph
+
+ℓ=2
+
+Arithmetic conditions
+q is odd
+q is odd
+ℓ | q + 1 and m is even
+ℓ | q + 1 and m is odd
+ℓ ∤q+1
+q is odd
+ℓ | q + 1 and m is odd
+ℓ | q + 1 and m is even
+ℓ ∤q+1
+ℓ |q+1
+ℓ ∤q+1
+q is even
+
+Nilpotence of X ℓ
+True
+False
+True
+True
+True for Lℓ and False for Aℓ
+False
+True
+True
+True for Lℓ and False for Aℓ
+False
+True
+False
+False.
+
+Table 13. Conditions on ℓ.
+
+The proof follows by observing that X ℓ is nilpotent if and only if all three eigenvalues
+of X are divisible by ℓ.
+Finding ℓ-elementary divisors of S and K in the “non-nilpotent” cases is a bit easier.
+Lemma 3 gives us (A − rI)(A − sI) = µJ and (L − tI)(L − uI) = −µJ. In this case Lemma 8
+and the equations above help us construct two integer sequences satisfying the hypothesis
+of Lemma 7. We will do these computations in §6.
+In the “nilpotent” case, we use representation theory of G(V), the group of form preserving linear isomorphisms of V. Let us consider the case when ℓ is a “nilpotent” prime.
+We may treat A and L as elements of EndZℓ (Zℓ P0 ), where Zℓ P0 is the free Zℓ module with
+P0 (vertex set of Γ(V)) as a basis. The action on P0 by elements of the group G(V) preserves adjacency and thus commutes with the actions of A and L. This implies that the
+Fℓ P0 subspaces M i (A) and M i (L) constructed as in §4 are also Fℓ G(V)-submodules of the
+permutation module Fℓ P0 . The action of G(V) on P0 has permutation rank 3. The submodule structure of the permutation module Fℓ P0 has been determined in [10], [9], [8], and
+[13] in cross-characteristics, that is, when ℓ ∤ q̃. We use these results along with Lemma 7
+to finish our computations.
+6. When Aℓ and Lℓ are not nilpotent.
+In this section we deal with Γ(V) and a prime ℓ such that Aℓ and Lℓ are not nilpotent.
+Table 13 can be used to look up all possible pairs (V, ℓ) such that Aℓ (equivalently Lℓ ) are
+not nilpotent.
+6.1. Elementary divisors of S . The graph Γ(V) is one of Γ s (q, m), Γo (q, m), Γo− (q, m),
+Γ
+the notation in Lemma 3, we have r =
+o+ (q,
+hz−1
+i m), Γuo (q, m) and Γue (q, m). Following
+hz−1i
+z−2+h
+z−2+h
+(
+q̃
+−
+1),
+s
+=
+−(
+q̃
++
+1),
+µ
+=
+(
+q̃
++ 1), and k = q̃µ. Here q̃ = q2 for
+1 q̃
+1 q̃
+Γuo (q, m) and Γuo (q, m); and q̃ = q for other graphs.
+
+12
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+If ℓ | |S |, we saw in §5 that Aℓ is not nilpotent if and only if ℓ does not divide r and s
+simultaneously. Assume that ℓ does not divide r and s simultaneously, and that ℓ | |S |. As
+r
+|S | = kr f sg and k = q̃s
+, we see that ℓ divides exactly one of q̃, r, and s.
+q̃ − 1
+In this subsection, we identity Aℓ with A and
+hz−1iM i (A) with M i .
+6.1.0.1. Case 1: ℓ | r and ℓ ∤ sq̃. We set vℓ ( 1 ) = a and vℓ (q̃ − 1) = w. Then vℓ (s) = 0,
+q̃
+vℓ (k) = vℓ (µ) = a, vℓ (r) = a + w, and vℓ (|S |) = (a + w) f + a. As ℓ | r, one of a and w is
+necessarily non-zero.
+By Lemma 3, (z−k)(z−s)g (z−r) f is the characteristic equation of A. Reducing modulo ℓ,
+we see that z f (z − k)(z − s)g is the characteristic polynomial of A. By Lemma 3, we observe
+that minimal polynomial of L divides (z − k)(z − s)(z), and thus all the Jordan blocks of L
+associated with s have size 1. Therefore, the geometric multiplicity of s as an eigenvalue
+of A is g. We can now conclude that dim(im(A − sI)) = f + 1.
+Lemma 3 give us A(A − sI) = −r(A − sI) + µJ. Since a = vℓ (µ) ≤ vℓ (r), we see that
+im(A − sI) ⊂ M a . Thus dim(M a ) ≥ f + 1.
+As r is an eigenvalue of valuation a + w, Lemma 8 implies that dim(M a+w ) ≥ f .
+We apply Lemma 7 to conclude the following.
+(1) Assume that w = 0, then a , 0. As A is non-singular, ker(A) = {0}. Now by
+Lemma 7, setting j = 1, t1 = a, s1 = f + 1 ≤ dim(M a ), s2 = 0 = dim(ker(A)), we
+have ea = f + 1, e0 = g, and ei = 0 for all other i.
+(2) Assume a = 0, then w , 0. As A is non-singular, ker(A) = {0}. Now by Lemma 7,
+setting j = 1, t1 = w, s1 = f ≤ dim(M w ), s2 = 0, we have ew = f , e0 = g + 1 and
+ei = 0 for all other i.
+(3) Assume aw , 0. As A is non-singular, ker(A) = {0}. Now by Lemma 7, setting
+j = 2, t1 = a + w, t2 = w s1 = f + 1 ≤ dim(M w ), s2 = f ≤ dim(M w ), s3 = 0, we
+have ea+w = 1, ea = f, e0 = g, and ei = 0 for all other i.
+6.1.0.2. Case 2: ℓ | s and ℓ ∤ rq̃. Set vℓ (s) = d. As ℓ ∤ r, we have vℓ (r) = 0. Then
+vℓ (k) = vℓ (µ) = d, and vℓ (|S |) = dg + d.
+Lemma 3 gives us A(A − rI) = −s(A − rI) + µJ. This shows that im(A − rI) ⊂ M d .
+By Lemma 3, z(z − s)g (z − r) f is the characteristic polynomial of A. Reducing mod ℓ, we
+see that zg+1 (z − r) f is the characteristic polynomial of A. Also Lemma 3, we can deduce
+that z(z − r) is the minimal polynomial of A, and thus the geometric multiplicity of r as
+an eigenvalue of A is f . We can now conclude that dim(im(A − rI)) = g + 1. Therefore
+dim(M d ) ≥ g + 1. So by Lemma 7, setting j = 1, s1 = g + 1, s2 = 0, and t1 = d, we have
+ed = g + 1, e0 = f and ei = 0 for all other i.
+6.1.0.3. Case 3: ℓ | q̃ and ℓ ∤ rs. Set vℓ (q̃) = ǫ. Then vℓ (k) = vℓ (|S |) = a. As k is
+an eigenvalue of valuation ǫ, Lemma 8 shows that dim(M ǫ ) ≥ 1. Thus by Lemma 7, we
+deduce that eǫ = 1, e0 = f + g, and ei = 0 for all other i.
+6.2. Elementary divisors of K. The graph Γ(V) is one of Γ s (q, m), Γo (q, m), Γo− (q, m),
+Γ
+o+ (q,
+hz−1
+i m), Γuo (q, m) and
+hz−1Γiue (q, m). Following the notation
+h z iin Lemma 3,h ziwe have µ =
+z−2+h
+z−1+h
+z−2+h
+z−1+h
+(
+q̃
++
+1),
+t
+=
+(
+q̃
++
+1),
+u
+=
+(
+q̃
++
+1)
++ 1).
+1
+1
+1 . and v = 1 (q̃
+q̃
+
+q̃
+
+q̃
+
+q̃
+
+Here q̃ = q2 for Γuo (q, m) and Γuo (q, m); and q̃ = q for other graphs.
+If ℓ | |K|, we saw in 5 that Lℓ is not nilpotent if and only if ℓ does not divide t and u
+simultaneously. Assume that ℓ does not divide t and u simultaneously, and that ℓ | |K|. We
+recall that |K| = t f ug /v.
+In this subsection, we identity Lℓ with L and M i (L) with M i .
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+13
+
+h i
+6.2.0.1. Case 1: ℓ | t and ℓ ∤ u. In this case, vℓ (t) > 0 and vℓ (u) = 0. We set vℓ ( z−1
+)=a
+1
+q̃
+
+and vℓ ((q̃z−1+h + 1)) = c. Now, we have vℓ (t) = a + c, vℓ (µ) = a, and vℓ (v) = c. Since
+|K| = t f ug /v, we have vℓ (|K|) = (a + c) f − c. As L is a matrix of nullity 1, we have
+dim(ker(L)) = 1. As t is an eigenvalue of ℓ-valuation a + c and geometric multiplicity f .
+So Lemma 8 implies that dim(M a+c ) ≥ f .
+Lemma 3 gives us L(L − uI) = −t(L − uI) − µJ. So im(L − uI) ⊂ M a . Again by Lemma
+3, z(z − u)g (z − t) f is the characteristic polynomial of L. Reducing mod ℓ, we see that
+z f +1 (z − u)g is the characteristic polynomial of L. From Lemma 3 we deduce that minimal
+polynomial of L divides z2 (z − u). Thus all the Jordan blocks of L associated with u are of
+size 1. Therefore the geometric multiplicity of u as an eigenvalue of L is g. We can now
+conclude that dim(im(L − uI)) = f + 1, and thus dim(M c ) ≥ f + 1.
+Using Lemma 7, we arrive at the following conclusions.
+(1) Assume that a = 0, then c , 0. So by Lemma 7, setting j = 1, s1 = f , s2 =
+dim(ker(L)) = 1 and t1 = c, we have ec = f − 1, e0 = g + 1, and ei = 0 for all other
+i.
+(2) Assume c = 0, then a , 0. So by Lemma 7, setting j = 1, s1 = f + 1, s2 =
+dim(ker(L)) = 1 and t1 = a, we have ea = f , e0 = g, and ei = 0 for all other i.
+(3) Assume ac , 0. By Lemma 7, setting j = 2, s1 = f +1, s2 = f , s3 = dim(ker(L)) =
+1 and t1 = c, t2 = a + c we have e0 = g, ea = 1, ea+c = f − 1 and ei = 0 for all
+other i.
+hi
+6.2.0.2. Case 2: ℓ | u and ℓ ∤ t. In this case, vℓ (u) > 0, and vℓ (t) = 0. We set vℓ ( 1z ) = b
+q̃
+
+and vℓ ((q̃z−2+h +1)) = d. We have vℓ (u) = b+d, vℓ (µ) = d, and vℓ (v) = b. Since |K| = t f ug /v,
+we have vℓ (|K|) = (b + d)g − b. As L is a matrix of nullity 1, we have dim(ker(L)) = 1.
+Since u is an eigenvalue of valuation d + b and geometric multiplicity g, Lemma 8 implies
+dim(M d+b ) ≥ g.
+By Lemma 3, we have L(L − tI) = −u(L − tI) − µJ. So im(L − tI) ⊂ M d . Lemma 3 tells
+that z(z − u)g (z − t) f is the characteristic polynomial of L. Reducing modulo ℓ, we see that
+z f +1 (z − t)g is the characteristic polynomial of L. From Lemma 3 we deduce that minimal
+polynomial of L divides z2 (z − t). Thus all the Jordan blocks of L associated with t are of
+size 1. Therefore the geometric multiplicity of t as an eigenvalue of L is f . We can now
+conclude dim(im(L − tI)) = g + 1 and dim(M d ) ≥ g + 1.
+We now apply Lemma 7 to conclude the following.
+(1) Assume b = 0, then d , 0. So by Lemma 7, setting j = 1, s1 = g + 1, s2 =
+dim(ker(L)) = 1 and t1 = d, we have e0 = f , ed = g, and ei = 0 for all other i.
+(2) Assume d = 0, then b , 0. So by Lemma 7, setting j = 1, s1 = g, s2 =
+dim(ker(L)) = 1 and t1 = b, we have e0 = f + 1, eb = g − 1, and ei = 0 for all other
+i.
+(3) Assume bd , 0. Then by Lemma 7, setting j = 2, s1 = g + 1, s2 = g, s3 =
+dim(ker(L)) = 1 and t1 = d, t2 = d + b we have e0 = f , ed = 1, ed+b = g − 1 and
+ei = 0 for all other i.
+
+7. When Aℓ and Lℓ are nilpotent.
+Let ℓ be a prime and Γ(V) be a polar graph such that Aℓ or Lℓ is nilpotent. In this case,
+we use representation theory of G(V) to compute the ℓ-elementary divisors of S and K.
+
+14
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+The action of G(V) on Γ(V) commutes with A and L. Thus the vector spaces M i (A) and
+M i (L) are in fact G(V)-submodules of Fℓ P0 . We recall that the set P0 which is the set of all
+singular 1-spaces in V is the vertex set of ΓV.
+The action of G(V) on P0 is a rank 3 permutation action. When ℓ is not the characteteristic of the field associated with the underlying vector space V, the submodule structure
+of Fℓ P0 is given in [8], [13], [10] and [9]. We use the submodule structures present in
+literature to determine M i (A) and M i (L) and consequently find the elementary divisors of
+S and K.
+We now define some submodules of Fℓ P0 . These are some important submodules of
+Fℓ P0 defined in [8], [13], [10] and [9].
+1) Given any subspace Z of V, we denote [Z] to be the sum of all isotropic one- dimensional subspace of Z. We denote [V] by 1, henceforth known as the all-one vector.
+2) Consider A and L to be elements of End(Qℓ P0 ). Define Vr = ker(A − rI) = ker(L − tI),
+and V s = ker(A−sI) = ker(L−uI). Then define V r to be the subspace Vr ∩ Zℓ P0 of Fℓ P0 , and
+V s to be the subspace V s ∩ Zℓ P0 of Fℓ P0 . As Vr ∩ Zℓ P0 and V s ∩ Zℓ P0 are pure submodules
+of Zℓ P0 , we have dim(V r ) = dim(Vr ) = f and dim(V s ) = dim(V s ) = g.
+3) We define C to be the linear subspace of Fℓ P0 spanned by
+{[W]|W is a maximal totally isotropic subspace of V}.
+′
+
+4) We define C to be the linear subspace of Fℓ P0 spanned by
+{[W] − [W ′ ]|W, W ′ are maximal totally isotropic subspaces of V}.
+5) We define U to be (J − Aℓ )(Fℓ P0 ), where J is the matrix of all 1′ s.
+6) We define U ′ to be the subspace spanned by {(J − Aℓ )(v) − (J − Aℓ )(u)| v, u ∈ P0 }.
+7) Let ( , ) be the symmetric bilinear form on Fℓ P0 with P0 as an orthonormal basis. If
+Z is a subspace, then Z ⊥ denotes the orthogonal complement of Z with respect to ( , ).
+In the following Lemma, we collect some inclusion relations involving the modules
+defined above, M i (A)’s, and M i (L)’s.
+Lemma 10. Let ℓ be a prime and Γ(V) be one of {Γ s (q, m), Γo (q, m), Γo− (q, m), Γo+ (q, m),
+Γuo (q, m), Γue (q, m)} such that Aℓ or Lℓ is nilpotent. Also let q̃ be the size of the field
+associated with V. Then the following hold.
+(1) We have V s ⊂hM viℓ (s) (A), V r ⊂ M vℓ (r) (A), V s ⊂ M vℓ (u) (L), and V t ⊂ M vℓ (t) (L).
+(2) Given α = vℓ ( z−1
+), we have C ⊂ M α (A) and C ⊂ M α (L).
+1
+q̃
+
+(3) Given β = vℓ (rs), we have U ⊂ M β (A).
+(4) Given γ = vℓ (tu), we have U ′ ⊂ M γ (L)
+(5) If ℓ | s, then we have U ⊂ M δ (L). Here δ = vℓ (ts).
+
+Proof. 1. The eigenspace associated with an eigenvalue α of A is the same as the eigenspace
+associated with eigenvalue k − α of L. The proof of (1) now follows from the proof of
+Lemma 8.
+2. Let W be a maximal totally isotropic subspace of V and let v ∈ P0 . As W is an
+isotropic
+subspace, if v ⊂ W, then v is adjacent to every other 1-space of W, a total of
+hz i
+−
+1.
+Assume
+that v 1 W. Let u ∈ P0 and u ⊂ W, then v is adjacent to u if and only
+1 q̃
+h i
+⊥
+⊥
+if u is one of the z−1
+1 q̃ 1-dimensional subspaces of v ∩ W. Here v is the orthogonal
+h i
+complement of v with respect to the form on V. Thus we have A([W]) = z−1
+1 q̃ 1 + r[W].
+hz−1i
+hz−1i
+Since L = kI − A, we also have L([W]) = − 1 1 + t[W]. Using 1 | t, we arrive at 2.
+q̃
+
+q̃
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+15
+
+3. From Table 13, we observe that nilpotence of Aℓ or Lℓ implies ℓ | q + 1. Therefore we
+have A−1/qJ ≡ A+J (mod ℓ). We note that im(J) = Fℓ 1, and thus im(A+J) = im(J−A) =
+U. Using AJ = kJ, and µ = k/q and Lemma 3, we have A(A − 1/qJ − (r + s)I) = −rsI. As
+ℓ | r and ℓ | s, we can conclude 3.
+4. This follows by using LJ = 0, Lemma 3, and calculations similar to those above.
+5. Let v ∈ P0 and let W be any maximal totally isotropic subspace of V. From Lemma
+3,h wei have L(L − (t + u)I) = −tuI − µJ. From the computations above, we have L([W]) =
+− z−1
+1 + t[W]. These two observations together with LJ = 0 give us
+1
+q̃
+
+
+
+
+
+tµ
+µ
+
+
+L L(v) − (t + u)v + J(v) − hz−1i [W] = −tuL(v) − hz−1i [W].
+
+
+1 q̃
+
+(4)
+
+1 q̃
+
+µ
+Lemma 2 and Lemma 3 show that hz−1i = −s. Since ℓ | s, we have
+1 q̃
+
+µ
+L(v) − (t + u)v + J(v) − hz−1i [W] ≡ L(v) + J(v) (mod ℓ) ≡ J(v) − A(v) (mod ℓ). (5)
+1
+
+q̃
+
+Now (4) and (5) yield 5.
+
+
+
+8. 2-elementary divisors of S and K when Γ(V) = Γ s (q, m).
+Given the graph Γ s (q, m) and a prime ℓ, table 13 shows that Aℓ (equivalently Lℓ ) is
+nilpotent if and only if ℓ = 2 and q is odd. In this section we will compute the 2-elementary
+divisors of S and K when Γ(V) = Γ s (q, m) and q is odd. We set h = 1, and z = m in Lemma
+3 and Lemma 2h toiget the parameters
+for this graph.
+m) is
+hm−1i
+h2m−2iThe graph Γ s (q,h2m−2
+i an SRG with
+m−1
+parameters v = 2m
+,
+k
+=
+q
+(1
++
+q
+),
+λ
+=
+−
+2,
+and
+µ
+=
+.
+1
+1
+1
+1
+q
+
+q
+
+q
+
+q
+
+The adjacency matrix
+A has eigenvalues (k, r, s) = (k, qm−1 − 1, −(1 + qm−1 )) with mul
+m
+
+m−1
+
+m
+
+m−1
+
++1) q(q +1)(q −1)
+. So the Laplacian L has eigenvalues
+,
+tiplicities (1, f, g) = 1, q(q −1)(q
+2(q−1)
+2(q−1)
+ h i
+
+h
+i
+m
+m
+m−1
+(0, t, u) = (0, k − r, k − s) = 0, m−1
+(1
++
+q
+),
+(1
++
+q
+)
+with multiplicities (1, f, g).
+1 q
+1 q
+From now on in this section, we denote Γ s (q, m) by Γ s .
+
+8.1. Submodule Structure. We now recall from §7 the definitions of C, C ′ U, U ′ , V r and
+V s in the context of the graph Γ s . In this case G(V) = Sp(2m, q). From Theorem 2.13 and
+Remark 2.15 of [8], we have the following result.
+Theorem 11. The F2 Sp(2m, q) submodule structure for F2 P0 is given by the following
+Hasse diagrams.
+
+16
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+m is odd
+
+m is even
+F2 P0
+
+F2 P0 ▼
+▼▼▼
+rr
+r
+r
+r
+C ▲▲
+< 1 >⊥
+q
+▲▲▲
+q
+q
+q
+▲
+qq
+C′
+
+< 1 >⊥
+C
+C′
+
+(C ′ )⊥ ▼
+▼▼▼
+s
+s
+▼
+ss
+C⊥
+< 1 >▲
+▲▲▲
+qq
+q
+q
+▲
+qq
+{0}
+
+(C ′ )⊥
+C⊥
+<1>
+
+{0}
+′
+We have U = (C ′ )⊥ , U ′ = C ⊥ , dim(C) = f + 1, dim(C ′ ) = f , dim((C )⊥ ) = g + 1, and
+⊥
+dim(C ) = g.
+8.2. 2-elementary divisors when m is even.
+8.2.0.1. hElementary
+divisors of S . We identify M i (A) with M i and A2 with A. Since m
+i
+is even, m−1
+is
+odd.
+Thus have v2 (q − 1) = v2 (qm−1 − 1) = v2 (r). We set v2 (q − 1) = w
+1
+q
+
+and v2 (s) = v2 (1 + qm−1 ) = d. So we have v2 (k) = d = v2 (µ). As |S | = kr f sg , we obtain
+v2 (|S |) = d + w f + dg. Lemma 10 implies that U ⊂ M d+w . By Theorem 11, we conclude
+that dim(M d+w ) ≥ dim(U) = g + 1. As r is an eigenvalue of 2-valuation w and geometric
+multiplicity f , Lemma 8 implies that dim(M w ) ≥ f . So by Lemma 7, setting j = 2, s1 = f ,
+s2 = g+1, s3 = dim(ker(A)) = 0, t1 = w, and t2 = d+w, we obtain e0 = g+1, ew = f −g−1,
+ed+w = g + 1, and ei = 0 for all other i.
+Elementary divisors of K. We identify M i (L) with M i and L2 with L. Inh this
+h8.2.0.2.
+i
+i case
+m
+m
+m
+m
+is
+even
+and
+thus
+v
+(q
+−
+1)
+>
+1.
+This
+implies
+that
+v
+(q
++
+1)
+=
+1.
+Set
+v
+(
+2
+2
+2
+1
+1 ) = b
+q
+
+q
+
+and v2 (s) = v2 (qm−1 + 1) = d. Then v2 (t) = 1, v2 (u) = b + d, v2 (k) = v2 (µ) = b, and
+v2 (|K|) = f + (b + d)g − (b + 1) (as |K| = t f ug /v).
+Lemma 10 gives us U ′ ⊂ M b+d+1 and U ⊂ M d+1 . Now by Theorem 11, we can see
+that dim(M b+d+1 ) ≥ g and dim(Md+1 ) ≥ g + 1. As t is an eigenvalue of valuation 1 and
+geometric multiplicity f , Lemma 8 gives us dim(M 1 ) ≥ f .
+So by Lemma 7, setting j = 3, s1 = f , s2 = g + 1, s3 = g, s4 = dim(ker(L)) = 1, and
+t1 = 1, t2 = d + 1, and t3 = d + b + 1, we conclude that e0 = g + 1, e1 = f − g − 1, ed+1 = 1,
+eb+d+1 = g − 1, and ei = 0 for all other i.
+8.3. 2-elementary divisors when m is odd.
+8.3.0.1. Elementary
+of S . We identify M i (A) with M i and A2 with A. In this case
+h divisors
+i
+m is odd and thus m−1
+is
+even,
+and therefore v2 (qm−1 − 1) > 1 and v2 (qm−1 + 1) = 1.
+1 q
+hm−1i
+We set v2 ( 1 ) = a and v2 (q − 1) = w. Now v2 (r) = a + w, v2 (s) = v2 (qm−1 + 1) = 1,
+q
+
+and v2 (k) = v2 (µ) = a + 1. As |S | = kr f sg , we have v2 (|S |) = (a + w) f + g + a + 1. By
+Lemma 10, we have C ⊂ M a and U ⊂ M a+w+1 . Theorem 11 implies dim(M a ) ≥ f + 1 and
+dim(M a+w+1 ) ≥ g + 1. As r is an eigenvalue of valuation a + w and geometric multiplicity
+f , Lemma 8 implies that dim(M a+w ) ≥ f .
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+17
+
+So by Lemma 7, setting j = 3, s1 = f + 1, s2 = f , s3 = g + 1, s4 = dim(ker(A)) = 0,
+t1 = a, t2 = a + w, and t3 = a + w + 1, we have e0 = g, ea = 1, ea+w = f − g − 1,
+ea+w+1 = g + 1, and ei = 0 for all other i.
+h i
+8.3.0.2. Elementary divisors of K. We identify M i (L) with M i and L2 with L. As m−1
+1
+q
+
+is even hwe have
+v2 (−1 + qm−1 ) > 1, and thus v2 (s) = v2 (1 + qm−1 ) = 1. Set v2 (qm + 1) = c
+i
+m−1
+and v2 ( 1 ) = a. We then have v2 (t) = a + c, v2 (u) = 1, v2 (v) = c, v2 (k) = v2 (µ) = a + 1,
+q
+and v2 (|K|) = (a + c) f + g − c.
+By Lemma 10, we have C ⊂ M a and U ⊂ M a+c+1 . Now application of Theorem 11
+gives us dim(M a ) ≥ f + 1 and dim(M a+c+1 ) ≥ g + 1. As t is an eigenvalue of valuation a + c
+and geometric multiplicity f , Lemma 8 implies that dim(M a+c ) ≥ f .
+So by Lemma 7, setting j = 3, s1 = f + 1, s2 = f , s3 = g + 1, s4 = dim(ker(L)) = 1,
+t1 = a, t2 = a + c, and t3 = a + c + 1, we may conclude that e0 = g, ea = 1, ea+c = f − g − 1,
+ea+c+1 = g, and ei = 0 for all other i.
+
+9. 2-elementary divisors of S and K when Γ(V) = Γo (q, m).
+Given the graph Γo (q, m) and a prime ℓ, table 13 shows that Aℓ (equivalently Lℓ ) is
+nilpotent if and only if ℓ = 2 and q is odd. In this section we compute the 2-elementary
+divisors of S and K when Γ(V) = Γo (q, m). We set h = 1, and z = m in Lemma 3 and
+Lemma
+parameters
+for this graph.
+m) iis an SRG with parameters
+h i 2 to gethm−1
+i
+h2m−2i The graph Γo (q,
+h2m−2
+m−1
+v = 2m
+,
+k
+=
+q
+(1
++
+q
+),
+λ
+=
+−
+2,
+and
+µ
+=
+.
+1
+1
+1
+1
+q
+
+q
+
+q
+
+q
+
+m−1
+The Adjacency matrix
+A has eigenvalues (k, r, s) =
+− 1, −(1 + qm−1 )) with mul (k, q
+
+m
+
+m−1
+
+m
+
+m−1
+
++1) q(q +1)(q −1)
+,
+. So the Laplacian L has eigenvalues
+tiplicities (1, f, g) = 1, q(q −1)(q
+2(q−1)
+2(q−1)
+ h i
+
+h
+i
+m
+m
+m−1
+(0, t, u) = (0, k − r, k − s) = 0, m−1
+(1
++
+q
+),
+(1
++
+q
+)
+with multiplicities (1, f, g).
+1 q
+1 q
+From now on in this section, we denote Γo (q, m) by Γo .
+
+9.1. Submodule structure. We now recall from §7 the definitions of C, C ′ U, U ′ , V r and
+V s in the context of the graph Γo . In this case G(V) = O(2m + 1, q). From Theorem 1.1,
+Corollary 7.5, and Lemma 7.6 of [13], we have the following result.
+
+Theorem 12. The module U ′⊥ has a submodule M containing V s such that dim(M/V s ) =
+1. The relative positions of M, V s , C, V r , U ⊥ , U ′ , and U in the F2 O(2m + 1, q) submodule
+lattice of (U ′ )⊥ are given by the following diagrams.
+
+18
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+m is even.
+
+m is odd.
+
+U ′⊥❉
+
+′⊥
+
+U ❉
+❉
+
+④④
+④④
+④
+④④
+④④
+
+❉❉
+❉❉
+❉❉
+⊥
+
+♠U
+♠♠♠
+♠
+♠
+♠♠♠
+♠♠♠
+♠
+♠
+♠
+Vr
+M
+♥♥♥
+♥
+♥
+♥♥♥
+♥♥♥
+♥
+♥
+♥♥♥
+U ◗◗
+Vs
+◗◗◗
+◗◗◗
+◗◗◗
+◗◗◗
+◗◗
+′
+C
+
+h1i
+
+U
+
+C
+
+④
+④④
+④
+④④
+④④
+
+❉❉
+❉❉
+❉❉
+❉
+⊥
+
+♠U
+♠♠♠
+♠
+♠
+♠♠♠
+♠♠♠
+♠
+♠
+♠
+Vr
+M
+♥♥♥
+♥
+♥
+♥♥♥
+♥♥♥
+♥
+♥
+♥♥♥
+U❇
+Vs
+❇❇
+④④
+❇❇
+④
+❇❇
+④④
+❇ ④④④
+U′
+
+h1i
+
+(qm − 1)(qm ) − q
+(qm + 1)(qm + q)
+Here y := dim(V s /U ′ ) =
+, d := dim(V r /U) =
+− 1,
+2(q + 1)
+2(q + 1)
+q2m − q2
+, dim(C/V r ) = 1, dim(M/V s ) = 1, and dim(U/U ′ ) = 1.
+and x := dim(U ′ ) = 2
+q −1
+Remark. [13] proves the above for m ≥ 3. For m = 2, we refer to Theorem 3.1 of [8]. We
+would like to address a typographical error present in Section 3 of [8]. The definition of
+the submodule C of kL2 should be changed from hM |M ∈ L2 ik to hη1,2 (M) |M ∈ L1 ik , and
+the related definition of C+ should be similarly corrected.
+9.2. 2-elementary divisors when m is even.
+Elementary divisors of S . We identify M i (A) with M i and A2 with A. Since
+h9.2.0.1.
+i
+m−1
+is
+odd, we have v2 (q − 1) = v2 (qm−1 − 1). Setting v2 (q − 1) = w, v2 (1 + qm−1 ) = d,
+1 q
+we have v2 (k) = d = v2 (µ), v2 (r) = w, v2 (s) = d, and v2 (|S |) = d + dg + w f .
+Case 1: Assume that w = 1. In this case, as v2 (qm−1 − 1) = w = 1, we have d = v2 (qm−1 +
+1) = v2 (qm−1 −1+2) > 1. As r, s are integer eigenvalues with non-zero 2-valuations, Lemma
+10 gives us Vr ⊂ M1 and V s ⊂ M 1 . Now by Theorem 12, we have V r + V s = U ⊥ ⊂ M 1 and
+hence dim(M1 ) ≥ dim(U ⊥ ) = f + g + 1 − dim(U) = f + g − x.
+By Lemma 10, U ⊂ Md+1 . By Theorem 12 we have dim U = x + 1, and thus
+dim(Md+1 ) ≥ x + 1.
+Now s is an integer eigenvalue of geometric multiplicity g and 2-valuation d. Lemma 10
+gives us V s ⊂ Md . Also U ⊂ Md+1 ⊂ Md . So by Theorem 12, we have V s + U = M ⊂ M d
+and hence dim(Md ) ≥ dim(M) = g + 1. We have,
+1( f + g − x − g − 1) + d(g + 1 − (x + 1)) + (d + 1)(x + 1) =
+f + d(g + 1) = v2 (|S |).
+So by Lemma 7, setting j = 3, s1 = f + g − x, s2 = g + 1, s3 = x + 1, s4 = dim(ker(A)) = 0,
+t1 = 1, t2 = d, and t3 = d + 1, we may conclude that e0 = x + 1, e1 = f − x − 1, ed = g − x,
+ed+1 = x + 1, and ei = 0 for all other i > 0.
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+19
+
+Case 2: Assume that w > 1. In this case, d = 1. As r, s are integer eigenvalues with nonzero 2-valuations, we have by Lemma 10, Vr ⊂ M1 and V s ⊂ M 1 . Thus by Theorem 12,
+U ⊥ ⊂ M 1 . Hence dim(M1 ) ≥ f + g + 1 − x − 1.
+By Lemma 10, we have U ⊂ Mw+1 . Thus dim(Mw+1 ) ≥ x + 1 and. We have
+1( f + g − x − f ) + w( f − (x + 1)) + (w + 1)(x + 1) =
+w f + g + 1 = v2 (|S |).
+So by Lemma 7, setting j = 3, s1 = f + g − x, s2 = f , s3 = x + 1, s4 = dim(ker(A)) = 0,
+t1 = 1, t2 = w, and t3 = w + 1, we may conclude that e0 = x + 1, e1 = g − x, ew = f − x − 1,
+ew+1 = x + 1, and ei = 0 for all other i > 0.
+9.2.0.2. Elementary
+hmi divisors of K. We identify M i (L) with M i and L2 with L. In this
+hmi case,
+m
+m
+m is even. Since 1 is even, we have v2 (q −1) > 1 and v2 (q +1) = 1. We set v2 ( 1 ) = b
+q
+
+q
+
+and v2 (s) = v2 (qm−1 + 1) = d. So we have v2 (t) = 1, v2 (u) = d + b, v2 (k) = v2 (µ) = d, and
+v2 (|K|) = f + (b + d)g − (b + 1).
+As A ≡ L (mod 2), from Smith group computation above we conclude that dim(M1 ) ≥
+f + g − x. As u is an eigenvalue of valuation d + b, Lemma 10 implies V s ⊂ Md+b , and
+thus dim(M d+b ) ≥ g. By Lemma 10, we have U ′ ⊂ M d+b+1 and U ⊂ M d+1 . Therefore
+dim(M d+b+1 ) ≥ x, by Theorem 12.
+Since V s ⊂ M d+b ⊂ M d+1 and U ⊂ M d+1 , by Theorem 12 we have M d+1 ⊂ M. We may
+now conclude that dim(M d+1 ) ≥ g + 1.
+Now,
+1( f + g − x − g − 1) + (d + 1)(g + 1 − g) + (d + b)(g − x) + (d + b + 1)(x − 1) =
+f + (d + b)g − (b + 1) = v2 (|K|).
+We apply Lemma 7 to conclude the following.
+• If b > 1, set j = 4, s1 = f + g − x, s2 = g + 1, s3 = g, s4 = x s5 = dim(ker(L)) = 1,
+t1 = 1, t2 = d + 1, t3 = d + b, t4 = d + b + 1, then by Lemma 7, we have e0 = x + 1,
+e1 = f − x − 1, ed+1 = 1, ed+b = g − x, ed+b+1 = x − 1, and ei = 0 for all other i.
+• If b = 1, set j = 3, s1 = f + g − x, s2 = g + 1, s3 = x, s4 = dim(ker(L)) = 1, t1 = 1,
+t2 = d + 1, t3 = d + b + 1, then by Lemma 7, we have e0 = x + 1, e1 = f − x − 1,
+e1+d = g + 1 − x, ed+b+1 = x − 1, and ei = 0 for all other i.
+9.3. 2-elementary divisors of S and K, when m is odd.
+9.3.0.1. Elementary divisorsh of iS . We identify M i (A) with
+A. i In this
+hm−1i M i and A2 withhm−1
+m−1
+case m is odd. As m is odd, 1
+is even and thus v2 ( 1 ) > 0. Set v2 ( 1 ) = a
+q
+q
+q
+and v2 (q − 1) = w. So we have v2 (r) = a + w, v2 (s) = 1, v2 (k) = v2 (µ) = a + 1, and
+v2 (|S |) = (a + w) f + g + (a + 1). By Lemma 10, dim(Ma ) ≥ f + 1 (since dim(C) = f + 1 by
+Theorem 12). As s is an integer eigenvalue of multiplicity g with 2-valuation 1, Lemma 10
+implies V s ⊂ M1 . Since C ⊂ Ma ⊂ M1 aswell , Theorem 12 implies M1 ⊃ V s + C = (U ′ )⊥ .
+So dim(M1 ) ≥ dim(U ′⊥ ) = f + g + 1 − dim(U ′ ) = f + g + 1 − x. As r is an integer eigenvalue
+of multiplicity f with 2-valuation a + w, Lemma 10 implies dim(Ma+w ) ≥ f . By Lemma
+10, we also have U ⊂ Ma+w+1 . From Theorem 12, we conclude dim(Ma+w+1 ) ≥ x + 1.
+We have
+1( f + g + 1 − x − ( f + 1)) + a( f + 1 − f ) + (a + w)( f − (x + 1)) + (a + b + 1)(x + 1)
+= g + a + ((a + w) f ) + 1 = v2 (|S |).
+We may conclude the following from Lemma 7.
+
+20
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+• If a > 1, setting j = 4, s1 = f + g + 1 − x, s2 = f + 1, s3 = f , s4 = x + 1,
+s5 = dim(ker(A)) = 0, t1 = 1, t2 = a, t3 = a + w, and t4 = a + w + 1, by Lemma 7
+we get e0 = x, e1 = g − x, ea = 1, ea+w = f − x − 1, ea+w+1 = x + 1 and ei = 0 for
+all other i > 0.
+• If a = 1, setting j = 3, s1 = f + g + 1 − x, s2 = f , s3 = x + 1, s4 = dim(ker(A)) = 0,
+t1 = 1, t2 = a + w, and t3 = a + w + 1, by Lemma 7, e0 = x, e1 = g + 1 − x,
+ea+w = f − x − 1, ea+w+1 = x + 1, and ei = 0 for all other i > 0.
+9.3.0.2. Elementary
+h i divisors of K. We identify M i (L) with M i and L2 with L. In this case,
+m−1
+m is odd. As m−1
+) > 1 and thus v2 (s) = v2 (1 + qm−1 ) = 1.
+1 q is even, we have v2 (−1 + q
+hm−1i
+Set v2 (qm + 1) = c and v2 ( 1 ) = a. We have v2 (t) = a + c, v2 (u) = 1, v2 (v) = c,
+q
+v2 (k) = v2 (µ) = a + 1, and v2 (|K|) = (a + c) f + g − c.
+By Lemma 10, C ⊂ M a and U ⊂ M a+c+1 . Thus we have dim(M a ) ≥ f + 1 and
+dim(M a+c+1 ) ≥ x + 1, by Theorem 12. As u is an integer eigenvalue of geometric multiplicity g with 2-valuation 1, Lemma 8 implies M1 ⊃ V s . Since C ⊂ Ma ⊂ M1 , Theorem
+12 implies M1 ⊃ (U ′ )⊥ . Thus dim(M1 ) ≥ f + g + 1 − x. As t is an integer eigenvalue of
+multiplicity g with 2-valuation a + b, Lemma 10 implies Ma+c ⊃ Vr . So dim(Ma+c ) ≥ f .
+We have
+1( f + g + 1 − x − ( f + 1)) + a( f + 1 − f ) + (a + c)( f − (x + 1))
++(a + c + 1)(x + 1 − 1)
+= g + (a + c) f − b = v2 (|K|).
+Using Lemma 7, we conclude the following.
+• If a > 1, setting j = 4, s1 = f + g + 1 − x, s2 = f + 1, s3 = f , s4 = x + 1,
+s5 = dim(ker(L)) = 1, t1 = 1, t2 = 1, t3 = a + c, and t4 = a + c + 1, by Lemma 7
+we have e0 = x, e1 = g − x, ea = 1, ea+c = f − x − 1, ea+c+1 = x, and ei = 0 for all
+other i.
+• If a = 1, by similar arguments we can deduce that e0 = x, e1 = g − x + 1,
+ea+c = f − x − 1, ea+c+1 = x, and ei = 0 for all other i.
+10. ℓ-elementary divisors of S and K when Γ(V) = Γo− (q, m), and ℓ | q + 1.
+Given the graph Γo− (q, m) and a prime ℓ, table 13 shows that Aℓ is nilpotent if and only
+if either i) ℓ = 2 and q is odd; or ii) ℓ is odd with ℓ | q + 1 and m is even. We also have Lℓ
+is nilpotent if and only if ℓ | q + 1.
+In this section we compute the ℓ-elementary divisors of S and K when Γ(V) = Γo− (q, m)
+and (ℓ, q, m) satisfy the arithmetic conditions given above.
+From now on in this section, we denote Γo− (q, m) by Γo− , and ℓ is a prime that meets
+the description in the previous paragraph. We set h = 2 and z = m − 1 in Lemma 3 and
+Lemma 2 to geth theiparameters for this
+Thus we geth thati Γo− (V) is an SRG with
+hm−2graph.
+i
+m
+m−1
+m−1
+parameters v = m−1
+(q
++
+1),
+k
+=
+q
+(q
++ 1), λ = q m−2
++ 1) − 1 − q2m−3 ,
+1 q
+1 q
+1 q (q
+hm−2i
+and µ = 1 (qm−1 + 1).
+q
+
+The eigenvalues of the adjacency matrix A are (k, r, s) = (k, qm−2 − 1, −(1 + qm−1 )), with
+2
+
+−1)(qm−1 +1) q(qm +1)(qm−2 −1)
+,
+.
+(q2 −1)
+(q2 −1)
+
+m−1
+
+multiplicities (1, f, g) = 1, q (q
+
+ h i
+
+hm−1i
+m
+m−1
+So the Laplacian L has eigenvalues (0, t, u) = 0, m−2
+(1
++
+q
+),
+(1
++
+q
+)
+with
+1
+1
+q
+
+multiplicities (1, f, g).
+
+q
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+21
+
+10.1. Submodule structure. We now recall from §7 the definitions of C, C ′ U, U ′ , V r
+and V s in the context of the graph Γo− . In this case G(V) = O− (2m, q). By Corollary 8.5,
+Lemma 8.7, Lemma 8.8, Lemma 8.9, Corollary 8.10, and Corollary 8.11 of [13], we have
+the following result.
+Theorem 13. Given a prime ℓ with ℓ | q + 1. The relative positions of C, V r , V s , U ′ , U,
+and h1i in the Fℓ O− (2m, q) submodule structure of C are in the following diagrams. We
+have dim(C) = f + 1.
+ℓ = 2 and m is even
+C
+
+ℓ = 2 and m is odd
+C
+
+Vr
+
+h1i
+
+⑥⑥
+⑥⑥
+⑥
+⑥
+⑥⑥
+
+Vr
+
+U●
+
+●●
+●●
+●●
+●
+U′ = V s
+
+ℓ , 2, ℓ | q + 1, and m is even.
+C●
+
+●●
+●●
+●●
+●●
+●
+Vr
+U❋
+❋❋
+❋❋
+❋❋
+❋❋
+
+h1i
+
+U′ = V s
+
+U
+
+U′ = V s
+
+h1i
+ℓ , 2, ℓ | q + 1, and m is odd.
+C●
+
+①①
+①①
+①
+①
+①①
+①①
+U❊
+❊❊
+❊❊
+❊❊
+❊
+
+●●
+●●
+●●
+●●
+
+②②
+②②
+②
+②
+②②
+
+Vr
+
+U′ = V s
+
+h1i
+
+10.2. 2-elementary divisors of S and K when m is odd.
+10.2.0.1.
+Elementary
+divisors of S . We identify M i (A) with M i and A2 with A. Since
+hm−2
+i
+hm−1im
+m−2
+is odd, 1
+is an odd number. So we have v2 (r) = v2 (q
+− 1) = v2 (q − 1). As 1
+q
+
+q
+
+is an even number, v2 (qm−1 − 1) > 1, and thus v2 (qm−1 + 1) = 1 = v2 (s). We also have
+v2 (k) = v2 (µ) = 1. Setting v2 (q − 1) = w, we have v2 (r) = w and v2 (|S |) = w f + g + 1.
+By Lemma 10, we have U ⊂ M w+1 . So by Theorem 13, we get dim(M w+1 ) ≥ g + 1.
+Since r is an integer eigenvalue with valuation w, Lemma 8 implies dim(M w ) ≥ f .
+Now we have (w)( f − (g + 1)) + (w + 1)(g + 1) = w f + g + 1 = v2 (|S |). So by Lemma
+7, setting j = 2, t1 = w, t2 = w + 1, s1 = f , s2 = g + 1, s3 = dim(ker(A)) = 0, we conclude
+that e0 = g + 1, ew = f − g − 1, ew+1 = g + 1, and ei = 0 for all other i.
+10.2.0.2. Elementary
+divisors of K. We identify M i (L) with M i and L2 with L. Set v2 (qm +
+hm−1i
+1) = c and v2 ( 1 ) = b. Since m is odd, we have v2 (s) = v2 (qm−1 + 1) = 1. So v2 (t) = c,
+q
+v2 (u) = b + 1, v2 (v) = c + b, v2 (µ) = 1, and v2 (|K|) = c f + (b + 1)g − (c + b).
+
+22
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+As t is an eigenvalue of valuation f , by Lemma 8, we have dim(Mc ) ≥ f .
+Lemma 10 implies that U ⊂ M c+1 and U ′ ⊂ M b+c+1 . Therefore dim(Mb+c+1 ) ≥ g and
+dim(Mc+1 ) ≥ g + 1, by Theorem 13.
+Now, c( f − (g + 1)) + (c + 1)(g + 1 − g) + (b + c + 1)(g − 1) = c f + (b + 1)g − b − c.
+So by Lemma 7, setting j = 3, s1 = f , s2 = g + 1, s3 = g, s4 = dim(ker(L)) = 1, t1 = c,
+t2 = c + 1, and t3 = b + c + 1, we may conclude that e0 = g + 1, ec = f − g − 1, ec+1 = 1,
+eb+c+1 = g − 1 and ei = 0 for all other i.
+10.3. 2-elementary divisors of S and K when m is even.
+10.3.0.1.
+divisors
+h Elementary
+i
+hm−1i of S . We identify
+hm−2M
+i i (A) with M i and A2 with A. As m is
+even, m−2
+is
+even
+and
+is
+odd.
+Set
+v
+(
+) = a, v2 (qm−1 − 1) = v2 (q − 1) = w
+2
+1
+1
+1
+q
+
+q
+
+q
+
+and v2 (qm−1 + 1) = d. Then v2 (r) = a + w, v2 (s) = d, v2 (k) = v2 (µ) = a + d, and
+v2 (|S |) = (a + w) f + dg + a + d.
+Lemma 10, implies that C ⊂ M a . Thus by Theorem 13 we have dim(M a ) ≥ f + 1.
+As r is an eigenvalue of valuation a + w, Lemma 8 implies dim(M a+w ) ≥ f . By Lemma
+10, U ⊂ Ma+d+w . Thus by Theorem 13, dim(Ma+d+w ) ≥ g + 1.
+We have a( f + 1 − f ) + (a + w)( f − (g + 1)) + (a + d + w)(g + 1) = (a + w) f + dg + a + d.
+So by Lemma 7, setting j = 3, s1 = f + 1, s2 = f , s3 = g + 1, s4 = dim(ker(A)) = 0, t1 = a,
+t2 = a + w, and t3 = a + d + w, we have e0 = g, ea = 1, ea+w = f − g − 1, ea+d+w = g + 1 and
+ei = 0 for all other i.
+10.3.0.2.
+divisors
+hm−2Elementary
+i
+hm−1i of K. We identify
+hm−2M
+i i (L) with M i and L2 with L. As m is
+even, 1
+is even and 1
+is odd. Set v2 ( 1 ) = a and v2 (s) = v2 (qm−1 + 1) = d.
+q
+q
+q
+h mi
+h i
+As 1 is even, we have v2 (qm − 1) > 1 and v2 (qm + 1) = 1. Since m−1
+1 q is odd, we have
+q
+v2 (v) = 1. We have v2 (t) = a+1, v2 (u) = d, and v2 (µ) = a+d, and v2 (|K|) = (a+1) f +dg−1.
+By Lemma 10, we have C ⊂ M a and U ⊂ M a+d+1 . Therefore by Theorem 13, we have
+dim(M a ) ≥ f +1 and dim(Ma+d+1 ) ≥ g+1. As t is an integer eigenvalue of L with valuation
+a + 1, Lemma 8 implies dim(M a+1 ) ≥ f .
+We have a( f +1− f )+(a+1)( f −(g+1))+(a+d+1)(g+1−1) = (a+1) f +dg−1 = v2 (|K|).
+Therefore by Lemma 7, setting j = 3, s1 = f + 1, s2 = f , s3 = g + 1, s4 = dim(ker(L)) = 1,
+t1 = a, t2 = a + 1, and t3 = a + d + 1, we have e0 = g, ea = 1, ea+1 = f − g − 1, ea+d+1 = g,
+and ei = 0 for all other i , 0.
+10.4. ℓ-elementary divisors of S and K when m is even, ℓ , 2 and ℓ | q + 1.
+10.4.0.1. Elementary divisors of S . We identify M i (A) with
+Ini this
+hm−2iM i and Aℓ with A.hm−2
+case ℓ is an odd prime dividing q+1 and m is even. Thus vℓ ( 1 ) = v2 (r). Set vℓ ( 1 ) =
+q
+
+q
+
+a and vℓ (s) = vℓ (qm−1 + 1) = d. Then v p (r) = a, vℓ (k) = a + d = vℓ (µ), and vℓ (|S |) =
+a f + dg + a + d.
+By Lemma 10, we have C ⊂ Ma and U ⊂ M a+d . Thus dim(M a ) ≥ f + 1 and
+dim(M a+d ) ≥ g + 1, by Theorem 13.
+We have a( f + 1 − (g + 1)) + (a + d)(g + 1) = vℓ (|S |). So by Lemma 7, setting j = 2,
+s1 = f + 1, s2 = g + 1, s3 = dim(ker(A)) = 0, t1 = a, t2 = a + d, we conclude e0 = g
+ea = f − g, ea+d = g + 1, and ei = 0 for all other i.
+10.4.0.2. Elementary divisors of K. We identifyh M ii(L) with M i and Lℓ with L. In this
+m−1
+case ℓ is an odd prime with m even. We set vℓ ( m−2
++ 1) = d. As
+1 q ) = a, and vℓ (q
+h i
+
+q ≡ −1 (mod ℓ), we have vℓ (v) = vℓ m−1
+(qm + 1) = 0. Thus vℓ (t) = a, vℓ (u) = d, and
+1
+q
+
+vℓ (|K|) = a f + dg.
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+23
+
+Lemma 10 gives us C ⊂ Ma and U ⊂ M a+d . Now Theorem 13 gives us dim(Ma ) ≥ f + 1
+and dim(Ma+d ) ≥ g + 1.
+We have a( f + 1 − (g + 1)) + (a + d)(g + 1 − 1) = a f + dg =. So by Lemma 7, setting
+j = 2, s1 = f + 1, s2 = g + 1, s3 = dim(ker(A)) = 1, t1 = a, t2 = a + d, we have e0 = g,
+ea = f − g, ea+d = g, and ei = 0 for all other i , 0.
+
+10.5. ℓ-elementary divisors of K when m is odd, ℓ , 2 and ℓ | q + 1.
+In this case we have q ≡ −1 (mod ℓ) and thus r ≡ s ≡ −2 (mod ℓ) and thus ℓ ∤ |S |.
+However we see that ℓ | t and ℓ | u and thus ℓ | |K|. In this section we compute the
+ℓ-elementary divisors of K.
+10.5.0.1. Elementary
+divisors of K. We identify M i (L) with M i and Lℓ with L. Set vℓ (qm +
+hm−1i
+1) = c and vℓ ( 1 ) = b. Since m is odd, we have vℓ (s) = vℓ (qm−1 + 1) = 0. So vℓ (t) = c,
+q
+vℓ (u) = b, vℓ (v) = c + b, vℓ (µ) = 0, and vℓ (|K|) = c f + bg − (c + b).
+Lemma 10 gives us U ′ ⊂ M b+c and V r ⊂ Mc . Therefore dim(Mb+c ) ≥ g and dim(Mc ) ≥
+f , by Theorem 13. Now we have vℓ (|K|) = c f + bg − c − b = c( f − g) + (b + c)(g − 1).
+So by Lemma 7, setting j = 2, s1 = f , s2 = g + 1, s3 = dim(ker(L)) = 1, t1 = c,
+t2 = b + c, we may conclude that e0 = g + 1, ec = f − g, eb+c = g − 1, and ei = 0 for all
+other i.
+
+11. ℓ-elementary divisors of S and K when Γ(V) = Γo+ (q, m), and ℓ | q + 1
+Given the graph Γo+ (q, m) and a prime ℓ, table 13 shows that Aℓ is nilpotent if and only
+if either i) ℓ = 2 and q is odd; ii) or ℓ is odd with ℓ | q + 1 and m is odd. Also Lℓ is nilpotent
+if and only if ℓ | q + 1 In this section we compute the ℓ-elementary divisors of S and K
+when Γ(V) = Γo+ (q, m) and (ℓ, q, m) satisfy the arithmetic conditions given above.
+From now on in this section, we denote Γo+ (q, m) by Γo+ , and ℓ is a prime that meets the
+description in the previous paragraph. We set h = 0, and z = m in Lemma 3 hand
+i Lemma 2
+to get parameters for this graph. Thus Γo+ (V) is an SRG with parameters v = m1 (qm−1 +1),
+q
+h i
+h i
+h i
+k = q m−1
+(qm−2 + 1), λ = q m−1
+(qm−2 + 1) − 1 − q2m−3 , and µ = m−1
+(qm−2 + 1).
+1
+1
+1
+q
+
+q
+
+q
+
+So the eigenvalues of the adjacency
+matrix A are (k, r, s) = (k, qm−1 − 1, −(1 + qm−2 )),
+
+m
+
+m−2
+
+2
+
+m−1
+
++1) q (q
+,
+with multiplicities (1, f, g) = 1, q(q −1)(q
+(q2 −1)
+
++1)(qm−1 −1)
+.
+(q2 −1)
+
+ h i
+
+h i
+m−1
+So L has eigenvalues (0, t, u) = (0, k − r, k − s) = 0, m−1
+), m1 (1 + qm−2 )
+1 q (1 + q
+q
+with multiplicities (1, f, g).
+
+11.1. Submodule Structure. We now recall from §7 the definitions of C, C ′ U, U ′ , V r
+and V s in the context of the graph Γo+ . In this case G(V) = O+ (2m, q). By Corollary 2.10,
+6.5, Lemma 6.6 of [13] we have the following result.
+Theorem 14. Let ℓ be a prime with ℓ | q + 1. Then the relative positions of U ⊥ , C, V s , V r ,
+U, U ′ , and h1i in the Fℓ O+ (2m, q) submodule structure of (U ′ )⊥ are given in the following
+diagrams. We have dim((U ′ )⊥ ) = g + 2.
+
+24
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+ℓ = 2 and m is even
+(U ′ )⊥●
+
+ℓ = 2 and m is odd
+(U ′ )⊥●
+
+●●
+●●
+●●
+●
+
+C
+
+●●
+●●
+●●
+●
+
+U⊥
+
+C
+
+Vs
+
+U = V❋r
+
+Vs
+
+U′
+
+h1i
+
+U′
+
+①
+①①
+①①
+①
+①①
+
+U = V❋r
+
+❋❋
+❋❋
+❋❋
+❋❋
+
+❋❋
+❋❋
+❋❋
+❋❋
+
+h1i
+ℓ , 2, m is odd and ℓ | q + 1
+(U ′ )⊥
+
+ℓ , 2, m is odd and ℓ | q + 1
+(U ′ )⊥
+
+U⊥
+
+U⊥❉
+
+③ ❉❉❉
+❉❉
+③③
+③
+❉❉
+③③
+❉❉
+③
+③③
+Vs
+C❈
+❈❈
+✌
+❈❈
+✌
+✌
+❈❈
+❈❈
+✌✌
+✌
+✌
+U❉
+Vr
+✌✌
+❉❉
+✌
+❉❉
+✌✌
+❉❉
+❉❉ ✌✌
+✌
+
+h1i
+
+U⊥
+
+①
+①①
+①①
+①
+①①
+
+④④
+④④
+④
+④④
+④④
+C❇
+❇❇
+❇❇
+❇❇
+❇❇
+
+❉❉
+❉❉
+❉❉
+❉❉
+Vs
+
+✌
+✌✌
+✌
+✌
+✌✌
+✌
+U❈
+Vr
+✌
+❈❈
+✌✌
+❈❈
+✌
+❈❈
+✌
+❈ ✌✌
+U′
+
+U′
+
+h1i
+
+Here, dim(U ′ ) = f − 1, dim(U) = f , dim(C) = f + 1, dim(U ⊥ ) = f + g + 1 − dim(U) =
+g + 1.
+11.2. 2-elementary divisors of S and K when m is even.
+11.2.0.1. Elementary divisors
+h iof S . We identify M i (A) with M i and A2 with A. In this
+case m is even. Therefore m−1
+is odd. So we have v2 (r) = v2 (qm−1 − 1) = v2 (q − 1),
+1
+q
+
+v2 (s) = v2 (qm−2 + 1) = 1, and v2 (k) = v2 (µ) = 1. Setting v2 (q − 1) = w, we have
+v2 (|S |) = w f + g + 1.
+Lemma 8 implies V r ⊂ M 1 and V s ⊂ M 1 . Thus by Theorem 14, we see that M 1 ⊃ U ⊥ ,
+and hence dim(M 1 ) ≥ g + 1. Lemma 10 gives us U ⊂ M w+1 . Thus by Theorem 14, we get
+dim(M w+1 ) ≥ f .
+We have 1(g + 1 − f ) + (w + 1) f = v2 (|S |). So by Lemma 7, setting j = 2, s1 = g + 1,
+s2 = f , s3 = dim(ker(A)) = 0, t1 = 1, and t2 = w + 1, we conclude e0 = f , e1 = g + 1 − f ,
+ew+1 = f , and ei = 0 for all i.
+11.2.0.2. Elementary divisors of K. We identify M i (L) with M i and L2 with L. In this case
+m is even, so we have v2 (s) = v2 (qm−2 + 1) = 1 and v2 (k) = v2 (µ) = 1. Set v2 (qm−1 + 1) = c
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+25
+
+h i
+and v2 ( m1 ) = b. We now have v2 (t) = c, v2 (u) = b + 1, v2 (v) = c + b, and v2 (|K|) =
+q
+c f + (b + 1)g − b − c.
+Lemma 10 gives us U ′ ⊂ Mb+c+1 , U ⊂ Mc+1 , and V s ⊂ M b+1 . We use Lemma 7 to
+conclude the following.
+(1) If c < b, we have M c+1 ⊃ M b+1 and thus V s ⊂ Mc+1 . Also since U ⊂ Mc+1 ,
+Theorem 14 implies U ⊥ ⊂ M c+1 . Hence dim(M c+1 ) ≥ g + 1. Again by Theorem
+14 dim(M b+1 ) ≥ dim(V s ) ≥ g, and dim(M b+c+1 ) ≥ dim(U ′ ) ≥ f − 1.
+So (c + 1)(g + 1 − g) + (b + 1)(g − ( f − 1)) + (b + c + 1)( f − 1 − 1) = v2 (|K|). Now
+by Lemma 7, setting j = 3, s1 = g + 1, s2 = g, s3 = f − 1, s4 = dim(ker(L)) = 1,
+t1 = c + 1, t2 = b + 1, and t3 = b + c + 1, we have e0 = f , ec+1 = 1, eb+1 = g − f + 1,
+eb+c+1 = f − 2, and ei = 0 for all other i.
+(2) If c > b, By arguments similar to those above we can show dim(M b+1 ) ≥ g + 1.
+We also have dim(M c+1 ) ≥ f , and dim(M b+c+1 ) ≥ f − 1.
+So (b+1)(g+1− f )+(c+1)( f −( f −1))+(b+c+1)( f −1−1) = v2 (|K|). Applying
+Lemma 7 as above, we get e0 = f , ec+1 = 1, eb+1 = g − f + 1, eb+c+1 = f − 2, and
+ei = 0 for all other i , 0.
+(3) If b = c, by similar arguments, we can show e0 = f , ec+1 = g − f + 2, e2c+1 = f − 2,
+and ei = 0 for all other i.
+11.3. 2-elementary divisors of S and K when m is odd.
+11.3.0.1. Elementary divisors of S . We
+M i (A) with M
+i and
+h identify
+i
+hm−1
+i A2 with A. As m is
+odd, we have v2 (qm−1 + 1) = 1 and v2 ( m−1
+)
+>
+1.
+We
+set
+v
+(
+2
+1 q
+1 q ) = a, v2 (q − 1) = w
+
+and v2 (qm−2 + 1) = d. So v2 (r) = a + w, v2 (s) = d, v2 (k) = v2 (µ) = a + d, and v2 (|S |) =
+(a + w) f + dg + a + d.
+By Lemma 10, we have C ⊂ M a , U ⊂ M a+w+d , and V s ⊂ M d . Using Lemma 7 we
+arrive at the following conclusions.
+(1) Assume that d < a, then M d ⊃ M a ⊃ C. Now since V s and C are subsets of
+M d ,Theorem 14 gives us (U)′⊥ ⊂ M d , and thus dim(M d ) ≥ g + 2. Since C ⊂ Ma ,
+we have dim(M a ) ≥ f + 1. Again by Theorem 14 we get dim(M a+w+d ) ≥ f =
+dim(U).
+Now, d(g + 2 − ( f + 1)) + a( f + 1 − f ) + (a + w + d)( f ) = v2 (|S |). So by Lemma
+7, setting j = 3, s1 = g + 2, s2 = f + 1, s3 = f , s4 = dim(ker(A)), t1 = d, t2 = a,
+and t3 = a + w + d, we have e0 = f − 1, ed = g − f + 1, ea = 1, ea+w+d = f , and
+ei = 0 for all other i.
+(2) If a < d, by arguments similar to the ones above, we can show dim(M a ) ≥ g + 2.
+As U ⊂ M a+w+d ⊂ M d and V s ⊂ M d , Theorem 14 implies dim(Md ) ≥ g + 1, and
+dim(M a+w+d ) ≥ f .
+Now, a(g + 2 − (g + 1)) + d(g + 1 − f ) + (a + w + d)( f ) = v2 (|S |). Applying
+Lemma 7 as above, we have e0 = f − 1, ed = g − f + 1, ea = 1, ea+w+d = f , and
+ei = 0 for all other i.
+(3) If a = d, by similar arguments we can show that e0 = f − 1, ea = g + 2 − f ,
+ea+d+w = f , and ei = 0 for all other i.
+11.3.0.2. Elementary divisors of K. We identify
+i and
+h i M i (L) with Mhm−1
+i L2 with L. As m
+is odd, we have v2 (qm−1 + 1) = 1 and v2 ( m−1
+)
+>
+1.
+Set
+v
+(
+) = a and v2 (s) =
+2
+1
+1
+q
+
+q
+
+v2 (qm−2 + 1) = d. So v2 (t) = a + 1, v2 (u) = d, v2 (v) = 1, and v2 (|K|) = (a + 1) f + dg − 1.
+By Lemma 10, we have C ⊂ M a and U ⊂ M a+d+1 . Again by Lemma 10 we have
+V s ⊂ M d . Using Lemma 7 we arrive at the following conclusions.
+
+26
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+(1) Assume d < a, then C ⊂ M a ⊂ M d . As V s ⊂ M d , Theorem 14 implies (U ′ )⊥ ⊂
+M d , and hence dim(M d ) ≥ dim(U ′⊥ ) = g + 2. Also dim(M a ) ≥ dim(C) = f + 1,
+and dim(M a+d+1 ) ≥ dim(U) = f .
+Now, d(g + 2 − ( f + 1)) + a( f + 1 − f ) + (a + d + 1)( f − 1) = dg + (a + 1) f −
+a − 1 = v2 (|K|). So by Lemma 7, setting j = 3, s1 = g + 2, s2 = g + 1, s3 = f ,
+s4 = dim(ker(L)) = 1, t1 = a, t2 = d, and t3 = a + d + 1, we have e0 = f − 1,
+ea = 1, ed = g + 1 − f , ea+d+1 = f − 1, and ei = 0 for all i.
+(2) If a < d, by arguments similar to those above, dim(M a ) ≥ g + 2. As 1 ∈ M d ,
+and V s ⊂ M d , by Theorem 14, it follows that dim(M d ) ≥ g + 1. We also have
+dim(M a+d+1 ) ≥ f .
+Now, a(g+2−(g+1))+d(g+1− f )+(a+d+1)( f −1) = dg+(a+1) f −a−1 = v2 (|K|).
+By applying Lemma 7 as above, we have e0 = f − 1, ea = 1, ed = g + 1 − f ,
+ea+d+1 = f − 1, and ei = 0 for all other i.
+(3) If a = d, by arguments similar to those above we may show that e0 = f − 1,
+ea = g + 2 − f , e2a+1 = f − 1, and ei = 0 for all other i.
+11.4. ℓ-elementary divisors of S and K when m is odd, and ℓ | q + 1.
+11.4.0.1. Elementary divisors of S . We identify M i (A) with Mh i and
+i Aℓ with A. In this
+case ℓ | q + 1 is an odd prime with m odd. So we have vℓ ( m−1
+1 q ) = vℓ (r). We set
+hm−1i
+m−2
+vℓ ( 1 ) = vℓ (r) = a, and vℓ (s) = vℓ (q
++ 1) = d. Then vℓ (k) = a + d = vℓ (µ) and
+q
+vℓ (|S |) = a f + dg + a + d.
+By Lemma 10, we have U ⊂ M a+d , V s ⊂ M d , and V r ⊂ M a . We now apply Theorem
+14 and Lemma 7 to conclude the following.
+(1) Assume a < d, then V s ⊂ M a ⊂ M d . Since V r ⊂ M a , Theorem 14 implies
+dim(M a ) ≥ dim(U ⊥ ) = g + 1. As U ⊂ M a+d ⊂ M a , Theorem 14 implies
+dim(M a ) ≥ dim(U ⊥ ) ≥ g + 1. From above, we have dim(M a+d ) ≥ dim(U) = f .
+Now, a(g + 2 − (g + 1)) + d(g + 1 − f ) + (a + d) f = vℓ (|S |). By Lemma 7, setting
+j = 3, s1 = g + 2, s2 = g + 1, s3 = f , s4 = dim(ker(A)) = 1, t1 = a, t2 = d, and
+t3 = a + d, we have e0 = f − 1, ea = 1, ed = g − f + 1, ea+d = f , and ei = 0 for all
+other i.
+(2) If d < a, by arguments similar to those above, we can show that dim(M d ) ≥ g + 1.
+Since U ⊂ M a+d ⊂ M a and V r ⊂ M a , Theorem 14 implies dim(M a ) ≥ dim(C) ≥
+f + 1. From above, we have dim(M a+d ) ≥ dim(U) = f .
+Now, b(g + 2 − ( f + 1)) + d( f + 1 − f ) + (a + d) f = vℓ (|S |). By applying Lemma
+7, we get e0 = f − 1, ea = 1, ed = g − f + 1, ea+d = f , and ei = 0 for all other i.
+(3) If a = d, by arguments similar to those above, we get e0 = f − 1, ea = g − f + 2,
+ea+d = f , and ei = 0 for all other i.
+11.4.0.2. Elementary divisors of K. We identify M i (L)
+h with
+i M i and Lℓ with L. In this
+m−1
+case ℓ | q + 1 is an odd prime with m odd, we have vℓ ( m−1
++ 1) = 0, and
+1 q ) > 0, vℓ (q
+hmi
+hm−1i
+m−2
+vℓ ( 1 ) = 0. Setting vℓ ( 1 ) = a v2 (s) = vℓ (q
++ 1) = d, we have vℓ (t) = a, vℓ (u) = c,
+q
+
+q
+
+vℓ (v) = 0, and vℓ (|K|) = a f + dg. As L ≡ −A (mod 2a+d ), we have M i (L) = M i (A) for all
+i ≤ a + c. So we have U ⊂ M a+d , V s ⊂ M d , and V r ⊂ M a
+Using this fact and Lemma 7 we conclude the following.
+
+(1) If a < d, then M a ⊃ M d ⊃ V s . Since M a ⊃ V r as well, by Theorem 14 we have
+dim(M a ) ≥ g + 2, dim(M d ) ≥ g + 1, and dim(M a+d ) ≥ f .
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+27
+
+Now a(g + 2 − (g + 1)) + d(g + 1 − f ) + (a + b)( f − 1) = vℓ (|K|). So by Lemma 7,
+setting j = 3, s1 = g + 2, s2 = g + 1, s3 = f , s4 = dim(ker(L)) = 1, t1 = a, t2 = d,
+and t3 = a + d, we have e0 = f − 1, ea = 1, ed = g − f + 1, and ea+d = f − 1, and
+ei = 0 for all other i.
+(2) If a > d, we have Md ⊃ Ma . So by similar arguments dim(M d ) ≥ g + 2. And by
+the above we have dim(M a ) ≥ g + 1, and dim(M a+d ) ≥ f .
+Now a(g + 2 − ( f + 1)) + d( f + 1 − f ) + (a + d)( f − 1) = vℓ (|K|). By Lemma
+7, we have e0 = f − 1, ea = 1, ed = g − f + 1, and ea+d = f − 1, and ei = 0 for all
+other i.
+(3) If a = d, by arguments similar to those above, we have e0 = f − 1, ea = g − f + 2,
+e2a = f − 1, and ei = 0 for all other i.
+
+11.5. ℓ-elementary divisors of K when m is even and ℓ | q + 1.
+In this case we have q ≡ −1 (mod ℓ) and thus r ≡ s ≡ −2 (mod ℓ) and thus ℓ ∤ |S |.
+However we see that ℓ | t and ℓ | u and thus ℓ | |K|. In this section we compute the
+ℓ-elementary divisors of K.
+11.5.0.1. Elementary divisors
+of K. We identify M i (L) with M i and Lℓ with L. Set
+h i
+vℓ (qm−1 + 1) = c and vℓ ( m1 ) = b. Since m is odd, we have vℓ (s) = vℓ (qm−2 + 1) = 0.
+q
+So vℓ (t) = c, vℓ (u) = b, vℓ (v) = c + b, vℓ (µ) = 0, and vℓ (|K|) = c f + bg − (c + b).
+Lemma 10 gives us V r ⊂ Mc , V s ⊂ M b and U ′ ⊂ M b+c . We now use Lemma 7 to
+conclude the following.
+(1) If c < b, we have M c ⊃ M b and thus V s ⊂ Mc . Also since V r ⊂ Mc , Theorem 14
+implies U ⊥ ⊂ M c . Hence dim(M c ) ≥ g + 1. Again by Theorem 14 dim(M b ) ≥
+dim(V s ) ≥ g, and dim(M b+c ) ≥ dim(U ′ ) ≥ f − 1.
+So (c)(g + 1 − g) + (b)(g − ( f − 1)) + (b + c)( f − 1 − 1) = v2 (|K|). Now by Lemma
+7, setting j = 3, s1 = g + 1, s2 = g, s3 = f − 1, s4 = dim(ker(L)) = 1, t1 = c,
+t2 = b, and t3 = b + c, we have e0 = f , ec = 1, eb = g − f + 1, eb+c = f − 2, and
+ei = 0 for all other i.
+(2) If c > b, By arguments similar to those above we can show dim(M b ) ≥ g + 1. We
+also have dim(M c ) ≥ f , and dim(M b+c ) ≥ f − 1.
+So (b)(g + 1 − f ) + (c)( f − ( f − 1)) + (b + c)( f − 1 − 1) = v2 (|K|). Applying
+Lemma 7 as above, we get e0 = f , ec = 1, eb = g − f + 1, eb+c = f − 2, and ei = 0
+for all other i , 0.
+(3) If b = c, by similar arguments, we can show e0 = f , ec = g − f + 2, e2c = f − 2,
+and ei = 0 for all other i.
+
+12. ℓ-elementary divisors of S and K when Γ(V) = Γue (q, m), and ℓ | q + 1.
+Given the graph Γue (q, m) and a prime ℓ, table 13 shows that Aℓ (equivalently Lℓ ) is
+nilpotent if and only if ℓ | q + 1. In this section we compute the ℓ-elementary divisors of S
+and K when Γ(V) = Γue (q, m) and ℓ | q + 1.
+We set h = 21 , and z = m in Lemma 3 and Lemma 2 to get parameters for this graph.
+h i
+h i
+2m−3
+Thus Γue (q, m) is an SRG with parameters v = m1 2 (q2m−1 + 1), k = q2 m−1
++ 1)
+1 q2 (q
+q
+hm−2i
+hm−1i
+2
+4
+2m−5
+2m−3
+, λ = (q − 1) + q ((q)
++ 1) 1 2 , and µ = 1 2 (q
++ 1).
+q
+
+q
+
+28
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+The adjacency matrix
+s) =i (k, q2m−2 − 1,−(1 + q2m−3 )), with mulhmi eigenvalues (k, r,hm−1
+ A2has
+2m−3
+3
+ q 1 2 (q
++ 1) q 1 2 (q2m−1 + 1) 
+q
+q
+
+
+. So L has eigenvalues
+tiplicities (1, f, g) = 1,
+,
+
+
+q+1
+q−1
+ h i
+
+h i
+(0, t, u) = 0, m−1
+(1 + q2m−1 ), m1 2 (1 + q2m−3 ) with multiplicities (1, f, g).
+2
+1
+q
+
+q
+
+12.1. Submodule Structure. We now recall from §7 the definitions of C, C ′ U, U ′ , V r
+and V s in the context of the graph Γue . In this case G(V) = U(2m, q2). By Corollary 2.10,
+Corollary 4.5, and Lemma 4.6 of [13], we have the following result.
+Theorem 15. When ℓ | q + 1, the module U ′⊥ has a submodule M containing V s such
+that dim(M/V s ) = 1. The relative positions of M,U ⊥ , C, V s , V r , U, U ′ , and h1i in the
+Fℓ U(2m, q2) submodule structure of (U ′ )⊥ are given in the following diagrams.
+ℓ|m
+
+ℓ∤m
+(U ′ )✸⊥
+
+☛ ✸
+☛☛ ✸✸✸
+☛
+✸
+☛
+☛☛ U ⊥ ✸✸✸
+☛
+✷
+✸
+☛
+☛☛ ☛☛☛ ✷✷✷ ✸✸✸
+☛
+✸✸
+☛
+✷✷
+☛
+☛☛
+✷✷
+☛☛
+☛
+C
+✷✷ M
+☛☛
+✷③③
+☛
+☛
+③③✷✷
+☛
+③
+✷
+③③
+☛☛
+③③
+③
+③
+Vr
+Vs
+③③
+☞
+③③
+☞
+③
+☞
+③
+③③
+☞☞
+☞
+③③
+☞
+U❊
+☞☞
+❊❊
+☞
+❊❊
+☞☞
+❊❊
+❊❊ ☞☞
+☞
+
+h1i
+
+U′
+
+U ′⊥
+
+✌
+✌✌
+✌
+✌
+✌✌ U ⊥
+✌
+❈
+✌✌ ✌✌ ❈❈❈
+✌
+❈❈
+✌
+✌
+❈❈
+✌✌
+✌✌
+✌
+✌
+C
+M
+✌
+✌✌
+⑤⑤
+⑤
+✌
+✌
+⑤⑤
+✌✌
+⑤⑤
+⑤
+⑤
+Vr
+Vs
+⑤⑤
+⑤
+✌
+⑤
+⑤
+✌
+⑤
+✌✌
+⑤⑤
+✌
+⑤
+⑤
+✌
+U❈
+✌✌
+✌
+❈❈
+✌
+❈❈
+❈❈
+✌✌
+✌
+❈ ✌
+U′
+
+h1i
+
+q2m − 1
+(q2m − 1)(q2m−1 − q)
+, x :=
+Here δ := dim(V r /U) =
+, y := dim(V s /U ′ ) =
+q+1
+(q + 1)2
+2m
+2m−1
+(q − 1)(q
++ 1)
+dim(U ′ ) =
+, and dim(M/V s ) = dim(U/U ′ ) = dim(C/V r ) = 1.
+2
+(q − 1)(q − 1)
+12.2. ℓ-elementary divisors of S and K when ℓ | q + 1 and ℓ ∤ m.
+12.2.0.1. Elementary divisors of S . We identify
+h Mii (A) with M i and Aℓ with A. In this
+2m−3
+case, ℓ | q + 1 and ℓ ∤ m. Set vℓ (q2 − 1) = w, vℓ ( m−1
++ 1) = d. Then
+1 q2 ) = a, and vℓ (q
+vℓ (r) = w + a, vℓ (s) = d, vℓ (k) = vℓ (µ) = a + d, and vℓ (|S |) = (w + a) f + dg + a + d.
+Now s is an eigenvalue of valuation d and k is an eigenvalue of valuation a + d. So
+Lemma 8 implies V s ⊂ M d and h1i ⊂ M a+d ⊂ M d . So by Theorem 15, we have M d ⊃
+V s ⊕ h1i.
+Lemma 10 implies C ⊂ M a , U ⊂ M w+a+d , and V r ⊂ Mw+a .
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+For any positive integer n, we have q2n+1 + 1 = (q + 1)
+the following are true.
+2n+1
+1) vℓ (q
+hm−1i + 1) = vℓ (q + 1) if and only if ℓ | 2n + 1.
+2) vℓ ( 1 2 ) = 0 if and only if ℓ | m − 1.
+
+29
+
+h i 
+2n+1
+. Therefore if ℓ | q + 1,
+1
+−q
+
+q
+
+3) vℓ (q2 − 1) = vℓ (q + 1) if and only if ℓ , 2.
+h i
+Subcase 1:When ℓ ∤ m − 1. In this case, a = 0, since vℓ ( m−1
+1 q2 ) = 0. We have vℓ (|S |) =
+w f + dg + d. We apply Lemma 7 and Theorem 15 to arrive at the following results.
+(1) Assume w < d, then we have as M d ⊃ V s ⊕ h1i, and V r ⊂ M d ⊂ M w ⊃ V r . So by
+Theorem 15, U ⊥ = V r +V s ⊃ M w . We saw that M w+d ⊃ U. Again by Theorem 15,
+we have dim(M w ) ≥ dim(U ⊥ ) = f + g + 1 − dim(U) = f + g − x, dim(M d ) ≥ g + 1,
+and dim(M w+d ) ≥ dim(U) = x + 1.
+Now a( f + g − x − (g + 1)) + d((g + 1) − (x + 1)) + (w + d)(x + 1) = w f + dg + d =
+vℓ (|S |). So by Lemma 7, setting j = 3, s1 = f + g − x, s2 = g + 1, s3 = x + 1,
+s4 = dim(ker(A)) = 0, t1 = w, t2 = d, and t3 = w + d, we have e0 = x + 1,
+ew = f − x − 1, ed = g − x, ew+d = x + 1, and ei = 0 for all other i.
+(2) If w > d, by arguments similar to those above we can show that M d ⊃ U ⊥ ,
+M w ⊃ V r , and Mw+d ⊃ U. Applying Lemma 7 as above, we can conclude that
+e0 = x + 1, ew = f − x − 1, ed = g − x, ew+d = x + 1, and ei = 0 for all other i.
+(3) If w = d, again by arguments similar to those above, we can show that e0 = x + 1,
+ew = f + g − 2x − 1, ew+d = x + 1, and ei = 0 for all other i.
+Subcase 2: When ℓ | m − 1. In this case, a , 0, but ℓ ∤ 2m − 3. So d = vℓ (q2m−3 + 1) =
+vℓ (q + 1) ≤ vℓ (q2 − 1) = w, with the equality holding if and only if ℓ , 2. So we have either
+a ≤ d < w + a < w + a + d, or d < a < w + a < w + a + d.
+(1) If a < d < w + a < w + a + d, we have M d ⊂ M a . So by Theorem 15 M a ⊃
+M d ⊃ C + V s = (U ′ )⊥ . Since M w+a ⊃ V r and d < w + a, Theorem 15 implies
+M d ⊃ V s + V r = U ⊥ . We also have M w+a ⊃ V r and M w+a+d ⊃ U. Thus we
+have dim(M a ) ≥ dim(U ′⊥ ) = f + g + 1 − x, dim(M w ) ≥ dim(U ⊥ ) = f + g − x,
+dim(M w+a ) ≥ f , and dim(M w+a+d ) ≥ x + 1.
+Now,
+a( f + g + 1 − x − ( f + g − x)) + d( f + g − x − f ) + (w + d)( f − x − 1)
++(w + a + d)(x + 1)
+= (w + a) f + dg + d + a = vℓ (|S |).
+Thus by Lemma 7, setting j = 4, s1 = f + g + 1 − x, s2 = f + g − x, s3 = f ,
+s4 = x + 1, s5 = dim(ker(A)) = 0, t1 = a, t2 = d, t3 = w + a, and t4 = w + a + d,
+we conclude that e0 = x, ea = 1, ed = g − x, ew+a = f − x − 1, ew+a+d = x + 1, and
+ei = 0 for all other i.
+(2) If d < a < w + a < w + a + d, by arguments similar to those above, we can show
+M d ⊃ (U ′ )⊥ , M a ⊃ C M w+d ⊃ V r , and M w+a+d ⊃ U. Now by applying Lemma 7
+like above, we have e0 = x, ea = 1, ed = g − x, ew+a = f − x − 1, ew+a+d = x + 1,
+and ei = 0 for all other i.
+(3) If d = a < w + a < w + a + d, by similar arguments, M a ⊃ (U ′ )⊥ , M w+a ⊃ V r , and
+M w+a+d ⊃ U. Now by applying Lemma 7 like above, we can show that e0 = x,
+ea = ed = g + 1 − x, ew+a = f − x − 1, ew+a+d = x + 1, and ei = 0 for all other i.
+12.2.0.2. Elementary divisors of K. We identify M i (L) with M i and Lℓ with L.
+
+30
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+h i
+We set vℓ ( m−1
+) = a, vℓ (q2m−3 +1) = d, and vℓ (q2m−1 +1) = c. Then vℓ (k) = vℓ (µ) = a+
+2
+h 1i q
+
+d, vℓ (v) = vℓ m1 2 (q2m−1 + 1) = c. So vℓ (t) = a+c, vℓ (u) = d, and vℓ (|K|) = (a+c) f +dg−c.
+q
+
+As L(1) = 0, we have h1i ⊂ M i for all i. Since s is an eigenvalue of valuation d,
+Lemma 8 implies M d ⊃ V r . So by Theorem 15, we see that M d ⊃ V s ⊕ h1i. Since t is an
+eigenvalue of valuation a + c, Lemma 8 implies V r ⊂ M a+c . Lemma 10 gives us C ⊂ M a
+and U ′ ⊂ M a+c+d . Thus by Theorem 15, U ′ ⊕ h1i =hU ⊂i M a+c+d .
+Subcase 1: When ℓ ∤ m−1. In this case, a = 0, as vℓ ( m−1
+1 q2 ) = 0. Thus vℓ (|K|) = c f +dg−c.
+We apply Lemma 8, and Theorem 15 to conclude the following.
+(1) If c < d < d + c, From the information we gathered above, we have M c ⊃ V r
+and M c ⊃ M d ⊃ V s ⊕ h1i. Applying Theorem 15 gives us M c ⊃ U ⊥ and hence
+dim(M c ) ≥ f + g − x. We also have by Theorem 15, dim(M d ) ≥ g + 1 and
+dim(M d+c ) ≥ x + 1.
+Now we have, c( f + g − x − (g + 1)) + d(g + 1 − (x + 1)) + (c + d)(x + 1 − 1) =
+c f + dg − c = vℓ (|K|). So by Lemma 7, setting j = 3, s1 = f + g − x, s2 = g + 1,
+s3 = x + 1, s4 = dim(ker(L)) = 1, t1 = c, t2 = d, and t3 = c + d, we have e0 = x + 1,
+ec = f − x − 1, ed = g − x, ec+d = x, and ei = 0 for all other i.
+(2) If d < c < d + c, By arguments similar to those above, we can show M d ⊃ U ⊥ ,
+and dim(M d ) ≥ f + g − x; M c ⊃ V r , and dim(M c ) ≥ f + 1; and M d+c ⊃ U, and
+dim(M d+c ) ≥ x + 1. By applying Lemma 7 as above, we can show that e0 = x + 1,
+ec = f − x − 1, ed = g − x, ec+d = x, and ei = 0 for all other non-zero i.
+(3) If c = d < d + c, by arguments similar to those above we can show e0 = x + 1,
+ec = f + g − 2x − 1, ec+d = x, and ei = 0 for all other i.
+Subcase 2: When ℓ | m − 1. As q ≡ −1 (mod ℓ) and ℓ | m − 1, by the observations at
+the beginning of the subsection, we have c = d. We apply Lemma 7 and Theorem 15 to
+conclude the following.
+(1) Assume that a < c = d < a + d < a + c + d. As C ⊂ M a , and V s ⊂ M c ⊂ M d , by
+Theorem 15 M d ⊃ (U ′ )⊥ , and thus dim(M d ) ≥ f + g + 1 − x. Also by Theorem 15,
+since V r ⊂ M a+d ⊂ M c , M c ⊃ U ⊥ and thus dim(M c ) ≥ f + g − x. We also have
+U ⊂ M a+c+d , V r ⊂ M a+d , and thus dim(M d+a ) ≥ f , and dim(M a+c+d ) ≥ x + 1.
+We have a( f + g + 1 − x − ( f + g − x)) + c( f + g − x − ( f )) + (a + d)( f − (x + 1)) +
+(a + c + d)(x + 1 − 1) = (a + d) f + cg − (a + d) = vℓ (|K|). So by Lemma 7, setting
+j = 4, s1 = f + g + 1 − x, s2 = f + g − x, s3 = f , s4 = x + 1 s5 = dim(ker(L)) = 1,
+t1 = a, t2 = c, t3 = a + d, and t4 = a + c + d, we have e0 = x, ea = 1, ec = g − x,
+ea+d = f − x − 1, ea+c+d = x, and ei = 0 for all other non-zero i.
+(2) Assume that c = d < a < a + d < b + c + d. Then by arguments similar to those
+above, M c ⊃ C + V s = (U ′ )⊥ , M a ⊃ C, M a+d ⊃ V r , and M a+c+d ⊃ U. Now
+applying Lemma 7 as above, we have e0 = x, ea = 1, ec = g − x, ea+d = f − x − 1,
+ea+c+d = x, and ei = 0 for all other non-zero i.
+(3) If c = d = a < a + d < a + c + d, then by arguments similar to those above, we can
+show e0 = x, ec = g + 1 − x, ea+d = f − x − 1, ea+c+d = x, and ei = 0 for all other i.
+12.3. ℓ-elementary divisors of S and K when ℓ | q + 1, and ℓ | m.
+12.3.0.1. Elementary divisors
+h ofi S . We identify M i (A) with M i and Aℓ with A. In this
+2m−2
+case ℓ ∤ m − 1 and thus ℓ ∤ m−1
+− 1) = vℓ (q2 − 1). As ℓ ∤ 2m − 3 and
+1 q2 and vℓ (q
+ℓ ∤ 2m − 1, we have vℓ (s) = vℓ (q2m−3 + 1) = vℓ (q2m−1 + 1) = vℓ (q + 1) ≤ vℓ (q2 − 1). Set
+w = vℓ (q2 − 1) = vℓ (r) ,vℓ (q2m−3 + 1) = vℓ (s) = d.
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+31
+
+We have vℓ (|S |) = w f + dg + d, and vℓ (k) = vℓ (µ) = d
+Observe that d ≤ w < d + w. As r is an eigenvalue of valuation w ≥ d and s, k are
+eigenvalues of valuation d, by Lemma 8 and Theorem 15,
+M d ⊃ V r + V s = U ⊥ , and M w ⊃ V r . By Lemma 10, U ⊂ M w+d . Thus by Theorem 15,
+dim(M d ) ≥ f + g − x, dim(M w ) ≥ f and dim(M w+d ) ≥ x + 1.
+We have d( f + g − x − f ) + w( f − (x + 1)) + (d + w)(x + 1) = vℓ (|S |). So by Lemma 7,
+setting j = 3, s1 = f + g − x, s2 = f , s3 = x + 1, s4 = dim(ker(A)) = 0, t1 = d, t2 = w, and
+t3 = w + d, we have e0 = x + 1, ed = g − x, ew = f − x − 1, ew+d = x + 1, and ei = 0 for all
+other i.
+12.3.0.2. Elementary divisors
+hm−1i of K. We identify M i (L) with M i and Lℓ with L. Since
+ℓ ∤ m − 1, we have ℓ ∤ 1 2 and thus vℓ (q2m−2 − 1) = vℓ (q2 − 1). As ℓ ∤ 2m − 3 and
+q
+
+2m−3
+ℓ ∤ 2m − 1, we have vℓ (s)
++ 1) = vℓ (q2m−1 + 1) = vℓ (q + 1) ≤ vℓ (q2 − 1). Set
+h =i vℓ (q
+m
+2m−1
+vℓ (q
++ 1) = d and vℓ 1 2 = b.
+q
+We have vℓ (k) = vℓ (µ) = d, vℓ (v) = b + d, vℓ (t) = d, vℓ (u) = d + b, and vℓ (|K|) =
+d f + (d + b)g − (b + d).
+As L(1) = 0, we have h1i ⊂ M i for all i. Since t is an eigenvalue of valuation d,
+and u is an eigenvalue of valuation b + d, by Lemma 8 and Theorem 15, we see that
+M d ⊃ V r + V s = U ⊥ and M d+b ⊃ V s .
+By Lemma 10, we have U ⊂ M 2d and U ′ ⊂ M b+2d .
+We apply Lemma 7 and Theorem 15 we arrive at the following conclusions.
+
+(1) If b < d, 2d > b + d, we have M b+d ⊃ M 2d + V s ⊃ U + V s . Thus by Theorem 15,
+we see that M b+d ⊃ M and thus dim(M b+d ) ≥ g + 1. Since M d ⊃ U ⊥ , M 2d ⊃ U
+and M b+2d ⊃ U ′ , Theorem 15 implies dim(M)d ≥ f + g − x dim(M 2d ) ≥ x + 1, and
+dim(M b+2d ) ≥ x.
+Now, d( f +g− x−(g+1))+(b+d)(g+1−(x+1))+2d(x+1− x)+(b+2d)(x−1) =
+vℓ (|K|). So by Lemma 7, setting j = 4, s1 = f + g − x, s2 = g + 1, s3 = x + 1,
+s4 = x, s5 = dim(ker(L)) = 1, t1 = d, t2 = b + d, t3 = 2d, and t4 = b + 2d, we have
+e0 = x + 1, ed = f − x − 1, eb+d = g − x, e2d = 1, eb+2d = x − 1, and ei = 0 for all
+other i.
+(2) If b > d, by similar arguments, M 2d ⊃ M, M b+d ⊃ V s , M d ⊃ U ⊥ , M 2d ⊃ U
+and M b+2d ⊃ U ′ . Applying Lemma 7 like in the above case, we have e0 = x + 1,
+ed = f − x − 1, eb+d = g − x, e2d = 1, eb+2d = x − 1, and ei = 0 for all other i.
+(3) If b = d, by arguments similar to those above, we have e0 = x + 1, eb = f − x − 1,
+eb+d = g − x + 1, ed+2b = x − 1, and ei = 0 for all other i.
+
+13. ℓ-elementary divisors of S and K when Γ(V) = Γuo (q, m), and ℓ | q + 1.
+Given the graph Γuo (q, m) and a prime ℓ, table 13 shows that Aℓ (equivalently Lℓ ) is
+nilpotent if and only if ℓ | q + 1. In this section we compute the ℓ-elementary divisors of S
+and K when Γ(V) = Γuo (q, m) and ℓ | q + 1.
+From now on in this section, we denote Γuo (q, m) by Γuo , and ℓ is a prime that meets
+the description in the previous paragraph. We set h = 23 , and z = m in Lemma 3 and
+Lemma
+h i 2 to get parametersh forithis graph. Thus Γuo (q, m) is an SRG with hparameters
+i
+2m−1
+v = m1 2 (q2m+1 + 1), k = q2 m−1
++ 1), λ = (q2 − 1) + q4 ((q)2m−3 + 1) m−2
+1 q2 (q
+1 q2 , and
+q
+h i
+µ = m−1
+(q2m−1 + 1).
+2
+1
+q
+
+32
+
+VENKATA RAGHU TEJ PANTANGI AND PETER SIN.
+
+2m−1
+The adjacency matrix A has
+=i (k, q2m−2 − 1,
+)) with
+hmieigenvalues (k, r, hs)
+ −(1 + q
+m−1
+3
+2m−1
+2
+2m−2
+ q 1 2 (q
++ 1) q 1 2 (q
+− 1) 
+q
+q
+
+. So the Laplacian L
+multiplicities (1, f, g) = 1,
+,
+
+
+q+1
+q−1
+ h i
+
+hmi
+2m+1
+2m−1
+has eigenvalues (0, t, u) = (0, k − r, k − s) = 0, m−1
+(1
++
+q
+),
+(1
++
+q
+)
+with
+1 q2
+1 q2
+multiplicities (1, f, g).
+
+13.1. Submodule structure. We now recall from §7 the definitions of C, C ′ U, U ′ , V r
+and V s in the context of the graph Γuo . In this case G(V) = U(2m + 1, q2). By Corollary
+2.10, Corollary 5.6, and Proposition 5.14 of [13], we have the following result.
+Theorem 16. If ℓ | q + 1, the following are true.
+(1) If ℓ ∤ m, then C ⊃ V r ⊃ U = h1i ⊕ V s ⊃ V s = U ′ .
+(2) If ℓ | m, then C ⊃ V r ⊃ U ⊃ V s = U ′ ⊃ h1i.
+(3) We have dim(C) = f + 1 and dim(U) = g + 1.
+13.2. Elementary divisors of S and K, when ℓ ∤ m, and ℓ | q + 1.
+13.2.0.1. Elementary
+h idivisors of S . We identify M i (A) with M i and Aℓ with A. We set
+2m−1
+vℓ (q2 − 1) = w, vℓ ( m−1
++ 1) = d. So we have vℓ (r) = w + a, vℓ (s) = d,
+1 q2 ) = a and vℓ (q
+vℓ (k) = vℓ (µ) = a + d, and vℓ (|S |) = (w + a) f + dg + a + d.
+We have a < w + a < w + a + d. As r is an eigenvalue of valuation w + a, by Lemma
+8, we have M a+w ⊃ V r . By Lemma 10, M a ⊃ C, and M w+a+d ⊃ U. Thus by Theorem 16,
+dim(M a ) ≥ f + 1, dim(M w+a ) ≥ f , and dim(M w+a+d ) ≥ g + 1.
+Now, a( f +1− f )+(w+a)( f −(g+1))+(w+a+d)(g+1) = (w+a) f +dg+a+w = vℓ (|S |).
+So by Lemma 7, setting j = 3, s1 = f + 1, s2 = f , s3 = g + 1, s4 = dim(ker(A)) = 0, t1 = a,
+t2 = w + a, and t3 = w + a + d, we have e0 = g, ea = 1, ew+a = f − g − 1, ew+a+d = g + 1,
+and ei = 0 for all other i.
+13.2.0.2.
+h i Elementary divisors of K. We identify M i (L) with M i and Lℓ with L. We set
+2m−1
+vℓ ( m−1
++ 1) = c, and vℓ (s) = vℓ (q2m+1 + 1) = d So we have vℓ (t) = a + d,
+1 q2 ) = a, vℓ (q
+vℓ (u) = c, vℓ (v) = d, and vℓ (|K|) = (a + d) f + cg − d.
+By Lemma 10 we have C ⊂ M a and U ⊂ M a+d+c . As t is an eigenvalue of valuation
+a + d by Lemma 8, we have M a+d ⊃ V t = V r . By Theorem 16, we have dim(M a ) ≥ f + 1,
+dim(M a+d ) ≥ f , and dim(M a+c+d ) ≥ g + 1.
+Now a( f + 1 − f ) + (a + d)( f − (g + 1)) + (a + c + d)(g + 1 − 1) = vℓ (|K|). So by Lemma
+7, setting j = 3, s1 = f + 1, s2 = f , s3 = g + 1, s4 = dim(ker(L)) = 1, t1 = a, t2 = a + b,
+and t3 = a + b + c, we have e0 = g, ea = 1, ed+a = f − g − 1, ed+a+c = g, and ei = 0 for all
+other i.
+13.3. Elementary divisors of S and K, when ℓ | m, and ℓ | q + 1.
+13.3.0.1. Elementary divisors of S . We identify M i (A) with M i and Aℓ with A. As ℓ | m
+and q ≡ −1 (mod ℓ), we have vℓ (q2 − 1) = vℓ (r), and vℓ (s) = vℓ (k) =. Set vℓ (q2 − 1) = w
+and vℓ (q2m−1 + 1) = d. We have vℓ (|S |) = w f + dg + d.
+As r is an eigenvalue of valuation w, Lemma 8 implies V r ⊂ M w . By Theorem 10, we
+have M w+d ⊃ U. By Theorem 16, we have dim(M w ) ≥ f , and dim(M w+d ) ≥ g + 1.
+Now, w( f − (g + 1)) + (w + d)(g + 1) = vℓ (|S |). So by Lemma 7, setting j = 2, s1 = f ,
+s2 = g + 1, s3 = dim(ker(A)) = 0, t1 = w, and t2 = w + d, we have e0 = g + 1, ew = f − g − 1,
+ew+d = g + 1, and ei = 0 for all other i.
+
+SMITH AND CRITICAL GROUPS OF POLAR GRAPHS.
+
+33
+
+13.3.0.2. Elementary divisors of K. We identifyh M
+i i (L) with M i and Lℓ with L. As ℓ | m,
+we have vℓ (q2m+1 + 1) = vℓ (q2m−1 + 1). We set vℓ ( m1 2 ) = b and vℓ (q2m+1 + 1) = d. We have
+q
+vℓ (t) = d, vℓ (u) = b + d, vℓ (v) = b + d, and vℓ (|K|) = d f + (b + d)g − (b + d).
+As t is an eigenvalue of valuation d, we have M d ⊃ V r . Lemma 10 gives us M b+2d ⊃
+U ′ and U ⊂ M 2d . By Theorem 16, we have dim(M d ) ≥ f , dim(M 2d ) ≥ g + 1, and
+dim(M b+2d ) ≥ g.
+Now, d( f − (g + 1)) + (2d)(g + 1 − g) + (b + 2d)(g − 1) = vℓ (|K|). So by Lemma 7, setting
+j = 3, s1 = f , s2 = g + 1, s3 = g, s4 = dim(ker(L)) = 1, t1 = d, t2 = 2d, and t3 = b + 2d,
+we have e0 = g + 1, ed = f − g − 1, e2d = 1, eb+2d = g − 1, and ei = 0 for all other i.
+Acknowledgements
+This work was partially supported by a grant from the Simons Foundation (#204181 to
+Peter Sin). We thank the anonymous referees for valuable suggestions and comments.
+References
+[1] N.L. Biggs. Chip-firing and the critical group of a graph. Journal of Algebraic Combinatorics, 9(1):25–45,
+Jan 1999.
+[2] Andries Brouwer, Joshua Ducey, and Peter Sin. The elementary divisors of the incidence matrix of skew
+lines in PG(3, q). Proceedings of the American Mathematical Society, 140(8):2561–2573, 2012.
+[3] Andries E. Brouwer, Arjeh M. Cohen, and Arnold Neumaier. Distance regular graphs. Springer, 1989.
+[4] Andries E. Brouwer and Willem H. Haemers. Spectra of graphs. Universitext. Springer, New York, 2012.
+[5] David B. Chandler, Peter Sin, and Qing Xiang. The Smith and critical groups of Paley graphs. Journal of
+Algebraic Combinatorics, 41(4):1013–1022, Jun 2015.
+[6] Deepak Dhar. Self-organized critical state of sandpile automaton models. Physical Review Letters,
+64(14):1613, 1990.
+[7] Joshua E Ducey and Peter Sin. The smith group and the critical group of the grassmann graph of lines in
+finite projective space and of its complement. arXiv preprint arXiv:1706.01294, 2017.
+[8] JM Lataille, Peter Sin, and Pham Huu Tiep. The modulo 2 structure of rank 3 permutation modules for odd
+characteristic symplectic groups. Journal of Algebra, 268(2):463–483, 2003.
+[9] Martin W Liebeck. Permutation modules for rank 3 unitary groups. Journal of Algebra, 88(2):317–329,
+1984.
+[10] Martin W Liebeck. Permutation modules for rank 3 symplectic and orthogonal groups. Journal of Algebra,
+92(1):9–15, 1985.
+[11] Dino Lorenzini. Smith normal form and Laplacians. Journal of Combinatorial Theory, Series B, 98(6):1271
+– 1300, 2008.
+[12] Peter Sin. The critical groups of the Peisert graphs P∗ (q). arXiv preprint arXiv:1606.00870, 2016.
+[13] Peter Sin and Pham Huu Tiep. Rank 3 permutation modules of the finite classical groups. Journal of Algebra,
+291(2):551–606, 2005.
+[14] Richard P Stanley. Smith normal form in combinatorics. Journal of Combinatorial Theory, Series A,
+144:476–495, 2016.
+E-mail address: pvrt1990@ufl.edu
+E-mail address: sin@ufl.edu
+Department of Mathematics, University of Florida, Gainesville, FL 32611-8105, USA.
+
+

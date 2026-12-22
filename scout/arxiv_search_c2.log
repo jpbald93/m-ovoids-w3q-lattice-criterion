@@ -1,0 +1,32 @@
+ERR all:"hemisystems" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"hemisystems" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"hemisystems" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"hemisystems" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"ovoids" AND all:"Gauss sums" HTTP Error 429: Unknown Error
+ERR all:"ovoids" AND all:"Gauss sums" HTTP Error 429: Unknown Error
+ERR all:"ovoids" AND all:"Gauss sums" HTTP Error 429: Unknown Error
+ERR all:"ovoids" AND all:"Gauss sums" HTTP Error 429: Unknown Error
+ERR all:"tight sets" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"tight sets" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"tight sets" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"tight sets" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"p-rank" AND all:"symplectic" HTTP Error 429: Unknown Error
+ERR all:"p-rank" AND all:"symplectic" HTTP Error 429: Unknown Error
+ERR all:"p-rank" AND all:"symplectic" HTTP Error 429: Unknown Error
+ERR all:"p-rank" AND all:"symplectic" HTTP Error 429: Unknown Error
+ERR all:"modular equality" AND all:"m-ovoids" HTTP Error 429: Unknown Error
+ERR all:"modular equality" AND all:"m-ovoids" HTTP Error 429: Unknown Error
+ERR all:"modular equality" AND all:"m-ovoids" HTTP Error 429: Unknown Error
+ERR all:"modular equality" AND all:"m-ovoids" HTTP Error 429: Unknown Error
+ERR all:"elliptic quadrics" AND all:"formalization" HTTP Error 429: Unknown Error
+ERR all:"elliptic quadrics" AND all:"formalization" HTTP Error 429: Unknown Error
+== all:"elliptic quadrics" AND all:"formalization" -> 1
+   2611.07085v1 2026 The square function estimates for cones in arbitrary dimensions and elliptic quadrics
+== all:"m-ovoid" AND all:"enumeration" -> 0
+== all:"m-ovoid" AND all:"cyclotomic" -> 1
+   1809.03007v1 2018 Cyclotomy, difference sets, sequences with low correlation, strongly regular graphs, and related geometric substructures
+== all:"ovoid" AND all:"cyclic group" AND all:"PG(3," -> 0
+== all:"ovoids" AND all:"W(3,q)" -> 3
+   2203.04553v1 2022 On large partial ovoids of symplectic and Hermitian polar spaces
+   2106.03402v1 2021 On near-MDS codes and caps
+   1601.04133v3 2016 Maximal Non-commuting Sets in Certain Unipotent Upper-triangular Linear Groups

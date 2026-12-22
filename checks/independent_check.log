@@ -1,0 +1,42 @@
+PASS  q=13: T symmetric
+PASS  q=13: T row sums q^2+q+1
+PASS  q=13: trace T = q^2+10q+1 -- 300
+PASS  q=13: T^2 = q^2 I + K(q+1) J
+PASS  q=13: spectrum multiplicities 1, 5q+9, 5q -- {183: 1, 13: 74, -13: 65}
+PASS  q=13: rank_q(T) = N1+1 -- 28 vs 27+1
+PASS  q=13: rank_q(T+qI-(q+1)/10 J) = N1 -- 27 vs 27
+PASS  q=13: rank_2(T+I+J) = 5q+1 -- 66 vs 66
+PASS  q=13: x1 = alpha(T-qI)e0 + beta 1 satisfies A x1 = (q+1)1
+PASS  q=13: alpha*K + beta*(q+1) = 1
+PASS  q=17: T symmetric
+PASS  q=17: T row sums q^2+q+1
+PASS  q=17: trace T = q^2+10q+1 -- 460
+PASS  q=17: T^2 = q^2 I + K(q+1) J
+PASS  q=17: spectrum multiplicities 1, 5q+9, 5q -- {307: 1, 17: 94, -17: 85}
+PASS  q=17: rank_q(T) = N1+1 -- 34 vs 33+1
+PASS  q=17: rank_q(T+qI-(q+1)/10 J) = N1 -- 33 vs 33
+PASS  q=17: rank_2(T+I+J) = 5q+1 -- 86 vs 86
+PASS  q=17: x1 = alpha(T-qI)e0 + beta 1 satisfies A x1 = (q+1)1
+PASS  q=17: alpha*K + beta*(q+1) = 1
+PASS  classes_q13_m5.json: 14 classes, 560 solutions
+PASS  q=13: all 14 Appendix-A classes satisfy |P^perp cap O| = 5*14 - 13[P in O] on all 2380 points
+PASS  q=13: Appendix-A class 11 list is one of the 14 class representatives
+PASS  q=13, m=5: the 560 solutions split into 14 Gamma-orbits of length 40
+PASS  q=13, m=5: all 560 solutions meet Prop 2.6(a),(b)
+PASS  enum_q13_m2.json: 22 solutions satisfy (T+qI)x = m(q+1)1 in integers; complete=True
+PASS  enum_q13_m4.json: 1126 solutions satisfy (T+qI)x = m(q+1)1 in integers; complete=True
+PASS  enum_q17_m2.json: 19 solutions satisfy (T+qI)x = m(q+1)1 in integers; complete=True
+PASS  enum_q17_m2.json: Gamma-orbits = 6 -- 6
+PASS  enum_q17_m4.json: 466 solutions satisfy (T+qI)x = m(q+1)1 in integers; complete=True
+PASS  enum_q17_m4.json: Gamma-orbits = 50 -- 50
+PASS  q=13: det(lat basis Gram) = (q+1) 2^(5q) q^N1 exactly -- log10 = 50.790, N1 = 27
+PASS  q=13: basis rank = 5q and A*basis = 0
+PASS  q=17: det(lat basis Gram) = (q+1) 2^(5q) q^N1 exactly -- log10 = 67.448, N1 = 33
+PASS  q=17: basis rank = 5q and A*basis = 0
+PASS  Table 4 a = N1+1 for the eight primes
+PASS  Table 4 invariant factors = 1^a, q^(5q+1-a), (2q)^8, 2q(q+1)
+PASS  Theorem 6.1 log10 det(L0) formula matches full_det.json (q odd prime rows)
+PASS  Theorem 6.1 log10 det(L0) formula matches local_snf.json (q odd prime rows)
+PASS  Theorem 6.4 multiplicities c+1, f-c-q^2, q^2-1, 1 match computed invariant factors (q=3..17)
+PASS  Theorem 6.4 multiplicity arithmetic: sums to f+1 and f-c-q^2 >= q
+ALL INDEPENDENT CHECKS PASSED

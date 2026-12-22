@@ -1,0 +1,6 @@
+W(3,3): v=40, g=15, log10 det(L) = 4.94, det(L)^(1/g) = 2.1361; invariant factors {1: 11, 3: 5, 6: 8, 24: 1}; 0 s
+   log10 predicted numbers of m-ovoids:  m=1: 1.2  m=2: 2.1
+W(3,5): v=156, g=65, log10 det(L) = 22.40, det(L)^(1/g) = 2.2115; invariant factors {1: 36, 5: 30, 10: 24, 60: 1}; 0 s
+   log10 predicted numbers of m-ovoids:  m=1: 1.0  m=2: 7.6  m=3: 9.3
+W(3,7): v=400, g=175, log10 det(L) = 62.29, det(L)^(1/g) = 2.2694; invariant factors {1: 85, 7: 91, 14: 48, 112: 1}; 23 s
+   log10 predicted numbers of m-ovoids:  m=1: -8.5  m=2: 12.0  m=3: 20.5  m=4: 22.9

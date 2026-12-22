@@ -1,0 +1,10 @@
+q=17: rank n=85, log10 det(L) = 33.72
+  m= 1 (and 17): r_m^2 =    9.44, log10 of predicted number of solutions =   -23.11
+  m= 2 (and 16): r_m^2 =   17.78, log10 of predicted number of solutions =   -11.44
+  m= 3 (and 15): r_m^2 =   25.00, log10 of predicted number of solutions =    -5.15
+  m= 4 (and 14): r_m^2 =   31.11, log10 of predicted number of solutions =    -1.11
+  m= 5 (and 13): r_m^2 =   36.11, log10 of predicted number of solutions =     1.64
+  m= 6 (and 12): r_m^2 =   40.00, log10 of predicted number of solutions =     3.53
+  m= 7 (and 11): r_m^2 =   42.78, log10 of predicted number of solutions =     4.77
+  m= 8 (and 10): r_m^2 =   44.44, log10 of predicted number of solutions =     5.47
+  m= 9 (and  9): r_m^2 =   45.00, log10 of predicted number of solutions =     5.70

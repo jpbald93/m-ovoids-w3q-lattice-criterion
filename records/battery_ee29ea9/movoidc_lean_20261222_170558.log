@@ -1,0 +1,37 @@
+LEANCHECK movoidc_lean Tue Dec 22 05:05:58 PM UTC 2026
+PASS (21 declarations, standard axioms only)
+ok card_of_solution_conclusion rejected
+ok eigen_mult_conclusion rejected
+ok A_mul_x1_conclusion rejected
+ok coset_solutions_statement rejected
+ok cube_dist_conclusion rejected
+ok thm64_mult_conclusion rejected
+ALL 6 TAMPERING TESTS REJECTED
+2026-12-22 17:12:49 step2b 20/35
+2026-12-22 17:16:18 step2b 30/35
+2026-12-22 17:16:42 layer 8b: 0 witness links, 0 rejected claims
+2026-12-22 17:16:42 ALL DONE
+
+see inventory.md for the definition table
+GAPCHECK DONE
+linter (library): 0 warnings in 4 files
+linter (scratch): 0 warnings in 0 files
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (21 declarations, standard axioms only) |
+| tamper (layer 2) | 6/6 planted defects rejected, ALL TAMPERING TESTS REJECTED |
+| baseline build | 4 of 4 files ok |
+| conclusion mutations (layer 4) | **141/143 rejected** (141 by error, 0 by timeout/heartbeat); 2 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 26 probed ok — no-hyp 9 |
+| satisfiability (layer 8) | 14/35 certified [0 with hypotheses, 14 hypothesis-free binders, 0 closed], 21 unresolved, 0 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 0 theorems linked (0 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 14/35 credited, 21 unresolved |
+| hypothesis ablation (layer 6) | 38 needed, **0 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 0 warnings in 4 files |
+| linter, scratch (layer 7) | 0 warnings in 0 files |
+| bridge inventory (layer 9) | 12 notions, 1 has-bridge, 11 NO-BRIDGE (see inventory.md) |
+
+mutation survivors (classify by hand): `M_pos` [lit0->1@1] ; `cube_term_ge` [lit2->3@12] own proof compiled; downstream errors at lines [216, 233]
+
+satisfiability not certified (recorded as unresolved, not success): `bridge_card_of_solution` (unresolved), `bridge_A_mul_x1` (unresolved), `bridge_coset_solutions` (unresolved), `bridge_coset_nearest` (unresolved), `bridge_eigen_mult_arith` (unresolved), `bridge_thm64_mult` (unresolved), `thm64_mult` (unresolved), `bridge_card_of_solution` (unresolved), `bridge_A_mul_x1` (unresolved), `bridge_coset_solutions` (unresolved), `bridge_coset_nearest` (unresolved), `bridge_eigen_mult_arith` (unresolved), `bridge_thm64_mult` (unresolved), `sum_T_mulVec` (unresolved), `A_one` (unresolved), `sum_A_mulVec` (unresolved), `card_of_solution` (unresolved), `eigen_mult_arith` (unresolved), `A_mul_x1` (unresolved), `coset_solutions` (unresolved), `coset_nearest` (unresolved)
+== REPORT $HOME/leancheck/reports/movoidc_lean_20261222_170558.md
+LEANCHECK DONE Tue Dec 22 05:19:05 PM UTC 2026

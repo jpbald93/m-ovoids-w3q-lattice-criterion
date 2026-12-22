@@ -1,0 +1,3 @@
+grp_q13_DS.txt, m=5: V=120, rank n=57, log10 det(L) = 23.088, det^(1/n) = 2.5412; r^2 = 27.596; Gaussian-heuristic prediction 10^1.93; setup 0 s
+   estimated enumeration nodes 10^7.5
+   0 solutions (complete: True); enumeration 0.9 s

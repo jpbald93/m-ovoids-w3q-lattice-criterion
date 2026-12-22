@@ -1,0 +1,3 @@
+cyc_q17_j5.txt, m=5: V=180, rank n=85, log10 det(L) = 33.724, det^(1/n) = 2.4932; r^2 = 36.111; Gaussian-heuristic prediction 10^1.64; setup 0 s
+   estimated enumeration nodes 10^10.6
+   0 solutions (complete: True); enumeration 1794.3 s

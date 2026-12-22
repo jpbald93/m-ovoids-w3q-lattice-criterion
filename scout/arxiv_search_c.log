@@ -1,0 +1,66 @@
+== all:"m-ovoids" -> 18
+   1206.5615v3 2012 On m-ovoids of dual twisted triality hexagons
+   1909.07954v1 2019 On $m$-ovoids of Symplectic Polar Spaces
+   2207.01128v1 2022 The $m$-ovoids of ${\cal W}(5,2)$
+   1610.00570v1 2016 Relative $m$-ovoids of elliptic quadrics
+   2208.13023v3 2022 On $m$-ovoids of finite classical polar spaces with an irreducible transitive automorphism group
+   2111.07350v1 2021 A modular equality for $m$-ovoids of elliptic quadrics
+   2305.06285v2 2023 Some non-existence results on $m$-ovoids in classical polar spaces
+   2307.03542v2 2023 On $m$-ovoids of $Q^+(7,q)$ with $q$ odd
+   2406.03043v3 2024 New bounds and constructions for large partial $m$-ovoids and related structures
+   1612.07187v2 2016 On $m$-ovoids of regular near polygons
+   2310.14739v1 2023 Regular ovoids and Cameron-Liebler sets of generators in polar spaces
+   1509.00550v2 2015 A family of $m$-ovoids of parabolic quadrics
+   1905.06085v2 2019 An infinite family of $m$-ovoids of $Q(4,q)$
+   1809.03007v1 2018 Cyclotomy, difference sets, sequences with low correlation, strongly regular graphs, and related geometric substructures
+   2309.06821v1 2023 An infinite family of $m$-ovoids of the hyperbolic quadrics $\mathcal{Q}^+(7,q)$
+   1706.05460v1 2017 Strongly regular Cayley graphs from partitions of subdifference sets of the Singer difference sets
+   2107.05207v2 2021 Implications of vanishing Krein parameters on Delsarte designs, with applications in finite geometry
+   2409.11131v3 2024 On Geometry and Combinatorics of Finite Classical Polar Spaces
+== all:"m-ovoids" AND all:"lattice" -> 0
+== all:"ovoid" AND all:"lattice enumeration" -> 0
+== all:"ovoids" AND all:"closest vector" -> 0
+== all:"designs" AND all:"lattice enumeration" -> 0
+== all:"market split" AND all:"lattice" -> 2
+   2508.08702v2 2025 Solving the Market Split Problem with Lattice Enumeration
+   2611.25087v1 2026 SailSearch: Agent-Assisted Discovery in Combinatorial Optimization
+== all:"Smith normal form" AND all:"polar graphs" -> 0
+== all:"Smith normal form" AND all:"symplectic" -> 1
+   1405.3909v2 2014 Poisson Geometry of Monic Matrix Polynomials
+== all:"Smith normal form" AND all:"incidence matrix" -> 5
+   1304.2005v2 2013 Integer invariants of an incidence matrix related to Rota's basis conjecture
+   1807.00544v2 2018 Eigenvectors of Laplacian or signless Laplacian of Hypergraphs Associated with Zero Eigenvalue
+   1901.08222v1 2019 Eigenvectors of Z-tensors associated with least H-eigenvalue with application to hypergraphs
+   2611.23164v1 2026 Determining Compatible Groups in $Γ$-Zonal Labelings
+   1707.07414v5 2017 Eigenvariety of Nonnegative Symmetric Weakly Irreducible Tensors Associated with Spectral Radius and Its Application to Hypergraphs
+== all:"critical group" AND all:"polar graph" -> 1
+   1706.08175v3 2017 Smith and Critical groups of Polar Graphs
+== all:"invariant factors" AND all:"generalized quadrangle" -> 0
+== all:"Gauss sum" AND all:"ovoid" -> 0
+== all:"Gauss sums" AND all:"quadrangle" -> 0
+== all:"cyclotomic classes" AND all:"ovoid" -> 1
+   1809.03007v1 2018 Cyclotomy, difference sets, sequences with low correlation, strongly regular graphs, and related geometric substructures
+== all:"cyclic presentation" AND all:"ovoid" -> 1
+   2410.04126v2 2024 Ovoids in the cyclic presentation of PG(3,q)
+== all:"elliptic quadric" AND all:"m-ovoid" -> 4
+   1610.00570v1 2016 Relative $m$-ovoids of elliptic quadrics
+   2111.07350v1 2021 A modular equality for $m$-ovoids of elliptic quadrics
+   2207.01128v1 2022 The $m$-ovoids of ${\cal W}(5,2)$
+   2307.03542v2 2023 On $m$-ovoids of $Q^+(7,q)$ with $q$ odd
+== all:"elliptic quadrics" AND all:"m-ovoid" -> 4
+   1610.00570v1 2016 Relative $m$-ovoids of elliptic quadrics
+   2111.07350v1 2021 A modular equality for $m$-ovoids of elliptic quadrics
+   2307.03542v2 2023 On $m$-ovoids of $Q^+(7,q)$ with $q$ odd
+   2207.01128v1 2022 The $m$-ovoids of ${\cal W}(5,2)$
+== all:"m-ovoids" AND all:"W(3,13)" -> 0
+== all:"m-ovoids" AND all:"W(3,17)" -> 0
+ERR all:"hemisystems" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"ovoids" AND all:"Gauss sums" HTTP Error 429: Unknown Error
+ERR all:"tight sets" AND all:"lattice" HTTP Error 429: Unknown Error
+ERR all:"p-rank" AND all:"symplectic" HTTP Error 429: Unknown Error
+ERR all:"modular equality" AND all:"m-ovoids" HTTP Error 429: Unknown Error
+ERR all:"elliptic quadrics" AND all:"formalization" HTTP Error 429: Unknown Error
+ERR all:"m-ovoid" AND all:"enumeration" HTTP Error 429: Unknown Error
+ERR all:"m-ovoid" AND all:"cyclotomic" HTTP Error 429: Unknown Error
+ERR all:"ovoid" AND all:"cyclic group" AND all:"PG(3," HTTP Error 429: Unknown Error
+ERR all:"ovoids" AND all:"W(3,q)" HTTP Error 429: Unknown Error

@@ -1,0 +1,6 @@
+q=13: invariant factors {1: 28, 13: 38, 26: 8, 364: 1}; pattern HOLDS; log10 det(L) = 25.395; log10 P at (q+1)/2-2, (q+1)/2: 3.6, 4.8
+q=17: invariant factors {1: 34, 17: 52, 34: 8, 612: 1}; pattern HOLDS; log10 det(L) = 33.724; log10 P at (q+1)/2-2, (q+1)/2: 4.8, 5.7
+q=37: invariant factors {1: 68, 37: 118, 74: 8, 2812: 1}; pattern HOLDS; log10 det(L) = 81.170; log10 P at (q+1)/2-2, (q+1)/2: 4.2, 4.7
+q=53: invariant factors {1: 96, 53: 170, 106: 8, 5724: 1}; pattern HOLDS; log10 det(L) = 122.656; log10 P at (q+1)/2-2, (q+1)/2: 0.1, 0.4
+q=73: invariant factors {1: 130, 73: 236, 146: 8, 10804: 1}; pattern HOLDS; log10 det(L) = 176.057; log10 P at (q+1)/2-2, (q+1)/2: -6.8, -6.5
+q=97: invariant factors {1: 170, 97: 316, 194: 8, 19012: 1}; pattern HOLDS; log10 det(L) = 241.878; log10 P at (q+1)/2-2, (q+1)/2: -16.7, -16.5

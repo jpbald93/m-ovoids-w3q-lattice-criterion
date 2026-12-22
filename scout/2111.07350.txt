@@ -1,0 +1,923 @@
+A modular equality for m–ovoids of elliptic quadrics
+Alexander L. Gavrilyuk∗
+
+Klaus Metsch†
+
+Francesco Pavese‡
+
+arXiv:2111.07350v1 [math.CO] 14 Nov 2021
+
+November 16, 2021
+
+Abstract
+An m-ovoid of a finite polar space P is a set O of points such that every maximal subspace of
+P contains exactly m points of O. In the case when P is an elliptic quadric Q− (2r + 1, q) of rank
+r in F2r+2
+, we prove that an m-ovoid exists only if m satisfies a certain modular equality, which
+q
+depends on q and r. This condition rules out many of the possible values of m. Previously, only
+a lower bound on m was known, which we slightly improve as a byproduct of our method. We
+also obtain a characterization of the m-ovoids of Q− (7, q) for q = 2 and (m, q) = (4, 3).
+
+1
+
+Introduction
+
+Let Γ be a finite connected regular graph on v vertices and of valency k, Y a proper subset of the
+vertex set of Γ. If θ + and θ − denote the second largest and least eigenvalues of Γ respectively,
+then the number N of ordered pairs of adjacent vertices of Y satisfies (see [13, Theorem 2.1], [11,
+Proposition 3.8])
+k − θ+
+k − θ− 2
+|Y | ≤ N ≤ θ + |Y | +
+|Y |2 .
+(1.1)
+θ − |Y | +
+v
+v
+The case of equality in Eq. (1.1) often gives rise to interesting combinatorial objects; in particular,
+when Γ is related to incidence structures in finite geometry.
+Let PG(n, q) denote the projective space of dimension n with underlying vector space V := Fn+1
+q
+over the finite field Fq with q elements. For a non-degenerate quadratic (or reflexive sesquilinear)
+form f on V , the classical polar space P associated with f is the incidence structure formed by
+the totally singular (or totally isotropic, respectively) subspaces with respect to f ; their incidence
+is defined by symmetrized containment [8, 19]. We consider the elements of P as subspaces of
+PG(n, q), so they are projective points, lines, etc. A maximal subspace of P has dimension r − 1,
+where r is the Witt index of f , also called the rank of P; such a subspace is called a generator.
+(For further details, the reader is referred to Section 2.)
+A set O of points of P is an m-ovoid if every generator of P meets O in exactly m points.
+Equivalently, if Γ is the collinearity graph of a finite polar space P, then a set Y that attains
+equality in the left-hand inequality of Eq. (1.1) is an m-ovoid of P, for some natural m (see [3,11]).
+The notion of m-ovoids, which goes back to a classical work of B. Segre [24], was introduced by J.
+∗
+
+Interdisciplinary Faculty of Science and Engineering,
+Shimane University,
+Matsue,
+Japan.
+gavrilyuk@riko.shimane-u.ac.jp
+†
+Mathematisches Institut, Justus-Liebig-Universität, Gießen, Germany. klaus.metsch@math.uni-giessen.de
+‡
+Dipartimento di Meccanica,
+Matematica e Management,
+Politecnico di Bari,
+Bari,
+Italy.
+francesco.pavese@poliba.it
+
+1
+
+Thas for generalized quadrangles in [26], and extended to finite polar spaces of higher rank in [25].
+A set of points of P is called tight [12] if it attains equality in the right-hand side of Eq. (1.1).
+In [3] a uniform algebraic framework for ovoids and tight sets was developed, and their connections
+with various geometric objects were explored.
+The central problem concerning m-ovoids in a polar space P is to determine the values of m,
+for which P possesses an m-ovoid. In this paper, we focus on the elliptic polar spaces (quadrics)
+Q− (2r + 1, q) of rank r, which arise from a nondegenerate orthogonal form of Witt index r in the
+(2r + 2)-dimensional vector space V over Fq . An m-ovoid of Q− (2r + 1, q) has m(q r+1 + 1) points,
+r −1
+).
+and it is said to be trivial if it is empty (m = 0) or consists of all points of the space (m = qq−1
+ r
+
+r
+−1
+q −1
+.
+As the complement of an m-ovoid is an qq−1
+− m -ovoid, one may assume m ≤ 2(q−1)
+
+−
+In 1965 Segre [24, p. 162] proved that if anelliptic
+ quadric Q (5, q) of PG(5, q), q odd, has an
+q+1
+m-ovoid, then m = q+1
+-ovoid a hemisystem. He also constructed a
+2 , and he called such a
+2
+
+hemisystem of Q− (5, 3), admitting a group isomorphic to PSL(3, 4). In [7], by extending Segre’s
+result, it was shown that Q− (5, q), q even, possesses no non-trivial m-ovoids, see also [18, Section
+19.3]. Several constructions of hemisystems of Q− (5, q) have been presented in the literature in the
+last fifteen years [1, 2, 4, 9, 10, 23]. However, not much is known about m-ovoids of Q− (2r + 1, q)
+for r p
+> 2. It was shown in [3, Theorem 13] that if an m-ovoid of Q− (2r + 1, q) exists, then
+m ≥ ( 4q r+1 + 9 − 3)/(2q − 2) (see also Remark 1.2 below).
+Here we obtain the following (non-existence) result for m-ovoids of elliptic quadrics.
+
+Theorem 1.1. If Q− (2r + 1, q) possesses an m-ovoid, then
+F (m) ≡ 0 (mod q + 1),
+where
+
+
+2
+
+m −m
+F (m) = m2
+
+ 2 q+1
+m + 2 m
+
+(1.2)
+
+if r is odd,
+if r is even and q is even,
+if r is even and q is odd.
+
+An analysis of Eq. (1.2) in Section 3 shows that the admissible values of m for an m-ovoid of
+Q− (2r + 1, q) are asymptotically rare.
+Note that certain properties of m-ovoids of elliptic quadrics mirror those of tight sets of hyperbolic quadrics Q+ (2r + 1, q); in fact, a result of a similar spirit as Theorem 1.1 was shown for tight
+sets of hyperbolic quadrics [15–17]. Tight sets, the counterpart of m-ovoids, have been studied
+intensely in recent years (perhaps, with the main focus on those in the hyperbolic quadric Q+ (5, q),
+also known as the Cameron-Liebler line classes in PG(3, q), see [14] and references therein).
+The proof of Theorem 1.1 occupies Sections 2 and 3, and it is based on the following approach.
+Fix a maximal flag P0 ⊂ ℓ0 ⊂ π0 ⊂ . . . ⊂ Π0 in Q− (2r + 1, q) and define a sequence of quotient
+−
+polar spaces: Qr−1 in P0⊥ /P0 , Qr−2 in ℓ⊥
+0 /ℓ0 , etc., induced by Qr := Q (2r + 1, q). Suppose that
+O is an m-ovoid of Qr , and µ0 : Qr → Z is the characteristic function of O. In Section 2, we
+show that µ0 induces a function µ1 : Qr−1 → Z, called a weighted ovoid of Qr−1 , which in some
+sense generalizes the notion of an m-ovoid. Furthermore, such a function
+µi induces a weighted
+P
+2
+ovoid µi+1 : Qr−i−1 → Z, for every i = 1, . . . , r − 2. Put kµi k2 := P ∈Qr−i µi (P ) , and note
+that kµ0 k2 is simply equal to |O| = m(q r+1 + 1). We prove that, for i = 0, . . . , r − 2, kµi k2 can be
+expressed via kµi+1 k2 . Arguing by induction on i for i = 1, . . . , r−2 implies that kµ1 k2 ≡ G(q, r, m)
+2
+
+(mod q +1), where G is a certain function. On the other hand, as kµ0 k2 = m(q r+1 +1), applying the
+induction step with i = 0 shows that kµ1 k2 is another function in q, r, m, say kµ1 k2 = E(q, r, m).
+Thus, E(q, r, m) ≡ G(q, r, m) (mod q + 1) should have an integer solution in m, which, as shown
+in Section 3, gives the conclusion of Theorem 1.1.
+Finally, in Section 4, by using the technique developed in Section 2, we slightly improve the
+above-mentioned lower bound for m from [3, Theorem 13]. We also provide a complete classification
+of the m-ovoids of Q− (7, 2) and a characterization of the 4-ovoids of Q− (7, 3).
+Remark1.2. In [22] it is shown that the so-called field reduction allows one to construct:
+e −1
+-ovoid of Q− (2e(r + 1) − 1, q) from an m-ovoid of Q− (2r + 1, q e ),
+• an m qq−1
+ 2e 
+−1
+• an m qq−1
+-ovoid of Q− (2e(2r+1)−1, q) from an m-ovoid of a Hermitian variety H(2r, q 2e ).
+ (4r+2)/3 
+However, apart from a q q2 −1 −1 -ovoid of H(2r, q 2 ), r ≡ 1 mod 3, see [19, Corollary 7.39],
+
+which in turn is obtained by the field reduction from a 1-ovoid of H(2, q (4r+2)/3 ), no non-trivial movoids of H(2r, q 2 ) are known to exist. Thus, the only examples of non-trivial m-ovoids of elliptic
+quadrics of rank at least 3 arise by applying the field reduction to all points of Q− (2r + 1, q e ),
+r ≥ 1, e ≥ 2, or to a hemisystem of Q− (5, q e ), e ≥ 2, or to all points of H(2r, q 2e ), r ≥, e ≥ 2.
+
+2
+
+Preliminary results
+
+In this section, we prepare technical results needed for the proof of Theorem 1.1. First, we recall
+some basic properties of elliptic polar spaces; further details can be found in [8, 19].
+Let us consider an elliptic polar space (quadric) Qr := Q− (2r + 1, q) of rank r ≥ 1, formed by
+the set of projective points of PG(2r + 1, q) satisfying f (x) = 0, where
+f (x) := f (x0 , . . . , x2r+1 ) = x0 x1 + · · · + x2r−2 x2r−1 + g(x2r , x2r+1 ),
+
+x ∈ F2r+2
+,
+q
+
+and g is a homogeneous irreducible polynomial of degree 2 over Fq . The number of points in Qr is
+kr :=
+
+(q r − 1)(q r+1 + 1)
+.
+q−1
+
+The associated bilinear form B(x, y) := f (x+y)−f (x)−f (y) defines the polarity ⊥ of PG(2r+
+1, q). Two points X, Y of PG(2r + 1, q) represented by vectors x, y are said to be orthogonal if
+B(x, y) = 0. Moreover, two orthogonal points X, Y ∈ Qr either coincide, X = Y , or are collinear,
+which means that the projective line joining X, Y is entirely contained in Qr .
+For a point P , denote by P ⊥ the set of points of PG(2r + 1, q) orthogonal with P ; such a set
+is a hyperplane of PG(2r + 1, q) that is either tangent or not according as P belongs to Qr or
+not. Note that P ∈ P ⊥ if and only if P ∈ Qr , and, for a point set (or a subspace) Π, let Π⊥
+denote ∩P ∈Π P ⊥ . We use the term (j-)space to denote a (j-dimensional) projective subspace of
+the ambient projective space. Recall that the quotient space PG(2r + 1, q)/Π ∼
+= PG(2r − j, q) is
+a projective space whose points, lines, etc. are the subspaces of PG(2r + 1, q) of dimension j + 1,
+j + 2, etc., containing Π.
+Furthermore, when a point P belongs to Qr , P ⊥ is a tangent hyperplane ∼
+= PG(2r, q) and P ⊥ /P
+is the quotient projective space ∼
+= PG(2r − 1, q). Then the subspaces of Qr of dimension 1, 2, etc.,
+containing P , induce the quotient polar space in P ⊥ /P , which is projectively equivalent to an
+elliptic polar space Qr−1 of rank r − 1. For the sake of simplicity, we will simply denote this polar
+3
+
+space by Qr−1 . In particular, the set L(P ) of lines of Qr through P can be identified with the point
+set of Qr−1 induced in P ⊥ /P by Qr .
+Tight sets and m-ovoids share the property that they exhibit precisely two intersection numbers
+with respect to tangent hyperplanes (see [3]). Namely, if O is an m-ovoid of Qr , then for every
+point P ∈ Qr we have
+(
+(m − 1)(q r + 1) + 1 if P ∈ O,
+⊥
+(2.1)
+|P ∩ O| =
+m(q r + 1)
+if P ∈ Qr \ O.
+Let µ : PG(2r + 1, q) → Z be a function defined on the points of PG(2r + 1, q) such that
+µ(P ) = 0P
+if P ∈ PG(2r + 1, q) \ Qr . For every subset X of the point set of PG(2r + 1, q), we define
+µ(X) = P ∈X µ(P ); in particular, µ(X) = µ(X ∩ Qr ). Such a map µ is said to be a weighted
+(m-)ovoid of Qr , for some natural m, if the following property is satisfied:
+µ(P ⊥ ) + q r µ(P ) = m(q r + 1) for every point P ∈ Qr ,
+
+(2.2)
+
+and it immediately follows from Eq. (2.1) that the (0, 1)-characteristic function of an m-ovoid of
+Qr is a weighted m-ovoid. Part (c) of the next lemma shows that Eq. (2.2) generalizes to arbitrary
+subspaces of the ambient projective space, and this fact will be intensively used in the proof of our
+main result.
+Lemma 2.1. Let µ be a weighted m-ovoid of Qr .
+(a) µ(Qr ) = m(q r+1 + 1).
+(b) µ(H) = m(q r + 1) for every non-tangent hyperplane H.
+(c) µ(Π⊥ ) + q r−j µ(Π) = m(q r−j + 1) for every j-space Π of PG(2r + 1, q).
+Proof. (a) Computing in two ways the sum of µ(P2 ) over all pairs (P1 , P2 ), where P1 , P2 are (not
+necessarily distinct) points of Qr and P2 ∈ P1⊥ , we obtain
+X
+X
+µ(P2 )(1 + qkr−1 )
+µ(P1⊥ ) =
+P1 ∈Qr
+
+P2 ∈Qr
+
+= µ(Qr )(1 + qkr−1 ).
+P
+By Eq. (2.2), the left-hand side equals m(q r + 1)kr − q r P1 ∈Qr µ(P1 ) = m(q r + 1)kr − q r µ(Qr ).
+Simplifying and using that (q r + qkr−1 + 1)(q r+1 + 1) = kr (q r + 1), we get the result.
+(b) Let H be a non-tangent hyperplane of PG(2r + 1, q). Computing in two ways the sum of
+µ(P2 ) over all pairs (P1 , P2 ), where P1 ∈ H ∩ Qr , P2 ∈ Qr and P2 ∈ P1⊥ , we obtain
+X
+X
+µ(P2 )|H ∩ Qr ∩ P2⊥ |.
+µ(P1⊥ ) =
+P1 ∈H∩Qr
+
+P2 ∈Qr
+
+2r
+
+−1
+By Eq. (2.2), the left-hand side equals |H ∩ Qr |m(q r + 1) − µ(H)q r . As |H ∩ Qr | = qq−1
+and
+2r−1
+
+|H ∩ Qr ∩ P2⊥ | equals kr−1 if P2 ∈ Qr \ H or q q−1−1 if P2 ∈ H ∩ Qr , we have that
+
+
+
+
+
+q 2r − 1
+q 2r−1 − 1
+r
+r+1
+− kr−1 µ(H) = m (q + 1)
+− (q
++ 1)kr−1 ,
+q +
+q−1
+q−1
+r
+
+4
+
+whence the result follows.
+2r−j+1
+(c) Let Π be a j-space of PG(2r + 1, q). Consider the q q−1 −1 hyperplanes R⊥ with R ∈
+2r−j
+
+Π⊥ . Every point of Π lies in all these hyperplanes and every other point lies in q q−1−1 of these
+hyperplanes. Computing in two ways the sum of µ(P ) over all pairs (R⊥ , P ), where R ∈ Π⊥ ,
+P ∈ R⊥ ∩ Qr , shows that
+X
+
+µ(R⊥ ) =
+
+R∈Π⊥
+
+q 2r−j − 1
+q 2r−j+1 − 1
+µ(Π) +
+µ(Qr \ Π).
+q−1
+q−1
+
+From (b) and the fact that µ is a weighted m-ovoid, the left-hand side is equal to
+X
+
+m(q r + 1)|Π⊥ | − q r
+
+µ(R) = m(q r + 1)
+
+R∈Π⊥ ∩Qr
+
+q 2r−j+1 − 1
+− q r µ(Π⊥ ).
+q−1
+
+On the other hand, the right-hand side is equal to
+q 2r−j µ(Π) +
+
+q 2r−j − 1
+µ(Qr ).
+q−1
+
+By (a), the assertion follows.
+Note that if O is an m-ovoid of Qr and Πj is a j-space of PG(2r + 1, q), then it immediately
+follows from Lemma 2.1(c) that
+r−j
+|Π⊥
+|Πj ∩ O| = m(q r−j + 1),
+j ∩ O| + q
+
+and this result is a counterpart of [5, Lemma 2.1].
+For a point P0 ∈ Qr , consider the quadric Qr−1 induced in the projective space P0⊥ /P0 ∼
+=
+↓
+PG(2r − 1, q) by Qr . Given a weighted ovoid µ of Qr , define a function µP0 : PG(2r − 1, q) → Z by
+(
+0
+if ℓ ∈
+/ L(P0 ),
+↓
+µP0 (ℓ) = P
+(2.3)
+if ℓ ∈ L(P0 ),
+P ∈ℓ\{P0 } µ(P ) = µ(ℓ) − µ(P0 )
+where ℓ is a projective line of PG(2r + 1, q) passing through P0 .
+
+Lemma 2.2. Let P0 be a point of Qr and let µ be a weighted m-ovoid of Qr . Then µ↓P0 is a weighted
+(m − µ(P0 ))-ovoid of Qr−1 .
+Proof. For every ℓ ∈ L(P0 ), we have that
+X
+µ↓P0 (ℓ⊥ ) =
+µ↓P0 (ℓ1 )
+ℓ1 ∈L(P0 ),
+ℓ1 ⊂ℓ⊥
+⊥
+
+= µ(ℓ ) − µ(P0 )
+= m(q r−1 + 1) − q r−1 µ(ℓ) − µ(P0 )
+= (m − µ(P0 ))(q r−1 + 1) − q r−1 µ↓P0 (ℓ)
+which shows that µ↓P0 satisfies Eq. (2.2); thus, the result follows.
+5
+
+
+
+
+by Lemma 2.1(c)
+
+
+by Eq. (2.3) ,
+
+For a weighted ovoid µ of Qr , let kµk2 denote the squared norm of µ, i.e.
+X
+X
+µ(P )2 ,
+kµk2 :=
+µ(P )2 =
+P ∈PG(2r+1,q)
+
+P ∈Qr
+
+where we omit the notation for r, as it should be clear from the context. The next lemma relates
+kµk2 and kµ↓P0 k2 .
+Lemma 2.3. Let µ be a weighted m-ovoid of Qr . Then, for any point P0 ∈ Qr , the following
+equality holds:
+X
+2
+µ(P1 )2 − kµ↓P0 k2 .
+kµk2 = µ(P0 )2 + µ(P0 ) + m(q − 1) + (q + 1) ·
+P1 ∈P0⊥ \{P0 }
+
+/ P0⊥ , and
+Proof. Let E denote the set of pairs (P, R) such that a point P ∈ P0⊥ \ {P0 }, a point R ∈
+⊥
+P ∈ R . We will count in two ways the following quantity
+X
+S=
+µ(P )µ(R).
+(P,R)∈E
+
+For a fixed point R ∈ Qr \ P0⊥ , applying Lemma 2.1(c) to the line hP0 , Ri gives
+X
+µ(P ) = m(q r−1 + 1) − q r−1 (µ(R) + µ(P0 )) .
+(P,R)∈E
+
+Hence, since
+
+P
+
+S=
+
+R∈P
+/ 0⊥ µ(R) = q
+
+X
+
+R∈P
+/ 0⊥
+
+r (m(q − 1) + µ(P )) holds by Lemma 2.1, we obtain
+0
+
+
+m(q r−1 + 1) − q r−1 µ(R) − q r−1 µ(P0 ) µ(R)
+
+
+
+
+X
+
+= q r−1  m(q r−1 + 1) − q r−1 µ(P0 ) (mq(q − 1) + qµ(P0 )) −
+µ(R)2  .
+
+(2.4)
+
+R∈P
+/ 0⊥
+
+
+P
+On the other hand, for a fixed point P ∈ Qr ∩ P0⊥ \ {P0 } , the quantity (P,R)∈E µ(R) equals
+
+µ(P ⊥ ) − µ ℓ⊥
+P , where ℓP denotes the line of Qr joining P0 and P . Set
+ 
+X
+X
+S1 =
+µ(P )µ(P ⊥ ) and S2 =
+µ(P )µ ℓ⊥
+P . Then S = S1 − S2 .
+P ∈P0⊥ \{P0 }
+
+P ∈P0⊥ \{P0 }
+
+Since µ(P0⊥ \ {P0 }) = (m − µ(P0 )) (q r + 1) holds by Eq. (2.2), we evaluate S1 as follows:
+X
+S1 =
+(m(q r + 1) − q r µ(P )) µ(P )
+P ∈P0⊥ \{P0 }
+
+= m(q r + 1)2 (m − µ(P0 )) − q r ·
+
+X
+
+µ(P )2 .
+
+P ∈P0⊥ \{P0 }
+
+
+r−1 + 1) − q r−1 µ(ℓ ) by Eq. (2.2). Therefore,
+To evaluate S2 , observe that µ ℓ⊥
+P
+P = m(q
+X
+
+S2 =
+µ(P ) m(q r−1 + 1) − q r−1 µ(ℓP )
+P ∈P0⊥ \{P0 }
+
+6
+
+= m(q r−1 + 1) (m − µ(P0 )) (q r + 1) − q r−1 ·
+
+X
+
+µ(P )µ(ℓP ).
+
+P ∈P0⊥ \{P0 }
+
+Further,
+X
+
+µ(P )µ(ℓP ) =
+
+X
+
+(µ(ℓ) − µ(P0 )) µ(ℓ)
+
+ℓ∈L(P0 )
+
+P ∈P0⊥ \{P0 }
+
+=
+
+X 
+
+µ(P0 ) (µ(ℓ) − µ(P0 )) + µ↓P0 (ℓ)2
+
+ℓ∈L(P0 )
+
+
+
+
+  
+X ↓
+µP0 (ℓ)2
+= µ(P0 ) µ P0⊥ − µ(P0 ) +
+ℓ∈L(P0 )
+
+= µ(P0 ) (m − µ(P0 )) (q r + 1) + kµ↓P0 k2 .
+Thus, we finally obtain
+
+so
+
+
+
+S2 = m(q r−1 + 1) (m − µ(P0 )) (q r + 1) − q r−1 µ(P0 ) (m − µ(P0 )) (q r + 1) + kµ↓P0 k2
+S = S1 − S2
+= m(m − µ(P0 ))q r−1 (q r + 1)(q − 1) + µ(P0 )(m − µ(P0 ))q r−1 (q r + 1)
+X
+− qr ·
+µ(P )2 + q r−1 · kµ↓P0 k2 .
+
+(2.5)
+
+P ∈P0⊥ \{P0 }
+
+Equating Eqs. (2.4) and (2.5) and simplifying the result completes the proof of the lemma.
+Corollary 2.4. For r ≥ 1 and every weighted m-ovoid µ of Qr , one has
+(
+−2qm2 + (q + 1)(q r + 1)m if r is even
+mod 2(q + 1).
+kµk2 ≡
+(q 2 + 1)m2
+if r is odd
+Proof. In this proof ≡ stands for equivalence modulo 2(q + 1). We prove the assertion by induction
+on r. For r = 1, we have µ(P ) = m for each of the q 2 + 1 points of Q1 and the claim follows.
+Now suppose that r ≥ 2, let P0 be any point of Qr and put x := µ(P0 ). For each integer t we
+have (q + 1)t2 ≡ (q + 1)t and hence, by Eq. (2.2),
+X
+X
+
+(q + 1)µ(P ) ≡ (q + 1)(q r + 1) m − x .
+(q + 1)µ(P )2 ≡
+P ∈P0⊥ \{P0 }
+
+P ∈P0⊥ \{P0 }
+
+Lemma 2.3 shows thus
+X ↓
+X
+
+2
+µP0 (ℓ)2 .
+µ(P )2 ≡ x2 + x + m(q − 1) + (q + 1)(q r + 1) m − x −
+P ∈Qr
+
+ℓ∈L(P0 )
+
+Now we apply the induction hypothesis to the quadric P0⊥ /P0 (with point-set L(P0 )) induced by
+Qr and the weighted (m − x)-ovoid µ↓P0 of Qr−1 . When r is even, this gives
+X
+2
+
+µ(P )2 ≡ x2 + x + m(q − 1) + (q + 1)(q r + 1) m − x − (q 2 + 1)(m − x)2
+P ∈Qr
+
+7
+
+≡ (1 − q 2 )x2 + 2xmq(q + 1) − x(q + 1)(q r + 1) − 2qm2 + (q + 1)(q r + 1)m
+≡ −2qm2 + (q + 1)(q r + 1)m
+where we use (1 − q 2 )x2 ≡ (1 − q 2 )x in the last step. When r is odd, we find instead
+X
+2
+
+µ(P )2 ≡ x2 + x + m(q − 1) + (q + 1)(q r + 1) m − x
+P ∈Qr
+
++2q(m − x)2 − (q + 1)(q r−1 + 1)(m − x)
+2
+≡ x2 + x + m(q − 1) + 2q(m − x)2
+
+≡ 2(q + 1)x2 − 2xm(q + 1) + m2 (q 2 + 1) ≡ m2 (q 2 + 1)
+
+as desired.
+
+3
+
+A modular equality for m
+
+In this section, we prove Theorem 1.1. Let O be an m-ovoid of Qr , r ≥ 2, and fix a point P0 ∈ Qr .
+Recall that the (0, 1)-characteristic function χ of O is a weighted m-ovoid of Qr , and χ↓P0 is a
+weighted (m − χ(P0 ))-ovoid of Qr−1 by Lemma 2.2.
+Lemma 3.1. The following holds:
+kχ↓P0 k2 = χ(P0 ) + (χ(P0 ) + m(q − 1))2 − χ(P0 )(q + 1)(q r + 1) + m(q r + q).
+
+(3.1)
+
+Proof. The result follows from Lemma 2.3 applied to χ in the role of µ (observe that (χ(P ))2 = χ(P )
+for any point P ).
+The following lemma immediately follows from Corollary 2.4 applied to χ↓P0 .
+Lemma 3.2. Let ≡ denote equivalence modulo 2(q + 1). The following holds:
+(
+−2q (m − χ(P0 ))2 + (q + 1)(q r−1 + 1) (m − χ(P0 )) if r is odd,
+↓ 2
+kχP0 k ≡
+(q 2 + 1) (m − χ(P0 ))2
+if r is even.
+
+(3.2)
+
+We are now in a position to prove our main result, Theorem 1.1.
+Proof. Fix a point P0 ∈ Qr \ O. By Lemmas 3.1 and 3.2, we have two equalities for kχ↓P0 k2 .
+Suppose that r is odd. Equating (modulo 2(q + 1)) Eqs. (3.1) and (3.2) gives
+(q 2 + 1)m2 − (q r−1 + 1)m ≡ 0
+
+mod 2(q + 1),
+
+
+which is equivalent to either 2(m2 −m) ≡ 0 mod 2(q +1) or (q +3)(m2 −m) ≡ 0 mod 2(q +1) ,
+according as q is odd or even, respectively. In the latter case, note that (q +3)(m2 −m) ≡ 2(m2 −m)
+mod 2(q + 1); hence 2(m2 − m) ≡ 0 mod 2(q + 1) holds in the even characteristic case as well.
+Similarly, if r is even, we obtain
+2m2 + (q r + q)m ≡ 0 mod 2(q + 1),
+and the result follows.
+8
+
+We now determine the number of solutions of Eq. (1.2).
+Lemma 3.3. Let q + 1 = pk11 · . . . · pkt t be the prime factorization of q + 1. Then the following hold.
+(a) There are 2t integers m, with 0 ≤ m ≤ q, such that m2 − m ≡ 0 (mod q + 1).
+⌊k /2⌋
+
+(b) If q is even, there are p1 1
+(mod q + 1).
+
+⌊k /2⌋
+
+· . . . · pt t
+
+⌊k /2⌋
+
+(c) If q ≡ −1 mod 4, then there are p1 1
+m2 + q+1
+2 m ≡ 0 (mod q + 1).
+
+⌊k /2⌋
+
+integers m, with 0 ≤ m ≤ q, such that
+
+⌊k /2⌋
+
+integers m, with 0 ≤ m ≤ q, such that
+
+· . . . · pt t
+
+⌊k /2⌋
+
+(d) If q ≡ 1 mod 4, then there are 2 · p2 2
+m2 + q+1
+2 m ≡ 0 (mod q + 1).
+
+integers m, with 0 ≤ m ≤ q, such that m2 ≡ 0
+
+· . . . · pt t
+
+Proof. Let f (m) = m2 + am, for some integer a. From the Chinese Remainder Theorem we have
+that
+f (m) ≡ 0 (mod q + 1)
+(3.3)
+has a solution if and only if each of the equations
+f (m) ≡ 0 (mod pki i ), 1 ≤ i ≤ t,
+
+(3.4)
+
+has a solution. Moreover, if Eq. (3.4) has ni solutions, then Eq. (3.3) has n1 ·. . .·nt solutions. Since
+⌊k /2⌋
+m2 − m ≡ 0 (mod pki i ) has 2 solutions and m2 ≡ 0 (mod pki i ) admits pi i
+solutions, 1 ≤ i ≤ t,
+statements (a) and (b) follow.
+ki
+q+1
+k1 −1
+If q is odd, then, assuming that p1 = 2, one has q+1
+2 ≡ 0 (mod pi ), 2 ≤ i ≤ t, and 2 ≡ 2
+(mod 2k1 ) or q+1
+2 ≡ 1 (mod 2), according as q ≡ −1 (mod 4) or q ≡ 1 (mod 4). The fact that
+m2 + m ≡ 0 (mod 2) has 2 solutions and that m2 + 2k1 −1 m ≡ 0 (mod 2k1 ) admits 2⌊k1 /2⌋ solutions,
+shows (c) and (d).
+Combining Lemma 3.3 together with Theorem 1.1, we get that the number of admissible values
+of m for an m-ovoid of Qr equals:
+2t · (q r−2 + q r−4 + · · · + q) + 1,
+⌊k /2⌋
+⌊k /2⌋
+p1 1 · . . . · pt t · (q r−2 + q r−4 + · · · + q 2 + 1),
+⌊k /2⌋
+⌊k /2⌋
+2 · p2 2 · . . . · pt t · (q r−2 + q r−4 + · · · + q 2 + 1),
+
+4
+
+if r is odd,
+if r is even and q 6≡ 1 (mod 4),
+if r is even and q ≡ 1 (mod 4).
+
+A lower bound for m and some characterization results
+
+p
+In this section we slightly improve on the lower bound m ≥ ( 4q r+1 + 9 − 3)/(2q − 2) for an
+m-ovoid of Q− (2r + 1, q), which was shown in [3, Theorem 13].
+In particular, an m-ovoid of Q− (7, q) may exist only when m ≥ q + 1. All known examples of
+(q + 1)-ovoids of Q− (7, q) arise by applying the field reduction to the points of Q− (3, q 2 ), see [22].
+In this case, the (q + 1)-ovoid consists of the points of q 4 + 1 pairwise disjoint lines ℓ1 , . . . , ℓq4 +1
+forming a 1-system. Recall that a 1-system in Q− (7, q) is a set of q 4 + 1 pairwise disjoint lines
+4 +1
+ℓ1 , . . . , ℓq4 +1 such that every plane of Q− (7, q) containing ℓi is disjoint from ∪qj=1,j6
+=i ℓj . The 1−
+systems in Q (7, q) are unique [20, 21]. Conversely, we will show that a (q + 1)-ovoid of Q− (7, q),
+q ∈ {2, 3}, consists of the points covered by the lines of a 1-system of Q− (7, q).
+9
+
+Theorem 4.1. If Q− (2r + 1, q) possesses an m-ovoid with m > 0, then
+p
+4q r+1 + 4q + 1 − 3
+m≥
+.
+2(q − 1)
+Proof. Let O be an m-ovoid of Qr , χ the characteristic function of O. Fix a point P0 ∈ O, and for
+every line ℓ ∈ L(P0 ), define tℓ := χ↓P0 (ℓ) = |ℓ ∩ O| − χ(P0 ). Then |P0⊥ ∩ O| = m(q r + 1) − q r holds
+by Eq. (2.1), and hence
+X
+tℓ = |P0⊥ ∩ O| − 1 = (m − 1)(q r + 1).
+(4.1)
+ℓ∈L(P0 )
+
+Moreover, by Lemma 3.1, we have
+X
+t2ℓ = 1 + (1 + m(q − 1))2 − (q + 1)(q r + 1) + m(q r + q).
+
+(4.2)
+
+Therefore, subtracting Eq. (4.1) from Eq. (4.2), we obtain
+X
+tℓ (tℓ − 1) = m2 (q − 1)2 + 3m(q − 1) − q r+1 − q + 2.
+
+(4.3)
+
+ℓ∈L(P0 )
+
+ℓ∈L(P0 )
+
+The left-hand side of Eq. (4.3) is non-negative, whereas its right-hand side is a quadratic polynomial
+in m with positive leading coefficient, whose largest root is
+p
+4q r+1 + 4q + 1 − 3
+.
+m1 =
+2(q − 1)
+Hence m ≥ m1 , which completes the proof.
+For r = 3, we find that m ≥ q + 1. If m = q + 1 and P0 ∈ O, then Eq. (4.3) reads as
+X
+tℓ (tℓ − 1) = q(q − 1).
+
+(4.4)
+
+ℓ∈L(P0 )
+
+It is readily seen by Eq. (4.4) that if a line on P0 is contained in O, then every other line of Q− (7, q)
+through P0 meets O in one or two points. Suppose that this occurs for every point of O. Then it
+turns out that there are exactly q 4 + 1 lines contained in O and that the set L of these lines forms
+a partition of the (q + 1)-ovoid. Furthermore, in this case a plane of Q− (7, q) that contains a line of
+L does not meet any other line of L, since it intersects O in exactly q + 1 points. Therefore L is a
+1-system of Q− (7, q). In the next two theorems, we will show that this is the case when q ∈ {2, 3}.
+Theorem 4.2. The elliptic quadric Q− (7, 2) has a non-trivial m-ovoid only for m = 3 and m = 4.
+Moreover, every 3-ovoid of Q− (7, 2) is the union of the lines of a 1-system of Q− (7, 2).
+Proof. For an m-ovoid of Q− (7, 2) we have that 3 divides m(m − 1) by Theorem 1.1. It follows
+that a non-trivial m-ovoid can exist only for m ∈ {1, 3, 4, 6}. The case m = 1 does not occur
+by Theorem 4.1. Hence m 6= 6, since the complement of a 6-ovoid is a 1-ovoid. Let O be a 3ovoid of Q− (7, 2) and let P0 ∈ O. Note that if ℓ ∈ L(P0 ), then tℓ = |ℓ ∩ O| − 1 ∈ {0, 1, 2} and
+P
+ℓ∈L(P0 ) tℓ (tℓ −1) = 2 by Eq. (4.4). Therefore, every point of O lies on exactly one line contained in
+O and hence the 3-ovoid arises from a 1-system of Q− (7, 2). (Note that a 4-ovoid is the complement
+of a 3-ovoid.)
+10
+
+Theorem 4.3. A non-trivial m-ovoid of Q− (7, 3) can exist only for m ∈ {4, 5, 8, 9}. Moreover,
+every 4-ovoid of Q− (7, 3) is the union of the lines of a 1-system of Q− (7, 3).
+Proof. Theorem 1.1 and Theorem 4.1 imply that a non-trivial m-ovoid of Q− (7, 3) can exist only
+−
+for m ∈ {4, 5, 8, 9}. Let O be
+P a 4-ovoid of Q (7, 3) and let P0 ∈ O. If ℓ ∈ L(P0 ), then tℓ =
+|ℓ ∩ O| − 1 ∈ {0, 1, 2, 3} and ℓ∈L(P0 ) tℓ (tℓ − 1) = 6 by Eq. (4.4). It follows that two possibilities
+arise: either there is exactly one line of Q− (7, 3) through P0 contained in O and the remaining lines
+of L(P0 ) have at most two points in common with O or there are exactly three lines of Q− (7, 3)
+through P0 intersecting O in three points and the remaining lines of L(P0 ) have at most two points
+in common with O. If the latter case does not occur, then every point of O lies on exactly one line
+contained in O and hence the 4-ovoid arises from a 1-system of Q− (7, 3).
+Assume by way of contradiction that the second case occurs for some point P0 of O and let
+ℓ1 , ℓ2 , ℓ3 be the three lines of Q− (7, 3) on P0 such that |ℓi ∩ O| = 3, i.e., tℓi = 2. We will evaluate
+in two different ways the number of lines ℓ belonging to L(P0 ) and such
+P that tℓ = 0, i.e., meeting
+−
+O exactly in P0 . Since the point P0 lies on 112 lines of Q (7, 3) and ℓ∈L(P0 ) tℓ = 84 by Eq. (4.1),
+it follows that there are exactly
+112 − (84 − 6) − 3 = 31
+lines of L(P0 ) meeting O exactly in P0 .
+On the other hand, each of the 10 planes on ℓi meets O in 4 points and hence in each of these
+planes there are precisely two lines through P0 that meet O only in P0 . This shows that P0 lies
+on 20 lines of the quadric that lie in ℓ⊥
+i and meet O only in P0 . Moreover the plane σi,j = hℓi , ℓj i,
+⊥ meets Q− (7, 3) in a cone having
+1 ≤ i < j ≤ 3 meets Q− (7, 3) only in ℓi ∪ ℓj and the 4-space σi,j
+as vertex the point P0 and as base a Q− (3, 3). Since |σi,j ∩ O| = 5, by Lemma 2.1(c) we have
+⊥ ∩ O| = 1, and hence σ ⊥ meets O only in P . Similarly, the solid Π = hℓ , ℓ , ℓ i as well
+that |σi,j
+0
+1 2 3
+i,j
+as the solid Π⊥ intersect Q− (7, 3) in a quadratic cone having as vertex P0 ; since |Π ∩ O| ≥ 7,
+Lemma 2.1(c) gives |Π⊥ ∩ O| ≤ 1, and hence Π⊥ meets O only in P0 . Let aI denote the number of
+lines of Q− (7, 3) on P0 that meet O only in P0 and that are contained in ℓ⊥
+i for all i ∈ I. Thus,
+a{i} = 20
+
+for i = 1, 2, 3,
+
+a{i,j} = 10
+
+for 1 ≤ i < j ≤ 3,
+
+a{1,2,3} = 4.
+Hence, P0 lies on at least
+3 · 20 − 3 · 10 + 4 = 34
+lines of Q− (7, 3) that meet O only in P0 , a contradiction.
+A natural question arising from Theorem 4.3 concerns the existence of a 5-ovoid of Q− (7, 3).
+Note that the complement of a 5-ovoid is an 8-ovoid; hence one could ask whether or not it is
+possible to obtain an 8-ovoid of Q− (7, 3) by glueing together two disjoint 4-ovoids of Q− (7, 3).
+Some computations performed with Magma [6] show that the sets of points covered by two distinct
+1-systems of a Q− (7, 3) always have in common at least 4 points.
+
+Acknowledgements
+The research of Alexander Gavrilyuk is partially supported by JSPS KAKENHI Grant Number
+18K03395. The research of Francesco Pavese is supported by the Italian National Group for Algebraic and Geometric Structures and their Applications (GNSAGA - INdAM).
+11
+
+References
+[1] J. Bamberg, M. Giudici, G.F. Royle, Gordon, Every flock generalized quadrangle has a
+hemisystem, Bull. Lond. Math. Soc., 42 (2010), no. 5, 795–810.
+[2] J. Bamberg, M. Giudici, G.F. Royle, Gordon, Hemisystems of small flock generalized quadrangles, Des. Codes Cryptogr., 67 (2013), no. 1, 137–157.
+[3] J. Bamberg, S. Kelly, M. Law, T. Penttila, Tight sets and m–ovoids of finite polar spaces, J.
+Combin. Theory Ser. A, 114 (2007), no. 7, 1293–1314.
+[4] J. Bamberg, M. Lee, K. Momihara, Q. Xiang, A new infinite family of hemisystems of the
+Hermitian surface, Combinatorica, 38 (2018), no. 1, 43–66.
+[5] L. Beukemann, K. Metsch, Small tight sets of hyperbolic quadrics, Des. Codes Cryptogr., 68
+(2013), 11–24.
+[6] W. Bosma, J. Cannon, C. Playoust, The Magma algebra system. I. The user language, J.
+Symbolic Comput., 24 (1997), no. 3-4, 235–265.
+[7] A.A. Bruen, J.W.P. Hirschfeld, Applications of line geometry over finite fields. II. The Hermitian surface, Geom. Dedicata, 7 (1978), no. 3, 333–353.
+[8] P.J. Cameron, Projective and polar spaces, QMW Maths Notes, 13. Queen Mary and Westfield
+College, School of Mathematical Sciences, London, 1992.
+[9] A. Cossidente, T. Penttila, Hemisystems on the Hermitian surface, J. London Math. Soc., 72
+(2005), no. 3, 731–741.
+[10] A. Cossidente, F. Pavese, Intriguing sets of quadrics in PG(5, q), Adv. Geom., 17 (2017), no.
+3, 339–345.
+[11] B. De Bruyn, H. Suzuki, Intriguing sets of vertices of regular graphs, Graphs Combin., 26
+(2010), 629–646.
+[12] K. Drudge, Extremal sets in projective and polar spaces, PhD thesis, The University of
+Western Ontario, 1998.
+[13] J. Eisfeld, On the common nature of spreads and pencils in PG(d, q), Discrete Math., 189
+(1998), 95–104.
+[14] T. Feng, K. Momihara, M. Rodgers, Q. Xiang, H. Zou, Cameron-Liebler line classes with
+2
+, Adv. Math., 385, 16 July 2021, 107780.
+parameter x = (q+1)
+3
+[15] A.L. Gavrilyuk, On tight sets of hyperbolic quadrics, Eur. J. Combin., accepted.
+[16] A.L. Gavrilyuk, I.Y. Mogilnykh, Cameron–Liebler line classes in PG(n, 4), Des. Codes Cryptogr., 73 (2014), no. 3, 969–982.
+[17] A.L. Gavrilyuk, K. Metsch, A modular equality for Cameron–Liebler line classes, J. Combin.
+Theory Ser. A, 127 (2014), 224–242.
+
+12
+
+[18] J.W.P. Hirschfeld, Finite Projective Spaces of Three Dimensions, Oxford Mathematical Monographs, Oxford Science Publications, The Clarendon Press, Oxford University Press, New
+York, 1985.
+[19] J.W.P. Hirschfeld, J.A. Thas, General Galois geometries, Springer Monographs in Mathematics, Springer, London, 2016.
+[20] D. Luyckx, J. A. Thas, The uniqueness of the 1-system of Q− (7, q), q odd, J. Combin. Theory
+Ser. A, 98 (2002), no. 2, 253–267.
+[21] D. Luyckx, J. A. Thas, The uniqueness of the 1-system of Q− (7, q), q even, Discrete Math.,
+294 (2005), no. 1-2, 133–138.
+[22] S. Kelly, Constructions of intriguing sets of polar spaces from field reduction and derivation,
+Des. Codes Cryptogr., 43 (2007), no. 1, 1–8.
+[23] G. Korchmáros, G.P. Nagy, P. Speziali, Hemisystems of the Hermitian surface, J. Combin.
+Theory Ser. A, 165 (2019), 408–439.
+[24] B. Segre, Forme e geometrie hermitiane, con particolare riguardo al caso finito, Ann. Mat.
+Pura Appl., 70 (1965), 1–202.
+[25] E.E. Shult, J.A. Thas, m-systems of polar spaces, J. Combin. Theory Ser. A, 68 (1994),
+184–204.
+[26] J.A. Thas, Interesting pointsets in generalized quadrangles and partial geometries, Linear
+Algebra Appl., 114/115 (1989), 103–131.
+
+13
+
+

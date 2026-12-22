@@ -1,0 +1,4 @@
+q=3: S_0 w = (q+1) 1: ok; S_0 1_l = 2y - 1: ok; order of 1 modulo the image: 4 = q+1; order of y: 8 = 2(q+1); Smith normal form {1: 11, 3: 5, 6: 8, 24: 1}: as in the theorem
+q=5: S_0 w = (q+1) 1: ok; S_0 1_l = 2y - 1: ok; order of 1 modulo the image: 6 = q+1; order of y: 12 = 2(q+1); Smith normal form {1: 36, 5: 30, 10: 24, 60: 1}: as in the theorem
+q=7: S_0 w = (q+1) 1: ok; S_0 1_l = 2y - 1: ok; order of 1 modulo the image: 8 = q+1; order of y: 16 = 2(q+1); Smith normal form {1: 85, 7: 91, 14: 48, 112: 1}: as in the theorem
+PASS

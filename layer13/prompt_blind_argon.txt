@@ -1,0 +1,40 @@
+You are given a short mathematical text about integer matrices and lattice arithmetic. Read ONLY the text below; read nothing else and use no external source.
+
+Your task: write a single self-contained Lean 4 file (Lean 4.25.0 with Mathlib) that restates, as formal statements, the numbered items of the text. Use your own Lean definitions for the objects in the text (an abstract structure carrying the matrix axioms as fields is fine, or finite types and functions, whichever you find faithful). Do not attempt proofs: end every statement with `:= by sorry`. Each statement must be named `blind_1`, `blind_2`, ..., in the order of the numbered items: blind_1 weight of a solution; blind_2 eigenvalue multiplicities; blind_3 the explicit solution x1; blind_4 solutions form a coset; blind_5 distance to the centre of the cube; blind_6 equality; blind_7 nearest points; blind_8 multiplicities of the Smith normal form; blind_9 multiplicities of the cyclic model; blind_10 total count. Each statement must be preceded by a comment line naming the item. Do not mention any paper, author, or code repository. Reply with the Lean code block only, then one short paragraph listing any ambiguity you had to resolve.
+
+TEXT:
+
+Arithmetic statements for the cyclic model of m-ovoids of W(3,q): a self-contained extract.
+
+Let q be a natural number with q >= 2. Put M = 10*(q+1) and K = (q^2+1)/10. Let T be an
+M x M matrix of integers with the following properties: T is symmetric; T times the constant
+vector 1 (all entries 1) equals (q^2+q+1)*1; the matrix square T*T equals q^2 times the
+identity matrix plus K*(q+1) times the all-ones matrix; and the trace of T equals q^2+10q+1.
+Let A = T + q times the identity matrix. For an integer vector x on M coordinates and a
+natural number m, say that x is a solution for m when A*x = m*(q+1)*1. Say that x is a
+binary vector when every entry of x is 0 or 1.
+
+1. Weight of a solution. For every integer vector x, the sum of the entries of A*x equals
+(q+1)^2 times the sum of the entries of x. Consequently, if x is a solution for m, then the
+sum of the entries of x equals 10*m.
+2. Eigenvalue multiplicities. For integers f and n, if f + n = 10q + 9 and
+(q^2+q+1) + q*f - q*n = q^2 + 10q + 1, then f = 5q + 9 and n = 5q.
+3. The explicit solution x1. Let alpha and beta be integers with alpha*K + beta*(q+1) = 1.
+Let e0 be the vector with entry 1 at the first coordinate (index 0) and 0 elsewhere, and let
+x1 = alpha*(T - q*identity)*e0 + beta*1. Then A*x1 = (q+1)*1.
+4. Solutions form a coset. Under the same hypotheses on alpha and beta, for every natural m
+and every integer vector x: x is a solution for m if and only if A*(x - m*x1) is the zero
+vector.
+5. Distance to the centre of the cube. For every integer vector x on M coordinates, the sum
+over i of (2*x_i - 1)^2 is at least M.
+6. Equality. For every integer vector x on M coordinates, the sum over i of (2*x_i - 1)^2
+equals M if and only if x is a binary vector.
+7. Nearest points. For every natural m and every solution y of A*y = m*(q+1)*1, the sum over
+i of (2*y_i - 1)^2 is at least M and equals M if and only if y is binary.
+8. Multiplicities of the Smith normal form. For integers q, f, c with 3 <= q, 2*f = q*(q+1)^2
+and 6*c = q*(q+1)*(q+2), both: (c+1) + (f - c - q^2) + (q^2 - 1) + 1 = f + 1, and
+f - c - q^2 >= q.
+9. Multiplicities of the cyclic model. For integers q and n1, (n1+1) + (5*q - n1) + 8 + 1 =
+5*q + 10.
+10. Total count. For integers q, f, c with 2*f = q*(q+1)^2 and 6*c = q*(q+1)*(q+2), the sum
+(c+1) + (f - c - q^2) + (q^2 - 1) + 1 equals f + 1.

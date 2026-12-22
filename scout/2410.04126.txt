@@ -1,0 +1,1101 @@
+arXiv:2410.04126v2 [math.CO] 10 Oct 2024
+
+Ovoids in the cyclic presentation of PG(3,q)
+Kanat Abdukhalikov
+Department of Mathematical Sciences,
+UAE University, PO Box 15551, Al Ain, UAE
+Email: abdukhalik@uaeu.ac.ae
+Simeon Ball
+Departament de Matemàtiques,
+Universitat Politècnica de Catalunya, 08034 Barcelona, Spain
+Email: simeon.michael.ball@upc.edu
+Duy Ho
+Department of Mathematics and Statistics,
+UiT The Arctic University of Norway, Tromsø 9037, Norway
+Email: duyho92@gmail.com
+Tabriz Popatia
+Departament de Matemàtiques,
+Universitat Politècnica de Catalunya, 08034 Barcelona, Spain
+Email: tabriz.popatia@upc.edu
+Abstract
+We consider the cyclic presentation of P G(3, q) whose points are in the finite
+field Fq4 and describe the known ovoids therein. We revisit the set O, consisting of
+(q 2 + 1)-th roots of unity in Fq4 , and prove that it forms an elliptic quadric within
+the cyclic presentation of P G(3, q). Additionally, following the work of Glauberman
+on Suzuki groups, we offer a new description of Suzuki-Tits ovoids in the cyclic
+presentation of P G(3, q), characterizing them as the zeroes of a polynomial over
+Fq 4 .
+
+Keywords: Finite geometries, Cyclic presentation, Ovoids, Elliptic quadrics, SuzukiTits ovoids, Projective polynomials
+
+1
+
+1
+
+Introduction
+
+In the projective space P G(3, q) with q > 2, an ovoid is a set of q 2 + 1 points meeting
+every line in at most 2 points. The classical example of an ovoid is an elliptic quadric,
+whose points come from a non-degenerate elliptic quadratic form. Ovoids have been an
+interesting topic in finite geometry with important applications in coding theory as it has
+been shown (for example in [3, 8]) that error-correcting codes from ovoids have optimal
+parameters.
+The only known ovoids in P G(3, q) are the elliptic quadrics, which exist for all q, and
+the Suzuki-Tits ovoids, which exist for q = 2m , where m ≥ 3 is odd. It is well known that
+every ovoid of P G(3, q), with q odd, is an elliptic quadric (see for example [9]). On the
+other hand, the classification problem for q even has been resolved only for q ≤ 64, see
+[15, 16]. For this reason, our main interest is the case when q is even.
+Usually ovoids are studied in the standard presentation of the projective space P G(3, q).
+In this paper, we study ovoids in another model of P G(3, q) described in [5], following
+the approach by Jamison [12] (see also [4]). The point set of this model is identified with
+a cyclic subgroup of the multiplicative group Fq4 \{0}. We will refer to this model as the
+cyclic presentation of P G(3, q).
+In the first part of the paper, we consider the set O of (q 2 + 1)-th roots of unity in the
+finite field Fq4 . In [2], it was shown that the set O consists of zeros of a quadratic form
+and it determines an elliptic quadric in P G(3, q). However, a presentation of P G(3, q)
+to which the elliptic quadric O belongs was not provided. In Theorem 3.2, we will show
+that the set O is an elliptic quadric in the cyclic presentation of P G(3, q). We highlight
+the recent work on the zeros of the projective polynomial X q+1 + X + a by Kim et al. in
+[13, 14], which provides necessary tools to obtain our result.
+In the remainder of the paper, we study Suzuki-Tits ovoids. These ovoids bear this
+name because they were first described by Tits in [20] and are stabilized by the Suzuki
+groups Sz(q). These groups Sz(q), also known as the twisted Chevalley groups of type
+2
+B2 (q), were found by Suzuki [21]. A comprehensive treatment of this construction by Tits
+can be found in the book by Taylor [17]. We also refer the reader to a recent survey [19]
+and references therein for more on the historical development and impact of the discovery
+of Suzuki-Tits ovoids.
+We mention briefly the general construction of Suzuki-Tits ovoids in P G(3, q); for the
+definitions of the terminology, we refer the reader to Subsection 2.3. Associated with
+P G(3, q) is a generalized quadrangle W (q). For q = 2m , where m ≥ 3 is odd, the set of
+absolute points of a polarity of W (q) forms a Suzuki-Tits ovoid. The standard way to
+construct a Suzuki-Tits ovoid is to introduce a symplectic basis of the vector space F4q
+over Fq and describe related objects with respect to this basis.
+An alternative approach to the above, which we will use in this paper, is to consider
+the cyclic presentation of P G(3, q) and the associated description of W (q) described in
+[5] and [6].
+At the conference Combinatorics 2024, Tao Feng brought our attention to the work of
+Glauberman [11] in 1996 on Suzuki groups. In [11], Glauberman already considered the
+2
+
+cyclic presentation of W (q) implicitly and provided suitable polarities for his investigations
+on the outer automorphisms of S6 . He did not provide a description of the Suzuki-Tits
+ovoids, however. Perhaps the reason was that the cyclic presentations of P G(3, q) and
+W (q) were not described explicitly in the literature until 1999 in [5] for P G(3, q) and 2004
+in [6] for W (q).
+Following the work of Glauberman, we determine the absolute points of the polarities
+given in [11] and thereby describe the Suzuki-Tits ovoids in the cyclic presentation of
+P G(3, q). As a consequence, we obtain a description of these ovoids as a set of zeroes of a
+polynomial over Fq4 . This is the third description of Suzuki-Tits ovoids, after the original
+description by Tits [20] in 1962 and the constructions by Wilson [22, 23].
+The content of the paper is organized as follows. In Section 2, we recall preliminary
+results from finite geometry and projective polynomials. Elliptic quadrics in the cyclic
+presentation of P G(3, q) are considered in Section 3. New results on Suzuki-Tits ovoids
+are reported in Section 4.
+
+2
+
+Preliminaries
+
+Let q = 2m . Let E ⊃ K ⊃ F be a chain of finite fields, |E| = q 4 , |K| = q 2 , |F | = q. In
+the sequel, we define the following sets:
+3
+
+2
+
+P := {x ∈ E | xq +q +q+1 = 1},
+2
+
+O := {x ∈ E | xq +1 = 1},
+S := {x ∈ K | xq+1 = 1}.
+
+Each element x ∈ P has a unique decomposition x = λu, where λ ∈ S and u ∈ O.
+
+2.1
+
+The roots of the polynomial Pa (X) = X q+1 + X + a
+
+For a ∈ E, let
+
+Pa (X) = X q+1 + X + a.
+
+We note that the more general polynomial forms X q+1 + rX q + sX + t with s 6= r q
+and t 6= rs can be transformed into this form by the substitution X = (s − r q )1/q X1 − r.
+It is clear that Pa (X) have no multiple roots. A comprehensive method for solving the
+equation Pa (X) = 0 was recently developed in [13, 14]. Adopting the notation in [13], we
+define
+2
+F (X) = 1 + X q + X q .
+From [13], we have the following characterization of Pa (X) when it has q + 1 roots.
+Lemma 2.1 ([13]). Let a ∈ E. Then the polynomial Pa (X) = X q+1 + X + a has q + 1
+zeros in E if and only if F (a) = 0. In this case, there exists u ∈ E\K such that a =
+2
+(u + uq )q +1
+1
+q q−1
+. Then the q + 1 zeros in E of Pa (X) are x0 =
+2 q+1 . Let c = (u + u )
+q
+1+c
+(u + u )
+q 2 −q
+and xγ = x0 (u + γ)
+for γ ∈ F .
+3
+
+2.2
+
+The cyclic presentation of P G(3, q)
+
+In this section we recall the cyclic presentation of P G(3, q) first described explicitly in [5,
+Section 5.1]. The point set P consists of (q 3 + q 2 + q + 1)-th roots of unity in E. Planes
+are given by the zeros of equations of the form
+2
+
+2
+
+σ q +q+1 xq +q+1 + σ q+1 xq+1 + σx + 1 = 0,
+where σ ∈ P. Lines are given by the zeros of polynomials of the form
+Lαβ (x) := xq+1 + αx + β,
+where β ∈ P and α ∈ E such that
+2
+
+αq+1 = β q + β q +q+1 .
+
+(1)
+
+We first note the following.
+2
+
+Lemma 2.2. Let β ∈ P and α ∈ E satisfying condition (1). If α 6= 0, then αq −1 β q+1 = 1.
+Proof. We have
+2
+
+2
+
+(αq+1 )q−1 β q+1 = (β q + β q +q+1 )q−1 β q+1 = β q(q−1) (1 + β q +1 )q−1 β q+1
+=β
+
+q 3 +q
+
+2
+
+3
+
+2
+
+β q +1 + β q +q +q+1
+=
+= 1,
+2
+1 + β q +1
+1 + β q2 +1
+
+q 2 +1 1 + β
+
+and the proof follows.
+It was shown in [5] how the lines Lαβ (x) are obtained. In view of recent results from
+[13], an alternative way to see that these lines containing points from P is as follows.
+Lemma 2.3. Let β ∈ P and α ∈ E satisfying condition (1). Then the equation
+X q+1 + αX + β = 0
+
+(2)
+
+has q + 1 roots in P.
+2
+
+2
+
+Proof. 1. If α = 0, then β q +1 = 1. In particular, there exists e ∈ E such that eq −1 = β.
+Then the set of solutions of (2) is {seq−1 | s ∈ S}, and each element seq−1 is in P.
+3
+2. Consider the case α 6= 0. By substituting X = αq Y , the equation (2) can be
+transformed into
+Y q+1 + Y + a = 0,
+(3)
+3
+
+2
+
+3
+
+2
+
+where a := βα−(q +1) . From Lemma 2.2, we have αq −1 = β q +q , so that
+3
+
+3
+
+3
+
+3
+
+2
+
+3
+
+2
+
+αq +1 = αq −q αq+1 = β q +1 αq+1 = β q +1 (β q + β q +q+1 ) = β q +q+1 (1 + β q +1 ).
+Then
+
+2
+
+β
+1
+β q +1
+a = q3 +1 = q3 +q+1
+=
+=
+.
+α
+β
+(1 + β q2 +1 )
+β q3 +q (1 + β q2 +1 )
+1 + β q2 +1
+β
+
+4
+
+And so a ∈ K.
+2
+Following Subsection 2.1, we let F (a) = aq + aq + 1. It follows readily that F (a) = 0.
+2
+(u + uq )q +1
+By Lemma 2.1, there exists u ∈ E\K such that a =
+. Let c = (u+uq )q−1 ∈ P.
+(u + uq2 )q+1
+1
+2
+, and y0 (u + γ)q −q , for each γ ∈ F .
+The roots of the equation (3) are given by y0 =
+1+c
+3
+αq
+2
+, and x0 (u + γ)q −q , for each
+The roots of the original equation (2) are then x0 =
+1+c
+γ ∈ F . In [1, p.516], it was shown that
+cq
+a=
+,
+(1 + c)q+1
+
+so that
+a(1 + c)2 =
+We have
+
+cq
+∈ P.
+(1 + c)q−1
+
+3
+
+x20 =
+
+3
+
+3
+
+α2q
+aα2q
+αq −1 β
+=
+=
+.
+(1 + c)2
+a(1 + c)2
+a(1 + c)2
+
+3
+
+We note that αq −1 β is a (q − 1)-th power and so it is in P. It follows that x0 ∈ P, and
+since
+2
+(u + γ)q −q = (uq + γ)q−1 ,
+all the q + 1 roots of (2) are also in P.
+Lemma 2.4 ([5]). The line joining two points y and z is given by the zeroes of the
+polynomial X q+1 + αX + β = 0, where
+α=
+β=
+
+2.3
+
+y q+1 + z q+1
+,
+y+z
+
+y q+1 z + z q+1 y
+.
+y+z
+
+Known results on the Suzuki-Tits ovoid
+
+We collect some materials from [7, p.41], [6] and [18].
+A correlation of P G(3, q) is a bijection σ of the point set of P G(3, q) onto the plane
+set of P G(3, q), such that the q + 1 points of any line l are mapped onto the q + 1 planes
+containing a line l′ . The line l′ is the image of l under σ. The point set of any plane P of
+P G(3, q) is mapped onto the set of all planes containing the point σ −1 (P ). A polarity of
+P G(3, q) is a correlation of order 2. A polarity π is symplectic if and only if every point
+p of P G(3, q) is absolute, that is p ∈ π(P ). A line l is totally isotropic (also known as
+self-polar in [18]) with respect to a correlation σ if σ(l) = l.
+Let W (q) be the point-line geometry formed by all points of P G(3, q) and all totally
+isotropic lines with respect to a symplectic polarity of P G(3, q). The geometry W (q) is
+5
+
+called a tactical configuration in [7] but otherwise is more commonly known as a generalized quadrangle of order (q, q), see for example [6].
+A correlation of W (q) is a bijection α of P ∪ L onto itself such that α(P) = L,
+α(L) = P, p ∈ l if and only if α(l) ∈ α(p) for p ∈ P and l ∈ L. Such a correlation α is a
+polarity if α2 = 1. A point p of P is absolute with respect to α if p ∈ α(p).
+Theorem 2.5 ([20]). Suppose that q = 2m . The geometry W (q) admits a polarity α if
+and only if m is odd. In such case, the absolute points of α form an ovoid T of P G(3, q).
+These ovoids are called Suzuki-Tits ovoids. A Suzuki-Tits ovoid is an elliptic quadric if
+and only if q = 2.
+
+3
+
+Elliptic quadrics in the cyclic presentation of P G(3, q)
+
+We recall from [2] the following description of elliptic quadrics in P G(3, q).
+Theorem 3.1. Let E ⊃ K ⊃ F be a chain of finite fields, |E| = q 4 , |K| = q 2 , |F | = q,
+q = 2m . Then
+Q(x) = T rK/F (NE/K (x))
+is a non-degenerate quadratic form on 4-dimensional vector space E over F . Moreover,
+the set
+2
+O = {u ∈ E | NE/K (u) = 1} = {u ∈ E | uq +1 = 1}
+determines an elliptic quadric in P G(3, q).
+
+It is readily checked that O ∈ P. In [2], a presentation of P G(3, q) to which the
+elliptic quadric O belongs was not provided. Here we show that O is an ovoid in the
+cyclic presentation of P G(3, q).
+Theorem 3.2. Let β ∈ P and α ∈ E satisfying condition (1). Let λ ∈ S. Then the
+system (I) of equations
+ q+1
+X
++ αX + β = 0
+(4)
+2
+
+X q +1 = λ
+
+(5)
+
+has at most two solutions in P.
+Proof. We follow the notation in the proof of Lemma 2.3. The q + 1 roots of (4) are in P
+3
+αq
+and are given by x0 =
+and x0 (uq + γ)q−1 for each γ ∈ F .
+1+c
+1. Suppose that there exists γ ∈ F such that x0 (uq + γ)q−1 is a solution of (5), that
+is,
+2
+2
+xq0 +1 (uq + γ)(q−1)(q +1) = λ.
+Let
+s :=
+
+λ
+2
+
+xq0 +1
+
+2
+
+q
+
+= (u + γ)
+
+(q−1)(q 2 +1)
+
+6
+
+2
+
+(uq + γ)q +1
+.
+= q
+(u + γ)q2 +1
+
+2
+
+We have that (uq + γ)q +1 6= 0. Then
+2
+
+2
+
+2
+
+(uq + γ)q +1 s = (uq + γ)q +1
+3
+
+2
+
+⇐⇒ (uq + γ)(uq + γ)s = (uq + γ)(u + γ)
+⇐⇒ Aγ 2 + Bγ + C = 0,
+where
+A = s + 1,
+3
+
+2
+
+B = s(uq + uq ) + uq + u,
+3
+
+2
+
+C = suq +q + uq +1 .
+2. The calculation above shows that x0 (uq + γ)q−1 is a solution of (I) if and only if γ
+is a solution of the equation
+AX 2 + BX + C = 0.
+(6)
+If s = 1, then A = 0, and (6) has a unique solution γ0 . Then (I) has two solutions,
+which are x0 and x0 (uq + γ0 )q−1 .
+If s 6= 1, then (6) is an irreducible quadratic and has at most two solutions. Further2
+more, since s = λ/x0q +1 , we see that x0 is not a solution of (I). It follows that (I) has at
+most two solutions.
+
+4
+
+Suzuki-Tits ovoids
+
+4.1
+
+Polarities in the cyclic presentation of P G(3, q)
+
+Let q = 2m , where m ≥ 3 is odd. We still consider the cyclic presentation of P G(3, q)
+and follow the terminology introduced in Subsection 2.3. For every point λ of P, let
+2
+
+2
+
+2
+
+2
+
+ωλ (x) := (λq x)q +q+1 + (λq x)q+1 + (λq x) + 1
+be a polynomial over Fq4 whose zeros correspond to the points of a plane. Then a symplectic polarity ω of P G(3, q) was given in [5] as ω : λ 7→ ωλ (x) = 0.
+Totally isotropic lines with respect to ω are those of the form
+2
+
+X q+1 + (β (q +q+2)/2 + β (q+1)/2 )X + β = 0,
+for each β ∈ P. This was proved in [6]. We denote each such line parameterized by β
+as L(β). Let L be the set of all such totally isotropic lines. Let W (q) = (P, L) be the
+corresponding generalized quadrangle.
+This presentation of the generalized quadrangle W (q) was already considered by
+Glauberman in [11], where it was refered to as the “symplectic geometry G on E”. However, the totally isotropic lines were not described explicitly by Glauberman.
+In [11, p. 64], a correlation δ of W (q) was defined with respect to a symplectic basis of
+E over F . Furthermore, it was proved (also in [11, p. 64]) that this map δ can be defined
+equivalently by the following.
+7
+
+Definition 4.1 (The map δ). Let δ : W (q) → W (q) be defined as follows:
+1. δ(x) = L(x2q ) for every point x ∈ P,
+2. δ(L(x)) = x for every line L(x) ∈ L.
+Remark 1. It was pointed out in [6, p.6] that if the point x lies on L(e) then e lies on
+L(x2q ). This provides an alternative way to show that δ is a correlation of W (q).
+Definition 4.2 (The maps σi and c(σ)). For each nonnegative integer i, let σi be the
+i
+automorphism x 7→ x2 of E. For each element σ of Gal(E), let c(σ) denote the collineation
+of W (q) given by
+W c(σ) = {σ(w) | w ∈ W },
+for every point or line W .
+In [11, Proposition 3.6], Glauberman proved the following.
+Lemma 4.1. Let θ0 = σ√2q and θ1 = σq2 √2q . Then πi := c(θi )−1 δ are polarities of W (q).
+2
+
+2
+
+Remark 2. Using the relation x1/q = xq for x ∈ E, we can describe π0 and π1 explicitly.
+The map π0 : W (q) → W (q) is defined as follows:
+√
+
+1. π0 (x) = L(x 2q ) for every point x ∈ P,
+√
+
+2. π0 (L(x)) = x1/ 2q for every line L(x) ∈ L.
+The map π1 : W (q) → W (q) is defined as follows:
+1. π1 (x) = L(xq
+
+2
+
+√
+
+2q
+
+2
+
+√
+
+) for every point x ∈ P,
+
+2. π1 (L(x)) = xq / 2q for every line L(x) ∈ L.
+
+4.2
+
+Absolute points of polarities
+
+√
+√
+Recall that q = 2m , where m ≥ 3 is odd. Let s := q − 2q + 1, t := q + 2q + 1. We
+define Os := {x ∈ E | xs = 1}, and Ot := {x ∈ E | xt = 1}. Then q 3 + q 2 + q + 1 =
+(q + 1)(q 2 + 1) = (q + 1)st, O = Os Ot , and every element x ∈ P can be decomposed
+uniquely as x = λuv, λ ∈ S, u ∈ Os , v ∈ Ot .
+
+q−1
+1
+q−1
+Lemma 4.2. Let x ∈ Os ∪ Ot such that x 6= 1. Let λ = x
++ q−1
+. Then
+x
+q √
+√
+q+1
+x
++ (λ 2q + 1)λx + λ 2q/2 = 0.
+
+8
+
+Proof. We first note that λ ∈ S. By Lemma 2.4, the equation thatdescribes
+q−1the line
+1
+and
+going through x and 1/x is given by X q+1 + αX + β = 0, where β = x +
+x
+α=
+
+xq+1 + 1/xq+1
+.
+x + 1/x
+√
+
+√
+
+√
+
+Since x ∈√Os ∪ Ot , either xq−1 = xq 2q or xq−1 = x√−q 2q . This implies that λ = β q 2q and
+so β = λ 2q/2 . It remains to prove that α2 = (λ 2q + 1)λ. For convenience, we denote
+xn + 1/xn by Dn . We have
+q+1
+q
+Dq+1
+= Dq+1
+Dq+1 = Dq2 +q Dq+1 = Dq−1 Dq+1 = D12q + D12 ,
+2
+
+(β + β q ) D1q+1 = (D1q−1 + D1q −q )D1q+1 = D12q + D12 .
+q+1
+This implies that Dq+1
+= (β + β q ) D1q+1 , so that
+
+α
+
+q+1
+
+q+1 
+q+1
+ q+1
+Dq+1
+x
++ 1/xq+1
+=
+=
+= β + βq.
+x + 1/x
+D1
+
+(7)
+
+√
+
+√
+
+On the other hand, since x ∈ Os ∪ Ot , either xq+1 = x 2q or xq+1 = x− 2q , and so
+√ !q−1
+ q+1
+
+q+1 q−1
+√
+x
++ 1/x
+D1 2q
+q−1
+α
+=
+=
+= β 2q−1 .
+x + 1/x
+D1
+
+(8)
+
+√
+
+From (7)
+and (8), it √follows that α2 = αq+1 /αq−1 = (β + β q )β 1− 2q . From the relations
+√
+λ = β q 2q and β = λ 2q/2 , we obtain that
+√
+
+√
+
+√
+
+√
+
+√
+
+α2 = (β + β q )β 1− 2q = (λ 2q/2 + λq 2q/2 )λ 2q/2 λ = (λ 2q + 1)λ,
+and the proof follows.
+We now introduce two sets. Let
+(
+)
+q−1
+1
+T0 := Os ∪
+v q−1 + q−1
+uv | u ∈ Os , v ∈ Ot \{1} ,
+v
+and
+T1 := Ot ∪
+
+(
+
+uq−1 +
+
+1
+uq−1
+
+q−1
+
+uv | u ∈ Os \{1}, v ∈ Ot
+
+)
+
+.
+
+Theorem 4.3. For i ∈ {0, 1}, the set Ti is the set of absolute points of the polarity πi .
+In particular, Ti is a Suzuki-Tits ovoid.
+
+9
+
+Proof. We will prove the theorem for the case i = 0, as the case i = 1 is similar. Since
+|T0 | = q 2 + 1, it √is sufficient to show that every point of T0 is an absolute point of π0 ,
+that is x ∈ L(x 2q ) for every x ∈ T0 . Let such x be of the form x = λuv, where
+λ ∈ S, u ∈ Os , v ∈ Ot . We have
+√
+
+A := (x
+
+2q (q 2 +q+2)/2
+
+)
+
+√
+
++ (x
+
+2q (q+1)/2
+
+)
+
+Then
+
+
+√2q/2  u q
+√
+q+1 q 2 +1
+=
+(λ + 1) 2q .
+= x (x
++ 1)
+v
+
+√
+
+√
+
+x ∈ L(x 2q ) ⇐⇒ xq+1 + Ax + x 2q = 0
+ u q
+√
+√
+⇐⇒ (uv)q+1 +
+(λ + 1) 2q (λuv) + (λuv) 2q = 0
+v
+√
+√
+2(q+1)
+⇐⇒ v
++ (λ 2q + 1)λv 2 + λ 2q = 0
+q √
+√
+q+1
+⇐⇒ v
++ (λ 2q + 1)λv + λ 2q/2 = 0.
+
+The last line is clearly true for x ∈ Os and is also true for x ∈ T0 \Os , by Lemma 4.2.
+
+4.3
+
+The sets Ti as sets of zeroes of polynomials
+
+We now show that T0 is the set of zeroes of a short polynomial over Fq4 .
+Theorem 4.4. The set T0 is the set of solutions of the equation Q0 (x) = 0, where
+√
+
+2
+
+Q0 (x) = xq +1 + xs( 2q+1) + xs + 1.
+√
+
+2
+
+Proof. Let
+x = λuv ∈ P, where λ ∈ S, u ∈ Os , v ∈ Ot . Then xq +1 = λ2 , xs( 2q+1) =
+√
+s+2 s
+2q+1
+λ (v )
+and xs = λs v s . This means that
+√
+
+Q0 (x) = 0 ⇐⇒ λs+2 (v s ) 2q+1 + λs v s + λ2 + 1 = 0
+√
+
+⇐⇒ v s 2q + (λ2 + 1)λ(s+2)q v −s + λ2q = 0
+√
+
+√
+
+√
+
+⇐⇒ v 2 2q(q+1) + (λ2 + 1)λ(2− 2q)q v 2 2q + λ2q = 0
+√
+
+√
+
+√
+
+⇐⇒ v 2 2q(q+1) + (1 + λ2q )λ 2q v 2 2q + λ2q = 0.
+√
+
+√
+
+√
+
+Here we √
+used the relations v q+1 = 1/v 2q , v s = v 2(q+1) = 1/v 2 2q , λ 2q = 1/λs . Taking
+power 1/ 2q on both sides of the last line, one obtains
+√
+
+√
+
+v 2(q+1) + (λ 2q + 1)λv 2 + λ 2q = 0.
+From the proof of Theorem 4.3, we see that each element of T0 is a solution of Q0 (x) = 0.
+We finally note that deg Q0 (x) = |T0 | = q 2 + 1 and this proves the theorem.
+
+10
+
+We now describe the polynomial of degree q 2 + 1 whose roots are the elements of T1 .
+Let us define the line ℓe by the points x ∈ P such that
+2
+
+xq+1 + (eq +q+2 + eq+1 )x + e2 = 0.
+By raising this equation to the q and rearranging we deduce that
+x ∈ ℓe ⇔ e ∈ ℓxq/2 .
+Let O be an ovoid and define a bijective map τ : O → O by
+τ (x) ∈ ℓx
+for all x ∈ O.
+In the following lemma we add the hypothesis that x ∈ O implies xq/2 ∈ O for all
+x ∈ O. This is equivalent to insisting that O is Frobenius fixed (x ∈ O implies x2 ∈ O),
+which is equivalent to the polynomial of degree q 2 + 1 whose zeros are the points of O
+being an element of F2 [X].
+Lemma 4.5. If the points of O are Frobenius fixed, then
+τ (τ (x)q/2 ) = x
+for all x ∈ O.
+Proof. By definition, x ∈ ℓτ −1 (x) . Since τ (x) ∈ ℓx , we have that x ∈ ℓτ (x)q/2 . If O is
+Frobenius fixed then τ (x) ∈ O implies τ (x)q/2 ∈ O. Since, there is a unique line of the
+spread dual to O incident with x, it follows that τ (x)q/2 = τ −1 (x).
+√
+2/q
+Example
+1.
+The
+map
+τ
+(x)
+=
+x
+corresponds to the Tits ovoid T0 , the map τ (x) =
+√
+q 2 2/q
+corresponds to the Tits ovoid T1 and the map τ (x) = x1−q gives the canonical
+x
+2
+elliptic quadric which are zeros of xq +1 + 1. It is clear that the first two examples satisfy
+τ (τ (x)q/2 ) = x. To verify the claim for τ (x) = x1−q observe that τ (x) ∈ ℓx implies that
+2
+
+2
+
+2
+
+2
+
+2
+
+2
+
+x1−q + x2 (xq +1 + 1) + x2 = x1−q (1 + xq +1 )2 = 0
+and τ (τ (x)q/2 ) = x implies x(1−q) q/2 = x implies x3(q +1) = 1.
+In the following theorem log refers to log2 .
+Theorem 4.6. The set T1 is the set of solutions of the equation Q1 (x) = 0, where
+2
+
+Q1 (x) = xq +1 + 1 + xt
+
+√
+
+√
+
+2qt(
+
+q/2−1)
+
+1+x
+√
+1 + x 2qt
+
+!
+
+11
+
+log
+
++ xt
+
+√
+q/2−1
+X
+j=0
+
+j
+
+√
+
+√
+
+j
+
+x2 ( 2q−2)t (1 + x 2qt )2 −1 .
+
+Proof. Mimicking the proof of Theorem 4.4, one obtains
+2
+
+2
+
+xq +tq+t+1 + xq +t+1 + xt + 1 = 0
+which implies
+
+√
+
+√
+
+x2qt + xqt + x( 2q−1)t + x( 2q−2)t = 0.
+
+(9)
+
+Consecutively squaring this equation and summing, we get
+√
+log q/2
+X
+√
+√
+√
+j
+j
+x 2qqt + xqt +
+(x2 ( 2q−1)t + x2 ( 2q−2)t ) = 0.
+
+(10)
+
+j=0
+
+This is the case that τ (x) = xq
+multiplying by x2q+2 , implies
+
+2
+
+√
+
+2/q
+
+√
+
+. Thus, τ (x) ∈ ℓx implies τ (x) 2q ∈ ℓx√2q , which,
+√
+
+√
+
+x 2qqt+2t + x(2q− 2q+2)t + x2t + 1 = 0.
+
+(11)
+
+√
+
+Summing x(− 2qt+2t) times (9) gives
+√
+
+√
+
+x 2qqt+2t + x(q− 2q+2)t + x2t + xt = 0.
+Now, xt (10) + x−t (12) gives
+
+(12)
+
+√
+q/2
+X
+√
+√
+j
+j
+(x2 ( 2q−1)t + x2 ( 2q−2)t ) = 0.
+
+log
+√
+
+x(q− 2q+1)t + xt + 1 + x(q+1)t + xt
+
+j=0
+
+which we can rewrite as
+
+log
+√
+
+2
+
+√
+
+√
+
+xq +1 (1 + x 2qt ) + xt + 1 + x 2qt + x(q− 2q+1)t + xt
+
+√
+q/2−1
+X
+√
+√
+j
+j+1
+(x2 ( 2q−1)t + x2 ( 2q−2)t ) = 0
+j=0
+
+√
+
+and dividing by 1 + x 2qt gives
+q 2 +1
+
+x
+
++ 1 + xt
+
+√
+
+!
+√
+log q/2−1
+X
+√
+1 + x(q− 2q)t
+t
+2j ( 2q−2)t
+√
++
+x
+x
+1 + x 2qt
+j=0
+
+j
+
+√
+
+x2 ( 2q)t + 1
+√
+1 + x 2qt
+
+!
+
+= 0.
+
+Example 2. We describe some examples obtained from GAP [10]. For q = 8 we have
+Q1 (x) = x65 + x39 + x13 + 1,
+and for q = 32 we have
+Q1 (x) = x1025 + x861 + x697 + x533 + x369 + x287 + x41 + 1.
+Acknowledgments
+We are indebted to Tao Feng for bringing the work of Glauberman to our attention.
+Kanat Abdukhalikov was supported by UAEU grant G00004614. Duy Ho was supported
+by the Tromsø Research Foundation (project “Pure Mathematics in Norway”), and UiT
+Aurora project MASCOT. Simeon Ball and Tabriz Popatia were supported by the Spanish Ministry of Science, Innovation and Universities grants PID2020-113082GB-I00 and
+PID2023-147202NB-I00.
+12
+
+References
+[1] Abdukhalikov, K., Feng, R., & Ho, D. Quadratic bent functions and their duals.
+AAECC 35, 507–523, (2024).
+[2] Abdukhalikov, K. & Ho, D. Extended cyclic codes, maximal arcs and ovoids. Designs,
+Codes and Cryptography. 89 pp. 2283-2294, (2021).
+[3] Abdukhalikov, K., & Ho, D. Linear codes from arcs and quadrics. Designs, Codes
+and Cryptography. https://doi.org/10.1007/s10623-023-01255-z.
+[4] Bruen, A. A., & Fisher, J. C. The Jamison method in Galois geometries. Designs,
+Codes and Cryptography, 1, 199-205, (1991).
+[5] Ball, S. M. Polynomials in finite geometries. In Surveys in combinatorics. Cambridge
+University Press, 1999.
+[6] Ball, S. On ovoids of O(5, q). Adv. Geom. 4, no. 1, 1-7, (2004).
+[7] Dembowski, P. Finite geometries. Reprint of the 1968 original. Classics in Mathematics. Springer-Verlag, Berlin, 1997.
+[8] Ding, C. and Heng, Z. The subfield codes of ovoid codes. IEEE Trans. Inform. Theory
+65, no. 8, 4715–4729, (2019).
+[9] Hirschfeld J.W.P.: Finite Projective Spaces of Three Dimensions. Clarendon Press,
+Oxford University Press, Oxford, New York, 1985.
+[10] The GAP Group, GAP – Groups, Algorithms, and Programming, Version 4.13.1 ;
+2024, https://www.gap-system.org.
+[11] Glauberman, G. On the Suzuki groups and the outer automorphisms of S6 . In Groups,
+difference sets, and the Monster (Columbus, OH, 1993). Ohio State Univ. Math. Res.
+Inst. Publ., 4, de Gruyter, Berlin, 1996.
+[12] R. Jamison. Covering finite fields with cosets of subspaces, Journal of Combinatorial
+Theory, Series A, 22, 253–266, (1977).
+[13] K. H. Kim, J. Choe, S. Mesnager, Solving X q+1 + X + a = 0 over finite fields. Finite
+Fields and Their Applications 70, 101797, 16 pp, (2021).
+k
+
+[14] K. H. Kim, J. Choe, S. Mesnager, Complete solution over Fpn of the equation X p +1 +
+X + a = 0. Finite Fields and Their Applications 76, 101902, (2021).
+[15] O’Keefe, C. M., Penttila, T., & Royle, G. F. Classification of ovoids in P G(3, 32).
+Journal of Geometry, 50, 143-150, (1994).
+
+13
+
+[16] Penttila, T. Uniqueness of the inversive plane of order sixty-four. Designs, Codes and
+Cryptography, 90(3), 827-834, (2022).
+[17] Taylor, D. E. The geometry of the classical groups. Sigma Series in Pure Mathematics,
+9. Heldermann, Berlin, 1992.
+[18] Thas, J. Arcs, caps and codes. In Eighth Brussels School of Mathematics, 17-28,
+(2015).
+[19] Thas, J. A., & Van Maldeghem, H. Suzuki–Tits ovoids through the years. Archiv der
+Mathematik, 121(5), 511-521, (2023).
+[20] Tits. J. Ovoı̈des et groupes de Suzuki. Arch. Math., 13, 187–198, (1962).
+[21] Suzuki, M. A new type of simple groups of finite order. Proc. Natl. Acad. Sci. USA
+46, 868–870, (1960).
+[22] Wilson, R.A. A new approach to the Suzuki groups. Math. Proc. Camb. Philos. Soc.
+148, 425–428, (2009).
+[23] Wilson, R. A. On the simple groups of Suzuki and Ree. Proceedings of the London
+Mathematical Society, 107(3), 680-712, (2013).
+
+14
+
+

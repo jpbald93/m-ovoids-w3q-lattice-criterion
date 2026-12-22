@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "A lattice criterion for m-ovoids of W(3,q): lists for q = 13, 17 under a cyclic group, and a heuristic count, with a Lean 4 core"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-22
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/m-ovoids-w3q-lattice-criterion"
+license: CC-BY-4.0
+type: article
+abstract: >-
+  An m-ovoid of the symplectic generalised quadrangle W(3,q) is a set of
+  points meeting every totally isotropic line in m points. For a prime
+  q = 1 mod 4 with q^2 = -1 mod 5, the m-ovoids invariant under the subgroup
+  of order (q^2+1)/10 of the cyclic group of order (q^2+1)/2 are the 0/1
+  vectors in a coset of the lattice L = ker_Z(T+qI), where T is an explicit
+  matrix of the cyclic model; they attain the universal squared-distance
+  bound to the centre of the cube. L has rank 5q. This gives a
+  computer-assisted enumeration (exhaustive if the floating-point arithmetic
+  of the enumeration is accurate) and a heuristic count from det(L). We
+  prove det(L)^2 = (q+1)*2^(5q)*q^N1 (N1 a base-q digit-sum count, by
+  Stickelberger's theorem), det(L0)^2 = (q+1)*2^(q(q^2+1)/2)*q^C(q+2,3) for
+  the whole quadrangle of an odd prime q, and the Smith normal form of
+  S0 = A0 + (q+1)I, and give a character criterion via Gauss sums of order
+  10(q+1) of GF(q^4) and structural facts. Computations (computer-assisted):
+  exactly 14 classes of 5-ovoids of W(3,13) with an automorphism of order
+  17, 416 classes of 7-ovoids and no 3-ovoid with such an automorphism;
+  for W(3,17), no 3-ovoid and no 5-ovoid with an automorphism of order 29.
+  The elementary coset, cube and multiplicity arithmetic is formalised in
+  Lean 4. The deposit carries the paper in house format, the Lean project
+  and its battery records, the independent checkers, the reproduction of
+  the author's supplement, the prior-art gate, the layer 13 blind
+  restatement, layers 14-15, and the overlapping vendor reviews with their
+  triage.

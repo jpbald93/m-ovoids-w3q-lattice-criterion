@@ -1,0 +1,40 @@
+PASS  q=13: T symmetric, row sums q^2+q+1
+PASS  q=13: trace T = q^2+10q+1 -- 300
+PASS  q=13: T^2 = q^2 I + K(q+1) J
+PASS  q=13: eigenvalues q^2+q+1, q, -q with multiplicities 1, 5q+9, 5q -- {183: 1, 13: 74, -13: 65}
+PASS  q=13: the plane T_0 meets E_0 in one point and the other E_j in q+1
+PASS  q=13: the 40 elements of Gamma preserve T
+PASS  q=17: T symmetric, row sums q^2+q+1
+PASS  q=17: trace T = q^2+10q+1 -- 460
+PASS  q=17: T^2 = q^2 I + K(q+1) J
+PASS  q=17: eigenvalues q^2+q+1, q, -q with multiplicities 1, 5q+9, 5q -- {307: 1, 17: 94, -17: 85}
+PASS  q=17: the plane T_0 meets E_0 in one point and the other E_j in q+1
+PASS  q=17: the 40 elements of Gamma preserve T
+PASS  q=37: T symmetric, row sums q^2+q+1
+PASS  q=37: trace T = q^2+10q+1 -- 1740
+PASS  q=37: T^2 = q^2 I + K(q+1) J
+PASS  q=37: eigenvalues q^2+q+1, q, -q with multiplicities 1, 5q+9, 5q -- {1407: 1, 37: 194, -37: 185}
+PASS  q=37: the plane T_0 meets E_0 in one point and the other E_j in q+1
+PASS  q=37: the 40 elements of Gamma preserve T
+PASS  q=13: |tau^(k)| = q for k != 0
+PASS  q=13: tau^(k) = G(chi_k)/q for all k != 0
+PASS  q=13: G = -q^2 for orders dividing q+1 and for orders 2, 10; G = q^2 for order 5 -- {14: [(-1+0j)], 10: [(-1+0j)], 7: [(-1+0j)], 5: [(1-0j)], 2: [(-1+0j)]}
+PASS  q=13, m=5: identity (3.1) on 50 solutions -- max error 2.4e-12
+PASS  q=13, m=4: identity (3.1) on 50 solutions -- max error 2.7e-12
+PASS  q=17, m=4: identity (3.1) on 50 solutions -- max error 2.9e-12
+PASS  enum_q13_m1.json: 0 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q13_m2.json: 22 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q13_m3.json: 0 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q13_m4.json: 1126 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q13_m5.json: 560 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q13_m6.json: 22780 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q13_m7.json: 16280 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q17_m1.json: 0 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q17_m2.json: 19 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q17_m3.json: 0 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q17_m4.json: 466 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q17_m5.json: 0 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  enum_q17_m5_run2.json: 0 solutions; equations hold; closed under Gamma; necessary conditions (a), (b)
+PASS  q=13: log10 det(L) from the Smith normal form = from the reduced basis -- 25.3948 / 25.3948
+PASS  q=17: log10 det(L) from the Smith normal form = from the reduced basis -- 33.7238 / 33.7238
+ALL CHECKS PASSED

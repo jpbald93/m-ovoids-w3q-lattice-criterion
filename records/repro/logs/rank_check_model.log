@@ -1,0 +1,2 @@
+q=13: rho_2 = 66 (5q+1 = 66), rho_q = 27; (q+1) 2^(rho_2-1) q^rho_q has log10 sqrt = 25.395; exact log10 det(L) = 25.395; equal: True
+q=17: rho_2 = 86 (5q+1 = 86), rho_q = 33; (q+1) 2^(rho_2-1) q^rho_q has log10 sqrt = 33.724; exact log10 det(L) = 33.724; equal: True

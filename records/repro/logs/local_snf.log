@@ -1,0 +1,28 @@
+W(3,3), p=2: numbers of invariant factors by 2-adic valuation: {0: 16, 1: 8, 3: 1}; zero factors: 15; 0 s
+W(3,3), p=3: numbers of invariant factors by 3-adic valuation: {0: 11, 1: 14}; zero factors: 15; 0 s
+W(3,3): v=40, g=15; invariant factors {1: 11, 3: 5, 6: 8, 24: 1}; log10 det(L_0) = 4.944, det^(1/g) = 2.1361; conjectured pattern HOLDS (conjectured log10 det = 4.944)
+   log10 predicted numbers of m-ovoids: m=1: 1.2  m=2: 2.1
+W(3,5), p=2: numbers of invariant factors by 2-adic valuation: {0: 66, 1: 24, 2: 1}; zero factors: 65; 0 s
+W(3,5), p=3: numbers of invariant factors by 3-adic valuation: {0: 90, 1: 1}; zero factors: 65; 0 s
+W(3,5), p=5: numbers of invariant factors by 5-adic valuation: {0: 36, 1: 55}; zero factors: 65; 0 s
+W(3,5): v=156, g=65; invariant factors {1: 36, 5: 30, 10: 24, 60: 1}; log10 det(L_0) = 22.405, det^(1/g) = 2.2115; conjectured pattern HOLDS (conjectured log10 det = 22.405)
+   log10 predicted numbers of m-ovoids: m=1: 1.0  m=2: 7.6  m=3: 9.3
+W(3,7), p=2: numbers of invariant factors by 2-adic valuation: {0: 176, 1: 48, 4: 1}; zero factors: 175; 0 s
+W(3,7), p=7: numbers of invariant factors by 7-adic valuation: {0: 85, 1: 140}; zero factors: 175; 0 s
+W(3,7): v=400, g=175; invariant factors {1: 85, 7: 91, 14: 48, 112: 1}; log10 det(L_0) = 62.286, det^(1/g) = 2.2694; conjectured pattern HOLDS (conjectured log10 det = 62.286)
+   log10 predicted numbers of m-ovoids: m=1: -8.5  m=2: 12.0  m=3: 20.5  m=4: 22.9
+W(3,9), p=2: numbers of invariant factors by 2-adic valuation: {0: 370, 1: 80, 2: 1}; zero factors: 369; 1 s
+W(3,9), p=3: numbers of invariant factors by 3-adic valuation: {0: 101, 1: 128, 2: 222}; zero factors: 369; 2 s
+W(3,9), p=5: numbers of invariant factors by 5-adic valuation: {0: 450, 1: 1}; zero factors: 369; 2 s
+W(3,9): v=820, g=369; invariant factors {1: 101, 3: 128, 9: 141, 18: 80, 180: 1}; log10 det(L_0) = 134.288, det^(1/g) = 2.3117
+   log10 predicted numbers of m-ovoids: m=1: -37.4  m=2: 8.7  m=3: 30.5  m=4: 41.2  m=5: 44.5
+W(3,11), p=2: numbers of invariant factors by 2-adic valuation: {0: 672, 1: 120, 3: 1}; zero factors: 671; 5 s
+W(3,11), p=3: numbers of invariant factors by 3-adic valuation: {0: 792, 1: 1}; zero factors: 671; 9 s
+W(3,11), p=11: numbers of invariant factors by 11-adic valuation: {0: 287, 1: 506}; zero factors: 671; 14 s
+W(3,11): v=1464, g=671; invariant factors {1: 287, 11: 385, 22: 120, 264: 1}; log10 det(L_0) = 250.454, det^(1/g) = 2.3619; conjectured pattern HOLDS (conjectured log10 det = 250.454)
+   log10 predicted numbers of m-ovoids: m=1: -99.7  m=2: -12.6  m=3: 31.1  m=4: 55.9  m=5: 69.0  m=6: 73.1
+W(3,13), p=2: numbers of invariant factors by 2-adic valuation: {0: 1106, 1: 168, 2: 1}; zero factors: 1105; 25 s
+W(3,13), p=7: numbers of invariant factors by 7-adic valuation: {0: 1274, 1: 1}; zero factors: 1105; 48 s
+W(3,13), p=13: numbers of invariant factors by 13-adic valuation: {0: 456, 1: 819}; zero factors: 1105; 72 s
+W(3,13): v=2380, g=1105; invariant factors {1: 456, 13: 650, 26: 168, 364: 1}; log10 det(L_0) = 420.314, det^(1/g) = 2.4009; conjectured pattern HOLDS (conjectured log10 det = 420.314)
+   log10 predicted numbers of m-ovoids: m=1: -208.1  m=2: -60.9  m=3: 15.5  m=4: 61.6  m=5: 89.9  m=6: 105.4  m=7: 110.3

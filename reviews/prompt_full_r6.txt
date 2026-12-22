@@ -1,0 +1,1041 @@
+You are reviewing a mathematics paper for a strict, careful referee report. Read everything below and then write the report only (no preamble).
+
+This is a full review of the current revision of the paper: the whole text below is the revision under review.
+
+THE PAPER (Markdown, house format):
+
+# A lattice criterion for m-ovoids of W(3,q): lists for q = 13, 17 under a cyclic group, and a heuristic count, with a Lean 4 core
+
+*Final version, 2026-12-22. House format of the author's manuscript of 21 December 2026. Prior-art gate, supplement reproduction, Lean battery (layers 1–9), independent full-remit review (layer 12), blind restatement (layer 13) and layers 14–15 applied. The Lean pin is `915e21a` (battery at `ee29ea9`; `915e21a` is comment-only docstring corrections); the deposit is pinned by its SHA256SUMS.*
+
+## Abstract
+
+An m-ovoid of the symplectic generalised quadrangle W(3,q) is a set of points meeting every totally isotropic line in m points. For a prime q ≡ 1 (mod 4) with q² ≡ −1 (mod 5), the m-ovoids invariant under the subgroup of order (q²+1)/10 of the cyclic group of order (q²+1)/2 are the 0/1 vectors in a coset of the lattice L = ker_Z(T+qI), where T is an explicit matrix of the cyclic model; they attain the universal squared-distance bound to the centre of the cube. L has rank 5q. This gives a computer-assisted enumeration (exhaustive if the floating-point Gram–Schmidt computation is accurate) and a heuristic count from det(L). We prove det(L)² = (q+1)·2^{5q}·q^{N₁} (N₁ a base-q digit-sum count, by Stickelberger's theorem), det(L₀)² = (q+1)·2^{q(q²+1)/2}·q^{C(q+2,3)} for the whole quadrangle of an odd prime q, and the Smith normal form of S₀ = A₀ + (q+1)I, and give a character criterion via Gauss sums of order 10(q+1) of GF(q⁴) and structural facts. Computations (computer-assisted): exactly 14 classes of 5-ovoids of W(3,13) with an automorphism of order 17, 416 classes of 7-ovoids and no 3-ovoid with such an automorphism; for W(3,17), no 3-ovoid and no 5-ovoid with an automorphism of order 29 (the m = 5 case was left open in a companion draft). The heuristic count is within factors of 7 and 15 in the two positive calibration cases, predicts no generic m-ovoids beyond q ≈ 70, and predicts 3-ovoids of W(3,13) without symmetry. A search for q = 37 failed. The elementary coset, cube and multiplicity arithmetic is formalised in Lean 4.
+
+## 1. Introduction
+
+Let q be an odd prime power. The points of W(3,q) are the points of PG(3,q) and its lines are the totally isotropic (t.i.) lines of a non-degenerate alternating form B; an m-ovoid is a set O of points meeting every t.i. line in exactly m points, so that |O| = m(q²+1) and 0 ≤ m ≤ q+1. For q odd there are m-ovoids for every even m [6] and for m = (q+1)/2 [10], and no ovoids. In [3] it was shown that there is no m-ovoid with m odd when q ≡ 3 (mod 4), and a 3-ovoid of W(3,9) was given; in [4] a 5-ovoid of W(3,13) and a 7-ovoid of W(3,17) were given, each a union of orbits of an element of prime order (17 and 29) dividing q²+1. In all three examples m = (q+1)/2 − 2, and [4] asks whether they belong to a family, and in particular whether, for q² ≡ −1 (mod 5), there is always such a set that is a union of cyclotomic classes of order 10(q+1) of GF(q⁴).
+
+This note does not find a family. It gives a way to decide such questions completely in a given model, applies it for q = 13 and q = 17, and gives a count that suggests what to expect for larger q. The way is lattice point enumeration, which is a standard tool for 0/1 solutions of linear systems in design theory [19, 14]; what is added here is its use for m-ovoids, where the solutions are the points nearest to the centre of the cube, the determinant of the lattice, and the count that follows from it. The results are of three kinds, and they should be kept apart: proved, computed, heuristic.
+
+**Proved.** Section 2 sets up the model: for a prime q ≡ 1 (mod 4) with q² ≡ −1 (mod 5), the sets invariant under the element g of order K = (q²+1)/10 correspond to subsets D of Z_M, M = 10(q+1), and O(D) is an m-ovoid if and only if (T + qI)x = m(q+1)1 for the indicator vector x of D, where T is an explicit symmetric matrix (Lemma 2.2). The matrix T has the eigenvalues q²+q+1, q and −q with multiplicities 1, 5q+9 and 5q (Proposition 2.3). When K has a prime divisor r ≠ 5, two invariant sets are equivalent under PGSp(4,q) if and only if they are equivalent under a group Γ of order 40 acting on Z_M (Proposition 2.4). An m-ovoid of the model has m elements of D in every residue class modulo 10, and it meets the elliptic quadrics E_j and E_{−1−j} of the partition by the cyclic group of order q²+1 in the same number of points; the second statement is a case of a general fact about m-ovoids and elliptic quadrics (Lemma 2.5, Proposition 2.6). If m is odd and m ≠ (q+1)/2, the set has no symmetry in the normaliser of ⟨g⟩ beyond ⟨g⟩ (Proposition 2.7); so no ansatz with more symmetry inside the normaliser can produce such sets in this model. Section 3 writes the criterion with characters: it pairs the Fourier coefficients of D at −k and q²k through the Gauss sum of order M/gcd(M,k) of GF(q⁴) (Proposition 3.1). Section 4 contains the remark on which everything else rests: the m-ovoids of the model are the points of a coset of L = ker_Z(T+qI) at the smallest possible distance from the centre of the cube (Proposition 4.1), and det(L)² = (q+1)²(2q)^{5q+9}/∏d_i, where the d_i are the non-zero invariant factors of T+qI (Proposition 4.2). Both statements hold in the same way for any group, and for the whole quadrangle; there, for an odd prime q, the determinant of the lattice L₀ of all integer vectors in the eigenspace is det(L₀)² = (q+1)·2^{q(q²+1)/2}·q^{C(q+2,3)} (Theorem 6.1), and we find the Smith normal form of S₀ = A₀ + (q+1)I (Theorem 6.4). For the cyclic model det(L)² = (q+1)·2^{5q}·q^{N₁}, where N₁ is a count of base-q digit sums, by Stickelberger's theorem (Propositions 6.2 and 6.3).
+
+**Computed.** The enumeration of the lattice points in the ball is exhaustive if the floating-point Gram–Schmidt computation is accurate (Section 8), and gives complete lists in that sense (Section 5). It was done with fplll; each list was checked in the ways described in Section 8, and the theorems of Section 5 are computer-assisted in this sense.
+
+**Theorem 1.1** (*computer-assisted: complete if the floating-point Gram–Schmidt computation is accurate*). Up to PGSp(4,13), the numbers of m-ovoids of W(3,13) that admit an automorphism of order 17 are as in Table 1. In particular there are exactly 14 such 5-ovoids, each with a stabiliser of order 17, exactly 416 classes of such 7-ovoids, and no such 3-ovoid.
+
+In [4] thirteen of the 14 classes were found by sampling, and it was shown by another method that no 3-ovoid of W(3,13) has an automorphism of order 17. The stabiliser order 17 is the author's nauty computation (not re-run in this verification).
+
+**Theorem 1.2** (*computer-assisted: complete if the floating-point Gram–Schmidt computation is accurate*). No 3-ovoid and no 5-ovoid of W(3,17) admits an automorphism of order 29. Up to PGSp(4,17) the numbers of 2-ovoids and of 4-ovoids with such an automorphism are 6 and 50.
+
+**Heuristic.** The number of points of a coset of L in a ball is about the volume of the ball divided by det(L). With the exact determinants this predicts the numbers of solutions in the model (Section 6). In the two cases where exact and predicted counts are both positive the prediction is too large by factors of about 7 and 15 (Table 3); in the five zero cases the prediction is below 1, or, at q = 17, m = 5 and q = 13, order 21, m = 5, is 10^{1.6} ≈ 40 and 10^{1.9} ≈ 79, where complete enumeration found nothing (in [4], sampling had failed). At m = 2 and m = 4 the exact numbers exceed the predictions by up to about thirteen orders of magnitude (q = 17, m = 2: 19 against 10^{−11.4}), because of solutions with more symmetry, which the count does not see; at m = 6 the exact number is below the prediction (q = 13: 22780 against 10^{4.5} ≈ 3.2·10⁴). Nor does it see arithmetic obstructions such as the one of [3] for q ≡ 3 (mod 4). With these reservations it says the following.
+
+- In the cyclic model there should be solutions with m near (q+1)/2 for q = 37 (about 10⁴ for m = 17, among about 10¹¹² subsets of the right size), about one for q = 53, and none for q ≥ 73 (Table 4). The answer to the question of [4] about cyclotomic classes of order 10(q+1) is therefore probably yes for q = 37, no for large q. Our searches for q = 37 failed; a sampling method must fail when the solutions are sparse, and neither search proves absence (Section 6.2).
+- For the whole quadrangle and prime q, with the determinant of Theorem 6.1, the count predicts m-ovoids without symmetry for an interval of m around (q+1)/2: m ≥ 3 for q = 13, m ≥ 4 for q = 17, m ≥ 9 for q = 29, m ≥ 12 for q = 37, m ≥ 26 for q = 61, and no m at all for q ≥ 73 (Table 5). So it predicts (q+1)/2 − 2-ovoids for q = 13, 17, 29, 37, 41, 53, 61 (at q = 5 it predicts ovoids, which do not exist: a calibration failure the count cannot see), and gives no reason to expect them beyond; the known examples are what the count predicts for small q. A family for all q would have to consist of sets with structure, as the (q+1)/2-ovoids of [10] have.
+- It predicts about 10¹⁵·⁵ 3-ovoids of W(3,13), that is, some 10⁴ classes if almost all have trivial stabiliser (an assumption the count does not prove), although none has an automorphism of order 17 or lies in the other models that we could enumerate; and it predicts no 3-ovoid of W(3,17). The first is a prediction against the conjecture quoted in [3] from [6] that there are no 3-ovoids in larger characteristic; we have no example.
+
+Section 7 applies the same tools to a few other groups for q = 13; there the integer solvability of the equations alone excludes several groups. Section 8 describes the computations and what was checked, and states what we know about the literature. Section 9 is the verification record, Section 10 the prior-art statement and Section 11 the limits.
+
+### 1.1 What is formalised
+
+The Lean 4 development (Lean 4.25.0, Mathlib v4.25.0) is in `Cyclic.lean`, `Arithmetic.lean` and `Bridge.lean` at the pinned commit `915e21a` (battery at `ee29ea9`, a comment-only docstring commit apart), module `MOvoidC`. It formalises an abstract cyclic frame `CycFrame q` (`Cyclic.lean:38`): the `M = 10(q+1)` classes and a matrix `T` over ℤ with the identities of Section 2 and Proposition 4.1(a) as fields (`T_symm` from §2, `T_one` from the row sums, `T_sq` from the proof of Proposition 4.1(a), `T_trace` from Proposition 2.3; `hq` and `T_trace` are carried but used by no theorem; the frame has no primality or congruence hypothesis and `K` is floor division — `T_one` with `T_sq` forces 10 | q²+1, so frames exist only then). The structure is not shown to be inhabited in Lean and no instance is given. In that frame (the Lean theorems are statements about the abstract structure `CycFrame q`; no term of this type, no finite field and no incidence structure is constructed):
+
+- **Lemma 2.2 / weight consequence** `card_of_solution` (`Cyclic.lean:117`), with `sum_A_mulVec` (`Cyclic.lean:105`): every integer vector satisfies Σ_b (A x)_b = (q+1)² Σ_i x_i, and every integer solution of (T+qI)x = m(q+1)1 has Σ x_i = 10m. The equivalence of Lemma 2.2 itself is prose.
+- **Proposition 2.3, multiplicities** `eigen_mult_arith` (`Cyclic.lean:130`): the integer arithmetic of the multiplicities — it takes the two scalar equations f + n = 10q+9 and (q²+q+1) + qf − qn = q²+10q+1 as hypotheses and concludes f = 5q+9, n = 5q; it does not mention the frame (no spectral theorem is formalised; the spectrum and the trace are prose).
+- **Proposition 4.1(a)** `A_mul_x1` (`Cyclic.lean:147`), `coset_solutions` (`Cyclic.lean:183`): for supplied integers α, β with αK + β(q+1) = 1 and x₁ = α(T − qI)e₀ + β1, A x₁ = (q+1)1, and the integer solutions are exactly the coset m x₁ + L with L = ker A. The existence of α, β is a hypothesis.
+- **Proposition 4.1(b)** `cube_dist` (`Cyclic.lean:213`), `cube_dist_eq_iff` (`Cyclic.lean:229`), `coset_nearest` (`Cyclic.lean:247`): Σ (2x_i − 1)² ≥ M for every integer vector, with equality if and only if x is a 0/1 vector (a universal lower bound and equality test, not attainment; the hypothesis of `coset_nearest` is not used).
+- **Theorem 6.4 and Corollary 6.5, multiplicity arithmetic** `thm64_mult` (`Arithmetic.lean:20`), `thm64_total` (`Arithmetic.lean:35`), `cor65_mult` (`Arithmetic.lean:30`): `thm64_mult` proves, under 3 ≤ q, 2f = q(q+1)², 6c = q(q+1)(q+2), that (c+1)+(f−c−q²)+(q²−1)+1 = f+1 and f−c−q² ≥ q; `thm64_total` and `cor65_mult` are integer identities valid for all integers (not Smith-form results).
+- The bridge module `Bridge.lean` restates the local definitions and theorems under names matching the prose (`bridge_IsSol` `Bridge.lean:18`, `bridge_IsBinary` `Bridge.lean:22`, `bridge_A` `Bridge.lean:25`, and nine bridge lemmas, including `bridge_thm64_total` `Bridge.lean:62`); they are aliases and restatements, not identifications with finite geometry.
+
+### 1.2 What is not formalised and what is not claimed
+
+Not formalised in Lean: no instance of the cyclic model or of W(3,q) is constructed; the geometric content of Section 2 — the field GF(q⁴), the trace matrix τ, the classes, and the equivalence (O(D) is an m-ovoid ⇔ (T+qI)x = m(q+1)1, Lemma 2.2) — is prose, and the frame takes its matrix identities as fields; Propositions 2.4, 2.6, 2.7; the Gauss-sum criterion of Proposition 3.1 and the character computations; the determinant-index argument of Proposition 4.2; the Smith normal forms of Theorem 6.4 and Corollary 6.5 (only their multiplicity arithmetic is formalised), and the rank computations of Propositions 6.2 and 6.3 (Stickelberger's theorem, Hamada's rank formula); all numerical statements (Theorems 1.1 and 1.2, Tables 1–6), which are labelled in Section 9 as reproduced computation, cited or heuristic; the heuristic count of Section 6. The layer 8 witness search leaves 21 of the 35 statement records unresolved (among them every statement carrying a `G : CycFrame q` binder, since the structure is not shown to have a term, and the non-linear arithmetic of `eigen_mult_arith`, `thm64_mult`); unresolved is recorded as unresolved. Layers 1–9 of the Lean battery do not show that the formal statement means what the prose says; the definition bridges (layer 10), the name anchors (layer 11), independent review (layer 12) and the blind restatement (layer 13) narrow the interpretation gap but do not close it.
+
+## 2. The cyclic model
+
+Throughout, q is a prime with q ≡ 1 (mod 4) and q² ≡ −1 (mod 5), that is, q ≡ 13 or 17 (mod 20); the first values are 13, 17, 37, 53, 73, 97. Put
+
+N = (q+1)(q²+1),   M = 10(q+1),   K = (q²+1)/10,   h = (q²+1)/2,
+
+so that N = MK; K is odd and prime to q+1, and h ≡ 1 (mod q+1). Let F = GF(q⁴) with primitive element ω, let Tr be the trace from F to GF(q), and let θ = ω^h, so that θ^{q²} = −θ. As in [4, Section 8.4] we use the model
+
+B(x, y) = Tr(θ x y^{q²})
+
+of W(3,q) on F. The points are the residues modulo N: the residue a is the point ⟨ω^a⟩. Multiplication by ω^c is a similitude of B if and only if q+1 divides c; these maps induce the cyclic group S of order q²+1 of translations a ↦ a + (q+1)k, whose orbits are the q+1 sets E_j = {a : a ≡ j (mod q+1)}, j ∈ Z_{q+1}. The subgroup C of order (q²+1)/2 consists of the translations by multiples of 2(q+1), and g : a ↦ a + M generates the subgroup of order K of index 5 in C. The orbits of ⟨g⟩ are the residue classes modulo M, each with K points; we call them classes. For D ⊆ Z_M let O(D) = {⟨ω^a⟩ : a mod M ∈ D}. These are the sets invariant under g; in other words, the unions of cyclotomic classes of order M of F.
+
+**Lemma 2.1** (*cited [5]*). A set O of points of W(3,q) is an m-ovoid if and only if |P⊥ ∩ O| = m(q+1) − qχ(P) for every point P, where χ is the characteristic vector of O; equivalently (A + I)χ = m(q+1)1 − qχ, where A is the collinearity matrix.
+
+Proof. The q+1 t.i. lines on P cover P⊥ and meet pairwise in P, so an m-ovoid satisfies the condition. Conversely, the condition says (A + I)χ = m(q+1)1 − qχ, so χ − m/(q+1)·1 is an eigenvector of A for the eigenvalue −(q+1). If N₀ is the line–point incidence matrix, then N₀ᵀN₀ = A + (q+1)I = S₀, so N₀(χ − m/(q+1)·1) = 0, which says that every line meets O in m points (the centred vector lies in the eigenspace; this includes the trivial sets, where it is 0).
+
+Let T₀ = {e ∈ Z_N : Tr(ω^e) = 0}, a plane, and for c ∈ Z_M let τ(c) = |{e ∈ T₀ : e ≡ c (mod M)}| be the number of points of the class c in this plane; Σ_c τ(c) = q²+q+1. Let u = q² mod M; then u² = 1 in Z_M, u ≡ 1 (mod 2(q+1)) and u ≡ −1 (mod 5). Define the M × M matrix T(b,d) = τ(d + h + ub), b, d ∈ Z_M. For every b, the plane ⟨ω^b⟩⊥ is {⟨ω^a⟩ : a + h + q²b ∈ T₀}, and T(b,d) is the number of points of the class d in it. The matrix T is symmetric.
+
+**Lemma 2.2** (*prose; related weight consequence in Lean: `sum_A_mulVec`, `card_of_solution`*). For D ⊆ Z_M with indicator vector x, O(D) is an m-ovoid if and only if (T + qI)x = m(q+1)1.
+
+Proof. The formula B(ω^a, ω^b) = Tr(ω^{h+a+q²b}) and the count τ(d + h + ub) of the points a ≡ d in the plane are the definitions above; since P⊥ ∋ Q if and only if Q⊥ ∋ P and all classes have the same size, T is symmetric. The equivalence is Lemma 2.1, applied to one point of each class.
+
+**Proposition 2.3** (*Lean: arithmetic part `eigen_mult_arith`*). T has the eigenvalues q²+q+1, q and −q, with multiplicities 1, 5q+9 and 5q. Its trace is q²+10q+1.
+
+Proof. The matrix A + I of the whole quadrangle has the eigenvalues q²+q+1, q, −q, and T is its quotient by the partition into classes, which is equitable because the classes are the orbits of a group; so the eigenvalues of T are among these, and q²+q+1 is simple. It remains to find the trace. T(b,b) − 1 is the number of i ∈ {1,…,K−1} with P ⊥ g^i P, for a point P = ⟨x⟩ of the class b. Let β = ω^{iM}. Then B(x, βx) = Tr(θβ^{q²} x^{q²+1}), and as n = x^{q²+1} lies in GF(q²) this is Tr_{GF(q²)/GF(q)}(γn) with γ = θ(β^{q²} − β) ∈ GF(q²). Here γ ≠ 0, since β ∈ GF(q²) would mean that q²+1 divides 10i(q+1), that is, K | i. So P ⊥ g^i P if and only if n lies in a certain 1-dimensional GF(q)-subspace of GF(q²), and the class of n = ω^{a(q²+1)} modulo GF(q)* is a modulo q+1. Hence for each i there is exactly one j such that P ⊥ g^i P holds for the points of E_j and for no others. As E_j consists of 10 classes, tr T = M + 10(K−1) = q²+10q+1. If f and n are the multiplicities of q and −q, then f+n = M−1 and q(f−n) = tr T − (q²+q+1) = 9q, giving the multiplicities.
+
+**The normaliser.** The map x ↦ ω^c x^{q^i} of F is a similitude of B if and only if c ≡ c_i (mod q+1), where c₀ = c₂ = 0 and c₁ = c₃ = (q−1)/2. These maps act on the points by a ↦ q^i a + c_i, and they induce on Z_M the group
+
+Γ = { a ↦ q^i a + c_i + k(q+1) : i ∈ Z₄, k ∈ Z₁₀ }
+
+of order 40. Its translations are t_k : a ↦ a + k(q+1); t₂ generates the group induced by C, and t₅ is induced by an involution.
+
+**Proposition 2.4** (*prose; Sylow and Schur's lemma*). Suppose that K has a prime divisor r ≠ 5 (as for q = 13, 17, 37, 53). Then two subsets D, D′ of Z_M give sets O(D), O(D′) that are equivalent under PGSp(4,q) if and only if D′ = γ(D) for some γ ∈ Γ.
+
+Proof. Let R be the Sylow r-subgroup of ⟨g⟩. As r is odd and divides q²+1, it does not divide q(q²−1), and the power of r dividing |PGSp(4,q)| = q⁴(q²−1)(q⁴−1) is the power dividing q²+1, which divides K because r ≠ 2, 5. So R is a Sylow r-subgroup of PGSp(4,q). If y maps O(D) to O(D′), then R and R^y are Sylow r-subgroups of the stabiliser of O(D′), so R^{ys} = R for some s in that stabiliser, and ys maps O(D) to O(D′) and normalises R. Now R acts irreducibly on F, because r divides no q^i−1 with i < 4; by Schur's lemma its centraliser in GL(4,q) is F*, and its normaliser preserves the field algebra F generated by an irreducible lift (it acts on F by a field automorphism) and is the group of the maps x ↦ ω^c x^{q^i} (one passes to a lift of the projective r-group in the scalar preimage, using its unique r-subgroup). So ys is induced by one of the similitudes above and acts on the classes as an element of Γ.
+
+**Lemma 2.5** (*prose counting*). Let E be an elliptic quadric of PG(3,q), q odd, and let E* be the set of the q²+1 points P for which the plane P⊥ is tangent to E. Then |O ∩ E| = |O ∩ E*| for every m-ovoid O of W(3,q).
+
+Proof. Count the pairs (P, Q) with P ∈ O, Q ∈ E and P ⊥ Q. By Lemma 2.1 there are (q²+1)m(q+1) − q|O ∩ E|. A plane meets E in 1 or q+1 points, and P⊥ meets it in one point exactly when P ∈ E*; so there are |O|(q+1) − q|O ∩ E*|.
+
+**Proposition 2.6** (*prose*). Let O(D) be an m-ovoid. (a) Every residue class modulo 10 contains exactly m elements of D. (b) The sets E_j are elliptic quadrics, E_j* = E_{−1−j}, and so the numbers k_j = |{d ∈ D : d ≡ j (mod q+1)}| satisfy k_j = k_{−1−j} for all j ∈ Z_{q+1}.
+
+Proof. (a) The sets {a + i(q²+1)} are the lines of a regular spread; they are t.i., because B(x, λx) = Tr_{GF(q²)/GF(q)}(λ x^{q²+1}(θ + θ^{q²})) = 0 for λ ∈ GF(q²). As 10 divides q²+1, a residue class modulo 10 is a union of K(q+1) points forming K of these lines, and so contains mK points of O(D), that is, m classes of D. (b) Let ε ∈ GF(q²) with ε^{q−1} = −1. Then E₀ is the set of zeros of the quadratic form Q(x) = Tr_{GF(q²)/GF(q)}(ε x^{q²+1}), whose polar form is Tr(ε x y^{q²}); it is an elliptic quadric because the polar form is non-degenerate and it has q²+1 points, and E_j = ω^j E₀ (for this quadric in the cyclic model of PG(3,q) see also [1]). The tangent plane of E₀ at ⟨x⟩ is {y : Tr(ε x^{q²} y) = 0} = (ε x^{q²})^{-1} T₀, so T₀ is the tangent plane at ⟨ε⟩, a point of E₀ because ε² ∈ GF(q). On the other hand ⟨ω^b⟩⊥ = ω^{−h−q²b} T₀ by the definitions above, and −h − q²b ≡ −1 − b (mod q+1). So P⊥ is tangent to E_{−1−b} for P ∈ E_b, and Lemma 2.5 applies.
+
+The (q+1)/2 sets E_j ∪ E_{−1−j} are 2-ovoids: by the proof of (b), P⊥ meets E_j in q+1 points unless P ∈ E_{−1−j}, and −1−j ≠ j because q+1 is even, so the condition of Lemma 2.1 holds with m = 2. Their unions are C-invariant m-ovoids for all even m (that m-ovoids exist for all even m is the theorem of [6]; we did not compare the constructions). For q = 13 and q = 17 these are all the C-invariant m-ovoids with m ≠ (q+1)/2 that the lists contain (Section 5).
+
+**Proposition 2.7** (*prose; uses [4, Theorem 4.2, Proposition 8.6]*). Let O(D) be an m-ovoid with m odd and m ≠ (q+1)/2. Then no element of Γ other than the identity fixes D. Consequently the Γ-orbit of D has 40 elements, and the stabiliser of O(D) in the normaliser of ⟨g⟩ is ⟨g⟩.
+
+Proof. A translation t_k ≠ 1 has order 2, 5 or 10. If it fixes D, then O(D) is invariant under an involution or under C, and m is even or (q+1)/2 by [4, Theorem 4.2] (which classifies the involutions of PGSp(4,q) into the cases (F), (I1), (I2) and gives the parity conclusions) and [4, Proposition 8.6] (the C-invariant case). An element of Γ that is not a translation is induced by a map σ : x ↦ ω^c x^{q^i} with i ≠ 0. The square of x ↦ ω^c x^{q²} is the multiplication by ω^{c(q²+1)}, which is a scalar because q+1 divides c; so for i = 2 the map is an involution of PGSp(4,q), and for i = 1, 3 its square is one. So some power of σ is an involution stabilising O(D), and [4, Theorem 4.2] applies again.
+
+## 3. Characters and Gauss sums
+
+Let ζ = e^{2πi/M}, and for a real vector x on Z_M put x̂(k) = Σ_d x_d ζ^{kd}. Let χ_k be the character of F* with χ_k(ω) = ζ^k, and G(χ) = Σ_{y∈F*} χ(y) e^{2πi Tr(y)/q} its Gauss sum; |G(χ)| = q² for χ ≠ 1.
+
+**Proposition 3.1** (*prose; Gauss sums standard [7]*). (a) τ̂(0) = q²+q+1 and τ̂(k) = G(χ_k)/q for k ≠ 0; in particular |τ̂(k)| = q. (b) For D ⊆ Z_M with indicator vector x, the set O(D) is an m-ovoid if and only if x̂(0) = 10m and
+
+x̂(uk) = −(1/q) ζ^{−kh} τ̂(k) x̂(−k)  for all k ≠ 0.   (3.1)
+
+(c) For k ≠ 0, if the order of χ_k divides q+1, then G(χ_k) = −q²; if it is 5, then G(χ_k) = q²; if it is 2 or 10, then G(χ_k) = −q² (for k = 0, G(1) = −1 and τ̂(0) = q²+q+1). For these k the conditions (3.1) are equivalent to Proposition 2.6(b) and (a), respectively.
+
+Proof. (a) Let C_c = {ω^e : e ≡ c (mod M)}, a set of (q−1)K elements closed under GF(q)*, and η_c = Σ_{y∈C_c} e^{2πi Tr(y)/q}. Summing Σ_{λ∈GF(q)} e^{2πi Tr(λy)/q} = q[Tr y = 0] over C_c gives (q−1)K + (q−1)η_c = q(q−1)τ(c), so τ(c) = (K + η_c)/q; for k ≠ 0, Σ_c ζ^{kc} = 0 and η̂(k) = G(χ_k), so τ̂(k) = (1/q) Σ_c η_c ζ^{kc} = G(χ_k)/q.
+
+(b) Multiply the equation Σ_d τ(d + h + ub)x_d = m(q+1) − qx_b by ζ^{kb} and sum over b. With e = d + h + ub, that is, b = u(e − d − h), the left side becomes τ̂(uk) x̂(−uk) ζ^{−ukh}, and the right side is −qx̂(k) for k ≠ 0. Replacing k by uk gives (3.1), because u² = 1 (and x̂(−k) = conj(x̂(k)) is not needed). For k = 0 the equation reads (q²+q+1)|D| = m(q+1)M − q|D|.
+
+(c) A nontrivial character of order e | q+1 is χ′ ∘ N_{F/GF(q²)} with χ′ of order e on GF(q²)*; by the theorem of Davenport and Hasse G(χ) = −G(χ′)²; the nontrivial Gauss sum G(χ′) over GF(q²) has magnitude q and is real (Frobenius preserves the canonical additive character and sends χ′ to its inverse, and χ′(−1) = 1 because χ′ is trivial on GF(q)*), so G(χ′) = ±q. For e ∈ {5, 10} one has q² ≡ −1 (mod e) (by hypothesis for e = 5 and because q is odd for e = 10), and Stickelberger's theorem gives G(χ) = q² for e = 5 and G(χ) = −q² for e = 2, 10, since (q²+1)/e is odd for even e [7, Theorem 11.6.3]; the trivial character gives τ̂(0) = q²+q+1. If the order of χ_k divides 10 and k ≠ 0, then uk ≡ −k, and (3.1) reads x̂(−k)(1 + q^{−2} ζ^{−kh} G(χ_k)) = 0; the bracket is not zero (for order 5 because −1 is not a fifth root of unity, for orders 2 and 10 because ζ^{−kh} ≠ 1: h = 5K is odd and the root has order 2 or 10), so x̂(k) = 0 for these nine values of k, which is (a) of Proposition 2.6. If the order divides q+1 (this includes order 2, where both descriptions apply and give the same vanishing), then uk ≡ k and ζ^{kh} = ζ^k, so (3.1) reads x̂(k) = ζ^{−k} x̂(−k); for the vector (k_j) on Z_{q+1} this says k_j = k_{−1−j}.
+
+We checked (3.1) and the values in (c) numerically for q = 13 (Section 8).
+
+**Remark 3.2** (*prose and numerical check*). For the remaining characters, whose order divides neither 10 nor q+1, no power of q is −1 modulo the order when the order is divisible by 5 and by an odd prime, or by 4; the Gauss sums are then not pure (for the orders checked; this is a heuristic indication, not a proof for all such orders). For q = 13 and the order-4 character (its conjugate gives the conjugate value), G(χ) = −q²(5+12i)/13. A proof that some explicit D gives an m-ovoid for infinitely many q would have to control x̂(k) against these sums for the 9q+1 such k; the sets found by search give no hint how. By (3.1) the problem separates according to k modulo 5: writing Z_M = Z₅ × Z_{2(q+1)} and D_j ⊆ Z₅ for the part of D in the C-orbit j, the condition for k ≡ 0 (mod 5) involves only the numbers |D_j|, and says that they form a C-invariant weighted m-ovoid with weights |D_j|/5; the conditions for k ≡ ±1 and for k ≡ ±2 involve Σ_{s∈D_j} ζ₅^s and its conjugate under ζ₅ ↦ ζ₅².
+
+## 4. The lattice
+
+Let A = T + qI and L = {v ∈ Z^M : Av = 0}, a lattice of rank n = 5q by Proposition 2.3; let V₋ = L ⊗ R be the eigenspace of T for −q.
+
+**Proposition 4.1** (*Lean: (a) `A_mul_x1`, `coset_solutions`; (b) `cube_dist`, `cube_dist_eq_iff`, `coset_nearest`; (c) prose*). (a) Let αK + β(q+1) = 1 with integers α, β, and x₁ = α(T − qI)e₀ + β1. Then Ax₁ = (q+1)1, and the integer solutions of Ax = m(q+1)1 are the points of the coset mx₁ + L. (b) Every x ∈ Z^M satisfies |x − ½1|² ≥ M/4, with equality if and only if x ∈ {0,1}^M. Hence the sets D for which O(D) is an m-ovoid are exactly the points of mx₁ + L attaining the lower bound M/4, at distance √M/2 from ½1, and no point of the coset is nearer; if the coset contains no 0/1 vector, its closest points are strictly farther. (c) The affine space mx₁ + V₋ contains p1, p = m/(q+1), and its direction space V₋ is orthogonal to 1; so the solutions are the points of the coset on the sphere of radius r_m = √(M p(1−p)) about p1 in this space of dimension 5q.
+
+Proof. (a) T² = q²I + K(q+1)J, because T² − q²I vanishes on the vectors orthogonal to 1 and (q²+q+1)² − q² = (q²+1)(q+1)² = MK(q+1). So A(T − qI)e₀ = K(q+1)1 and A1 = (q+1)²1. Hence Ax₁ = (q+1)1, and the solutions of Ax = m(q+1)1 are mx₁ + ker A. (b) (x_i − ½)² ≥ ¼ for integers, with equality for 0 and 1. (c) A(p1) = m(q+1)1, and V₋ ⊥ 1.
+
+So the search for m-ovoids in the model is a closest-vector problem with a known lower bound for the distance, attained exactly by the 0/1 vectors; all solutions are found by enumerating the points of L in the ball of squared radius r_m² about the projection of mx₁ − ½1 (Fincke–Pohst enumeration [20]; we used fplll [12]; the sign convention for recovering x from an enumerated vector is x = mx₁ ± v, and the enumerated point is accepted only when its coordinates are 0 or 1). If a point of the coset has squared distance M/4 + δ from ½1, then δ = Σ x_i(x_i − 1) is an even integer, so within squared radius r_m² + 10^{−3} about the projection the only lattice points are the 0/1 solutions and floating-point errors of that size do no harm to returned points. The enumeration is exhaustive if the floating-point Gram–Schmidt computation is accurate; its cost depends on q, m and the reduction of a basis, and can be estimated in advance from the Gram–Schmidt lengths (Section 8). Nothing in Proposition 4.1(b) is special to this model.
+
+For any group H of collineations, the H-invariant m-ovoids are the 0/1 solutions x, indexed by the point orbits, of the equations "every line meets the set in m points", one for each orbit of lines; they are the points of a coset of the integer kernel of the coefficient matrix attaining squared distance V/4 from ½1, if the coset contains such a point (a non-empty coset can have closest points and no 0/1 vector). For H = 1 this describes all m-ovoids of W(3,q): with S₀ = A₀ + (q+1)I, A₀ the collinearity matrix, they are the 0/1 points of the cosets of L₀ = ker_Z S₀, of rank g = q(q²+1)/2 in Z^v, v = (q+1)(q²+1).
+
+**Proposition 4.2** (*prose; index and determinant*). Let d₁,…,d_{5q+10} be the non-zero invariant factors (Smith normal form) of A = T + qI. Then det(L)² = (q+1)²(2q)^{5q+9}/∏d_i. In the same way det(L₀)² = (q+1)²(2q)^f/∏d_i(S₀) with f = q(q+1)²/2.
+
+Proof. Let R = AZ^M and let R′ be its saturation, the lattice of all integer vectors in R ⊗ R = V₋⊥. Since L and R′ are primitive sublattices of Z^M that are orthogonal complements of each other, det(R′) = det(L). The index [R′ : R] is the order ∏d_i of the torsion subgroup of Z^M/R. The orthogonal projection π of Z^M onto V₋⊥ is a lattice whose dual in V₋⊥ is Z^M ∩ V₋⊥ = R′, so det(π Z^M) = 1/det(R′) = 1/det(L). The matrix A kills V₋, maps V₋⊥ to itself and multiplies volumes there by the product (q+1)²(2q)^{5q+9} of its non-zero eigenvalues; it maps π Z^M onto AZ^M = R. So det(R) = (q+1)²(2q)^{5q+9}/det(L), while det(R) = [R′ : R] det(R′) = (∏d_i) det(L). Hence det(L)² ∏d_i = (q+1)²(2q)^{5q+9}.
+
+**Heuristic 4.3** (*Gaussian count; standard heuristic*). The number of points of a coset of a lattice of rank n in a ball of radius r in its span is about the volume of the ball divided by the determinant. For the m-ovoids of the model this gives the prediction
+
+P(q,m) = π^{n/2} r_m^n / (Γ(n/2+1) det(L)),   n = 5q,   r_m² = 10(q+1)p(1−p),   p = m/(q+1).
+
+The boundary layer is the only one that can contain 0/1 points (Proposition 4.1(b)); the count is used only for its order of magnitude. It knows nothing about three things: solutions with additional symmetry, which come in families and can be far more numerous than predicted (at m = 2 and m = 4); congruence obstructions, such as the theorem of [3] that there are no m-ovoids with m odd for q ≡ 3 (mod 4), or the cases of Section 7 in which the equations have no integer solution at all; and whatever lies behind the theorems of [4] on elements with fixed points: Section 7 has an example, an element of order p, where the count is wrong by eleven orders of magnitude.
+
+## 5. Complete lists for q = 13 and q = 17
+
+For q = 13 we have K = 17, M = 140 and L has rank 65; for q = 17, K = 29, M = 180 and the rank is 85. Here K is a prime and ⟨g⟩ is a Sylow subgroup of PGSp(4,q), so every m-ovoid with an automorphism of order K is equivalent to one that is invariant under g, and by Proposition 2.4 the classes under PGSp(4,q) of the m-ovoids with an automorphism of order K are the orbits of Γ on the solutions.
+
+For W(3,13) and the element g of order 17, the solutions of the model are as in Table 1, for every m (the complement of an m-ovoid is a (14−m)-ovoid).
+
+**Theorem 5.1** (*computer-assisted; reproduced computation*). (a) There is no m-ovoid with an automorphism of order 17 for m = 3 (and none for m = 1). (b) There are exactly 560 solutions with m = 5, forming 14 orbits of Γ of length 40. So W(3,13) has, up to equivalence, exactly 14 5-ovoids with an automorphism of order 17. Each of them has a stabiliser of order 17 in PGSp(4,13) (author's nauty computation, not re-run; Proposition 2.7 gives only the stabiliser in the normaliser of ⟨g⟩). (c) The solutions invariant under the group C of order 85 are exactly the unions of the seven 2-ovoids E_j ∪ E_{−1−j}; there is no C-invariant 7-ovoid. (d) There are 22 2-ovoids in the model: the seven of (c) and fifteen others, in two orbits of Γ of lengths 10 and 5. (e) There are 16280 solutions with m = 7, in 416 orbits of Γ; so W(3,13) has exactly 416 classes of 7-ovoids with an automorphism of order 17. In 398 of them the stabiliser in Γ is trivial. Exactly one class consists of sets that are unions of halves of the lines of the regular spread; here a half is an orbit of the group of order 7 induced by the scalars of GF(13²), which fixes every line of the spread (this group consists of collineations of PG(3,13) that do not preserve B). Completeness is conditional on the floating-point Gram–Schmidt computation (Section 8). We did not compare the classes with the constructions of [10].
+
+Table 1. m-ovoids of W(3,13) with an automorphism of order 17: all solutions D ⊆ Z₁₄₀ of the model. The last column is the prediction of Heuristic 4.3. The column "C-invariant" counts classes (orbits of Γ) whose representative is C-invariant, not solutions. All counts are computer-assisted: complete if the floating-point Gram–Schmidt computation is accurate.
+
+| m | solutions D | classes (orbits of Γ) | classes with trivial stabiliser in Γ | C-invariant | log₁₀ P(13,m) |
+|---|---|---|---|---|---|
+| 1, 13 | 0 | 0 | 0 | 0 | −14.0 |
+| 2, 12 | 22 | 6 | 0 | 4 | −5.3 |
+| 3, 11 | 0 | 0 | 0 | 0 | −0.8 |
+| 4, 10 | 1126 | 82 | 0 | 12 | 1.9 |
+| 5, 9 | 560 | 14 | 14 | 0 | 3.6 |
+| 6, 8 | 22780 | 1009 | 188 | 19 | 4.5 |
+| 7 | 16280 | 416 | 398 | 0 | 4.8 |
+
+Thirteen of the 14 classes in (b) are those of [4, Proposition 8.3]; the remaining one is
+
+D = {0, 1, 2, 7, 8, 11, 14, 19, 22, 25, 26, 27, 29, 32, 33, 41, 49, 50, 55, 57, 61, 62, 63, 65, 66, 69, 70, 73, 76, 78, 83, 87, 88, 91, 94, 96, 98, 99, 103, 104, 110, 112, 114, 117, 118, 120, 124, 125, 126, 135},
+
+in the model of Section 2 with F = GF(13)[t]/(t⁴ + 6t³ + 3t + 7) and ω = t. Its numbers k_j are (6, 4, 2, 2, 2, 5, 4, 4, 5, 2, 2, 2, 4, 6), and 119 and 663 hyperbolic lines meet O(D) in 0 and in 1 point; these two numbers separate the 14 classes from each other, which shows without Proposition 2.4 that they are pairwise inequivalent. For two of the 14 classes the set D is disjoint from a 2-ovoid of the model, so that O(D) is a 7-ovoid minus a 2-ovoid, both invariant under g; the 7-ovoid has trivial stabiliser in Γ and the 2-ovoid a stabiliser of order 4 or 8. For the other twelve there is no such 2-ovoid in the model. No 5-ovoid of the model contains a 2-ovoid of the model, in agreement with (a). The numbers k_j of the 14 classes take values from 1 to 6 and show no common pattern (file `classes_q13_m5.json`).
+
+For W(3,17) and the element g of order 29, the solutions of the model with m ≤ 5 are as in Table 2.
+
+**Theorem 5.2** (*computer-assisted; reproduced computation*). Up to PGSp(4,17) the numbers of 2-ovoids and of 4-ovoids with an automorphism of order 29 are 6 and 50. In particular there is no solution with m = 3 and none with m = 5: no 3-ovoid and no 5-ovoid of W(3,17) has an automorphism of order 29. This negative result is computer-assisted in the same sense as Theorem 5.1: the enumeration is exhaustive if the floating-point Gram–Schmidt computation is accurate, no completeness certificate is given, and the m = 5 run was done on three reduced bases: two from `lat5.py` and the line-equation basis of `latmodel.py` (0 solutions, complete, 1794 s).
+
+Table 2. m-ovoids of W(3,17) with an automorphism of order 29, m ≤ 5 (and m ≥ 13 by complements). The "C-invariant" column counts classes. Counts are computer-assisted (cf. Theorem 5.2). For 6 ≤ m ≤ 9 the enumeration was not done; the estimated numbers of nodes are 10^{11.4} to 10^{12.0}. A 7-ovoid is in [4].
+
+| m | solutions D | classes (orbits of Γ) | classes with trivial stabiliser in Γ | C-invariant | log₁₀ P(17,m) |
+|---|---|---|---|---|---|
+| 1, 17 | 0 | 0 | 0 | 0 | −23.1 |
+| 2, 16 | 19 | 6 | 0 | 5 | −11.4 |
+| 3, 15 | 0 | 0 | 0 | 0 | −5.1 |
+| 4, 14 | 466 | 50 | 0 | 20 | −1.1 |
+| 5, 13 | 0 | 0 | 0 | 0 | 1.6 |
+
+The case m = 5 was open in [4, Proposition 8.5], where two solvers were undecided and sampling found nothing. The prediction was 10^{1.6} ≈ 40 solutions, that is, about one orbit of Γ before the correction by the factor of Table 3; so the absence is not surprising. It does not say that W(3,17) has no 5-ovoid: for the whole quadrangle the count is large (Section 6).
+
+### 5.1 The fourteen 5-ovoids of W(3,13) with an automorphism of order 17
+
+Each class is given by the lexicographically least set D ⊆ Z₁₄₀ in its orbit under Γ, in the model of Section 2 with F = GF(13)[t]/(t⁴ + 6t³ + 3t + 7) and ω = t; the set of points is O(D) = {⟨ω^a⟩ : a mod 140 ∈ D}. After each set: the numbers h₀, h₁ of hyperbolic lines meeting O(D) in 0 and in 1 point. Class 11 is the one not found in [4].
+
+
+
+1. {0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 15, 21, 24, 33, 34, 36, 39, 40, 43, 45, 47, 51, 53, 56, 58, 59, 63, 66, 67, 72, 77, 80, 85, 87, 89, 90, 97, 101, 106, 108, 115, 116, 122, 124, 128, 132, 134, 138, 139}; h₀ = 68, h₁ = 765.
+2. {0, 1, 2, 3, 4, 5, 10, 14, 17, 21, 23, 25, 29, 30, 32, 33, 36, 38, 39, 41, 42, 47, 48, 51, 54, 57, 59, 62, 63, 66, 69, 74, 78, 82, 86, 90, 95, 97, 105, 106, 110, 114, 118, 119, 121, 123, 125, 126, 127, 138}; h₀ = 102, h₁ = 680.
+3. {0, 1, 2, 3, 4, 5, 12, 15, 18, 21, 24, 25, 26, 28, 29, 30, 33, 36, 37, 39, 47, 49, 51, 61, 62, 64, 67, 68, 72, 78, 83, 88, 89, 90, 94, 96, 100, 103, 106, 107, 115, 116, 119, 120, 121, 123, 125, 127, 132, 134}; h₀ = 85, h₁ = 731.
+4. {0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 15, 18, 19, 22, 24, 25, 26, 33, 34, 37, 40, 43, 45, 48, 49, 57, 58, 63, 70, 72, 74, 81, 87, 91, 92, 95, 96, 103, 109, 111, 116, 117, 120, 121, 124, 128, 132, 135, 136, 139}; h₀ = 119, h₁ = 629.
+5. {0, 1, 2, 3, 5, 7, 9, 10, 11, 14, 16, 18, 25, 33, 36, 39, 40, 44, 47, 48, 51, 62, 64, 68, 69, 72, 74, 79, 80, 85, 87, 88, 91, 92, 103, 104, 105, 106, 107, 109, 110, 111, 113, 116, 125, 126, 127, 132, 133, 138}; h₀ = 68, h₁ = 527.
+6. {0, 1, 2, 4, 5, 6, 7, 8, 11, 13, 15, 19, 21, 22, 24, 26, 29, 33, 34, 38, 40, 48, 50, 54, 57, 61, 65, 68, 72, 76, 77, 78, 87, 89, 90, 91, 92, 96, 99, 103, 112, 115, 116, 120, 123, 124, 127, 133, 135, 139}; h₀ = 136, h₁ = 578.
+7. {0, 1, 2, 4, 15, 19, 20, 26, 32, 35, 37, 39, 41, 42, 49, 50, 51, 53, 58, 68, 69, 74, 76, 83, 88, 91, 92, 93, 95, 97, 100, 103, 104, 107, 108, 112, 114, 115, 116, 118, 121, 124, 126, 127, 129, 130, 133, 135, 136, 137}; h₀ = 119, h₁ = 595.
+8. {0, 1, 2, 5, 6, 7, 10, 13, 16, 24, 29, 30, 32, 38, 39, 40, 42, 43, 50, 53, 54, 55, 57, 68, 69, 71, 73, 82, 85, 86, 87, 91, 94, 95, 98, 101, 107, 109, 114, 115, 116, 121, 123, 124, 126, 128, 132, 137, 138, 139}; h₀ = 119, h₁ = 765.
+9. {0, 1, 2, 6, 9, 15, 16, 17, 18, 20, 21, 24, 32, 35, 39, 43, 46, 47, 49, 51, 53, 54, 62, 68, 69, 74, 76, 77, 83, 91, 92, 93, 95, 100, 104, 107, 108, 109, 110, 112, 115, 116, 118, 121, 124, 127, 128, 130, 133, 135}; h₀ = 153, h₁ = 697.
+10. {0, 1, 2, 6, 10, 12, 14, 15, 18, 19, 22, 26, 29, 33, 37, 40, 42, 43, 48, 49, 50, 53, 55, 57, 59, 63, 69, 71, 74, 77, 81, 87, 90, 91, 95, 96, 97, 104, 105, 111, 114, 118, 124, 126, 128, 132, 133, 135, 136, 138}; h₀ = 136, h₁ = 544.
+11. {0, 1, 2, 7, 8, 11, 14, 19, 22, 25, 26, 27, 29, 32, 33, 41, 49, 50, 55, 57, 61, 62, 63, 65, 66, 69, 70, 73, 76, 78, 83, 87, 88, 91, 94, 96, 98, 99, 103, 104, 110, 112, 114, 117, 118, 120, 124, 125, 126, 135}; h₀ = 119, h₁ = 663.
+12. {0, 1, 2, 15, 16, 26, 29, 30, 32, 38, 39, 43, 46, 47, 49, 50, 51, 54, 61, 62, 65, 67, 68, 69, 71, 73, 74, 78, 82, 90, 91, 95, 97, 100, 104, 105, 107, 109, 113, 114, 116, 123, 124, 126, 128, 132, 133, 135, 137, 138}; h₀ = 102, h₁ = 595.
+13. {0, 1, 2, 17, 20, 21, 24, 26, 29, 30, 32, 42, 43, 47, 50, 54, 59, 65, 66, 68, 71, 73, 74, 78, 88, 89, 91, 92, 93, 95, 96, 97, 99, 103, 104, 107, 108, 115, 116, 118, 119, 120, 124, 125, 131, 132, 133, 135, 136, 137}; h₀ = 85, h₁ = 612.
+14. {0, 1, 3, 4, 5, 7, 10, 12, 17, 22, 27, 34, 37, 40, 42, 45, 48, 55, 58, 60, 63, 64, 68, 70, 72, 76, 79, 81, 83, 84, 85, 88, 89, 91, 94, 96, 98, 103, 106, 109, 111, 113, 119, 121, 125, 126, 127, 132, 136, 139}; h₀ = 289, h₁ = 646.
+
+## 6. The count
+
+### 6.1 Calibration
+
+Table 3 compares the prediction P of Heuristic 4.3 with exact numbers of solutions, for odd m. For the model of [4, Proposition 9.1] for q = 9 (a group of order 5, 172 orbits, lattice of rank 81, log₁₀ det = 28.96) the exact number is taken from [4, Theorem 9.2]: six classes, each an orbit of length 5760 of the group induced by the normaliser. In the two cases with positive exact and predicted counts the prediction is too large by factors of about 7 (10^{3.6} ≈ 3.98·10³ against 560) and 15 (10^{5.7} ≈ 5.0·10⁵ against 34560); in the five zero cases the prediction is below 1 except q = 17, m = 5 (10^{1.6} ≈ 40) and q = 13, order 21, m = 5 (10^{1.9} ≈ 79), where enumeration or sampling found nothing.
+
+Table 3. Exact numbers of solutions and Gaussian predictions, m odd, m ≠ (q+1)/2.
+
+| q | group | rank of L | m | exact number | prediction |
+|---|---|---|---|---|---|
+| 13 | order 17 (cyclic model) | 65 | 3 | 0 | 10^{−0.8} |
+| 13 | order 17 (cyclic model) | 65 | 5 | 560 | 10^{3.6} |
+| 17 | order 29 (cyclic model) | 85 | 3 | 0 | 10^{−5.1} |
+| 17 | order 29 (cyclic model) | 85 | 5 | 0 | 10^{1.6} |
+| 9 | order 5, model of [4] | 81 | 3 | 34560 | 10^{5.7} |
+| 13 | order 21 (Section 7) | 57 | 3 | 0 | 10^{−1.8} |
+| 13 | order 21 (Section 7) | 57 | 5 | 0 | 10^{1.9} |
+
+In Table 3 the exact zeros for q = 13, 17 are complete enumerations (conditional on the Gram–Schmidt accuracy), the q = 13, order-21 rows are complete enumerations from the line equations (latmodel.py), and the q = 9, order-5 row is cited from [4, Theorem 9.2].
+
+At m = 2 and m = 4 the exact numbers exceed the predictions by up to about thirteen orders of magnitude (q = 17, m = 2: 19 against 10^{−11.4}; Tables 1 and 2), because of solutions with more symmetry; Proposition 2.7 excludes extra symmetry only in the normaliser of ⟨g⟩, not other stabilisers. At m = 6 the exact number lies below the prediction (q = 13: 22780 against 10^{4.5} ≈ 3.2·10⁴), and at m = (q+1)/2 it also lies below (q = 13, m = 7: 16280 against 10^{4.8}); the count is only an order of magnitude.
+
+### 6.2 The cyclic model for larger q
+
+For the eight primes q ≤ 137 of the form considered, the invariant factors of T + qI are 1 (a times), q (5q+1−a times), 2q (8 times) and 2q(q+1) (once), with a as in Table 4, so that det(L)² = (q+1)·2^{5q}·q^{a−1} by Proposition 4.2; here a is the rank of T modulo q. They were computed one prime at a time, and for q ≤ 37 also as a Smith normal form with FLINT (Section 8).
+
+Table 4. The lattice of the cyclic model: a is the number of invariant factors 1 of T + qI, and P the prediction of Heuristic 4.3 with the exact determinant.
+
+| q | a | log₁₀ det(L) | det(L)^{1/5q} | log₁₀ P(q,m) for m = (q+1)/2−4 | (q+1)/2−2 | (q+1)/2 | smallest m with P > 1 |
+|---|---|---|---|---|---|---|---|
+| 13 | 28 | 25.39 | 2.459 | −0.8 | 3.6 | 4.8 | 4 |
+| 17 | 34 | 33.72 | 2.493 | 1.6 | 4.8 | 5.7 | 5 |
+| 37 | 68 | 81.17 | 2.746 | 2.9 | 4.2 | 4.7 | 13 |
+| 53 | 96 | 122.66 | 2.903 | −0.9 | 0.1 | 0.4 | 25 |
+| 73 | 130 | 176.06 | 3.036 | −7.5 | −6.8 | −6.5 | none |
+| 97 | 170 | 241.88 | 3.153 | −17.2 | −16.7 | −16.5 | none |
+| 113 | 198 | 288.30 | 3.238 | −26.3 | −25.9 | −25.7 | none |
+| 137 | 238 | 357.37 | 3.324 | −39.4 | −39.1 | −38.9 | none |
+
+The root determinant grows slowly with q, roughly like √2·q^{a/(10q)} with a/q decreasing from 2.2 to about 1.7, while the ball allows √(πe) ≈ 2.92 at m = (q+1)/2. So the predicted numbers first increase and then decrease: some 10⁴ solutions for q = 37 with m = 17, about one for q = 53, and none for q ≥ 73.
+
+For q = 37 the model has 380 classes and an m-ovoid with m = 17 needs 170 of them; there are about 10¹¹² subsets of that size, and about 10⁴ predicted solutions. Parallel tempering on the sum of squared deviations of the line equations, which finds a solution for q = 13 in seconds and for q = 17 in about a minute, stays at values 220 to 222 of that sum for q = 37 (a run of 880 s here, and a run of 400 s and a local search with restarts of 400 s in the supplement of [4]), and the enumeration in a lattice of rank 185 is out of reach: about 10³⁴ nodes. Enumeration with pruning, stopped at the first solution (prune_search.py, with pruning bounds R_k = (k/n)²·r² on the partial squared distances), is a far better search than sampling when the lattice is small: it returns a 5-ovoid for q = 13 and a 7-ovoid for q = 17 in a tenth of a second. For q = 37 our estimate for the pruned tree is still 10²³ nodes or more, with a few dozen solutions expected in it (prune_est.py). So for q = 37 we have no example and no evidence against one. The question of [4], whether for q² ≡ −1 (mod 5) there is always a (q+1)/2 − 2-ovoid that is a union of cyclotomic classes of order 10(q+1), has the heuristic answer: probably for q = 37, perhaps for q = 53, and not for larger q unless there are solutions of a special kind. By Proposition 2.7 (which depends on the unpublished [4]) such special solutions cannot be found by imposing more symmetry inside the normaliser of ⟨g⟩; a stabiliser not in that normaliser is not excluded.
+
+### 6.3 The whole quadrangle
+
+Let S₀ = A₀ + (q+1)I = N₀ᵀN₀ for the whole quadrangle, as in Section 4; its non-zero eigenvalues are (q+1)², once, and 2q, f = q(q+1)²/2 times, and L₀ = ker_Z S₀ has rank g = q(q²+1)/2. We computed the invariant factors of S₀ for all odd prime powers q ≤ 17 (for q ≤ 7 as a Smith normal form with FLINT, and for all of them one prime at a time, by elimination over Z/p^k; Section 8):
+
+| q | v | g | non-zero invariant factors of S₀ (with multiplicities) |
+|---|---|---|---|
+| 3 | 40 | 15 | 1¹¹, 3⁵, 6⁸, 24¹ |
+| 5 | 156 | 65 | 1³⁶, 5³⁰, 10²⁴, 60¹ |
+| 7 | 400 | 175 | 1⁸⁵, 7⁹¹, 14⁴⁸, 112¹ |
+| 9 | 820 | 369 | 1¹⁰¹, 3¹²⁸, 9¹⁴¹, 18⁸⁰, 180¹ |
+| 11 | 1464 | 671 | 1²⁸⁷, 11³⁸⁵, 22¹²⁰, 264¹ |
+| 13 | 2380 | 1105 | 1⁴⁵⁶, 13⁶⁵⁰, 26¹⁶⁸, 364¹ |
+| 17 | 5220 | 2465 | 1⁹⁷⁰, 17¹⁴⁹⁶, 34²⁸⁸, 612¹ |
+
+**Theorem 6.1** (*prose; proved via Hamada's rank formula and the 2-rank of A₀*). Let q be an odd prime. Then
+
+det(L₀)² = (q+1)·2^{q(q²+1)/2}·q^{C(q+2,3)}.
+
+Proof. Let H = A₀ + I, so that S₀ = H + qI and H² = q²I + (q+1)J, and put u = (q+1)/(q²+1), D = (q²+1)/2 and B = S₀ − uJ. Then B1 = 0 and B = S₀ on 1⊥, so B = 2qE, where E is the orthogonal projection onto the eigenspace V₊ of S₀ for 2q (the (q−1)-eigenspace of A₀); in particular B² = 2qB. The matrix DB is integral, and its kernel lattice is L_B = Z^v ∩ (V₋ ⊕ Q1), the lattice of integer weighted m-ovoids. The map x ↦ 1ᵀx/(q²+1) sends x ∈ L_B to its m; it is integer-valued because the line sums of x are all m (N₀x = m1), and it maps L_B onto Z because w = 1_{P⊥} − q e_P is a weighted 1-ovoid (its line sums are 1), whose kernel is L₀. So L_B = L₀ ⊕ Zw, and as the component of w orthogonal to V₋ is 1/(q+1)·1,
+
+det(L_B)² = det(L₀)² · v/(q+1)² = det(L₀)² · (q²+1)/(q+1),   det(L_B)² ∏ d_i(DB) = (2qD)^f;   (6.1)
+
+the second equation is the argument of Proposition 4.2 applied to the symmetric integer matrix DB, whose non-zero eigenvalue is 2qD with multiplicity f. Let ℓ be a prime not dividing D, and work over the localisation Z_(ℓ), where B is integral. If z is an ℓ-integral vector in V₊, then Bz = 2qz; so 2q times the lattice of ℓ-integral vectors of V₊ lies in the image of B, the torsion of the cokernel of B is killed by 2q, and every non-zero invariant factor of B divides 2q in Z_(ℓ). For ℓ = q and for ℓ = 2 the invariant factors therefore have valuation 0 or 1, and the number of those with valuation 0 is the rank ρ_ℓ of B modulo ℓ; for the other ℓ they are units. As D is odd and prime to q(q+1), taking valuations in (6.1) gives v_q(det(L₀)²) = ρ_q, v₂(det(L₀)²) = ρ₂ − 1 + v₂(q+1), and v_ℓ(det(L₀)²) = v_ℓ(q+1) for the odd primes ℓ dividing q+1. For every other prime, including the divisors of D, the valuation is 0, because det(L₀)² divides (q+1)²(2q)^f by Proposition 4.2. So det(L₀)² = (q+1)·2^{ρ₂−1}·q^{ρ_q}. Modulo q we have u ≡ 1 and B ≡ H − J. The incidence matrix H of points and planes of PG(3,q) has rank C(q+2,3) + 1 modulo the prime q by Hamada's formula [13]. The sum of the entries is 1 modulo q for every row of H and for 1, which is the sum of all rows; so the rows 1 − h_P of J − H lie in the hyperplane of the row space of H where this sum vanishes, and they span it, because it is spanned by the differences h_P − h_Q. Hence ρ_q = C(q+2,3) (this rank is also stated in [8]). Modulo 2 we have B ≡ A₀ + εJ with ε = (q+1)/2. The rank of A₀ modulo 2 is (q³+q+2)/2 = g+1: for the dual O(5,q) quadrangle this is [2]; for the point graph of W(3,q) the input is taken from the unpublished companion [3] and checked by rank_check.py for q ≤ 11 (duality alone does not transfer the characteristic-2 rank). The rows of A₀ at the q+1 points of a t.i. line add up to 1 modulo 2, since a point off the line is collinear with one point of the line and a point on it with q. So 1 is a sum of an even number of rows r_P, hence also of the vectors r_P + 1, and the vectors r_P + 1 span the row space of A₀. So ρ₂ = g+1 in both cases. We checked ρ_q = C(q+2,3) and ρ₂ = g+1 by computation for q ≤ 11 (rank_check.py), and the formula of the theorem agrees with the table for the primes q ≤ 17. The same argument applies to the cyclic model with B = T + qI − ((q+1)/10)J and D = 5: B1 = 0, the kernel lattice of the integral matrix 5B is L_w = Z^M ∩ (V₋ ⊕ Q1) (the weighted-solution lattice), the weight map x ↦ 1ᵀx/10 is integer-valued by lifting to the line equations and onto by x₁ (whose component orthogonal to V₋ is 1/(q+1)·1, of squared length M/(q+1)²), so det(L_w)² = det(L)²·M/(q+1)²; the non-zero eigenvalue of 5B is 10q with multiplicity 5q+9 (there is no constant-space factor: B1 = 0), and the index identity gives det(L_w)²∏d_i(5B) = (10q)^{5q+9}. Taking valuations away from 5 gives v_q(det(L)²) = ρ_q, v₂(det(L)²) = ρ₂−1+v₂(q+1), v_ℓ = v_ℓ(q+1) for odd ℓ | q+1, and 5 is excluded from det(L)² by Proposition 4.2; hence det(L)² = (q+1)·2^{ρ₂−1}·q^{ρ_q}, with ρ₂ = 5q+1 and ρ_q = a−1 computed for q = 13, 17 by rank_check_model.py, which computes these model ranks and not the 2-rank of A₀ (the eight rows of Table 4 come from detL3.py), in agreement with Section 6.2.
+
+Ranks modulo q (respectively 2) are taken over the localisation Z_(q) (respectively Z_(2)), where T + qI − ((q+1)/10)J is integral (10 is a unit; q ≠ 2, 5; the same holds modulo 2). The rank ρ_q of the model can be found without the matrix. Let s(j) be the sum of the digits of j in base q.
+
+**Proposition 6.2** (*prose; Stickelberger [7]*). For the cyclic model, the rank of T modulo q is N₁ + 1 and the rank of T + qI − ((q+1)/10)J modulo q is N₁, where
+
+N₁ = |{k : 1 ≤ k < M, s(k(q⁴−1)/M) = q−1}|.
+
+Proof. Let p be a prime above q in Z[ζ]; as M is prime to q, the matrix (ζ^{kb}) of the Fourier transform on Z_M is invertible modulo p. By the computation in the proof of Proposition 3.1(b), in the Fourier basis T sends the coordinate −uk to the coordinate k with the factor ζ^{−ukh} τ̂(uk); so its rank modulo p is the number of k for which τ̂(k) is a unit at p. This holds for k = 0, since τ̂(0) = q²+q+1. The matrix J acts on the coordinate 0 alone, by M, and q²+q+1 + q − ((q+1)/10)M = 0; so T + qI − ((q+1)/10)J has the same Fourier coefficients as T modulo q except that the one for k = 0 is 0. For k ≠ 0, τ̂(k) = G(χ_k)/q, and by Stickelberger's theorem [7, Chapter 11] the valuation of the Gauss sum of the character ω_p^{−j} of GF(q⁴)*, with ω_p the Teichmüller character and 0 < j < q⁴−1, is s(j)/(q−1) times that of q. The characters χ_k, k ≠ 0, are the ω_p^{−j} with j a multiple of (q⁴−1)/M. So a = N₁ + 1; this agrees with the eight computed cases, and for q = 13, 17 the two ranks were also computed directly (stickelberger_check.py). The rank modulo 2 can be found as well.
+
+**Proposition 6.3** (*prose*). For the cyclic model the rank of T + qI − ((q+1)/10)J modulo 2 is 5q + 1. Hence, for every prime q ≡ 13, 17 (mod 20),
+
+det(L)² = (q+1)·2^{5q}·q^{N₁}.
+
+Proof. Here q ≡ 1 (mod 4), so (q+1)/2 is odd and the matrix is T + I + J modulo 2. The fixed vectors of g in the point module F₂^v are identified (by taking class sums) with the functions constant on the classes; they form a space Φ ≅ F₂^M of dimension M. For such a function x and a point P of class b, (A₀x)(P) = ((T − I)x)_b and (Jx)(P) = K Σ_d x_d, and K is odd. So T + I + J is the restriction of A₀ + J to Φ. As g has odd order K, the averaging element e = (1/K)Σ_i g^i is defined over the integers localised at 2 and hence over F₂, and it projects the point module onto its fixed space Φ ≅ F₂^M (the functions constant on the classes). Therefore the image of Φ under A₀ + J is eC, where C is the image of A₀ + J on F₂^v. By the proof of Theorem 6.1, C is also the image of A₀ (the two symmetric matrices have the same row space); C = N^⊥, where N is the kernel of A₀ on F₂^v, so dim eC = M − dim eN (e is an exact idempotent over Z_(2)); dim N = v − (g+1) = f. Let V₊ be the (q−1)-eigenspace of A₀; the lattice Λ = Z^v ∩ V₊ is pure of rank f, so Λ/2Λ is a subspace of F₂^v of dimension f, and it lies in N because A₀ − (q−1)I vanishes on V₊ and q−1 is even. Hence N = Λ/2Λ, and dim eN is the rank of e(Λ⊗Z_(2)), the dimension of the space of vectors of V₊ fixed by g, which is the multiplicity 5q+9 of the eigenvalue q of T (Proposition 2.3). So the rank is M − (5q+9) = 5q+1, and the formula follows from det(L)² = (q+1)·2^{ρ₂−1}·q^{ρ_q} and Proposition 6.2.
+
+For the eight primes q ≤ 137 the formula gives the determinants of Table 4. With it the count at m = (q+1)/2 can be evaluated for every q of the family: among the primes below 1000 it is above 1 only for q = 13, 17, 37, 53 (same program). The ratio N₁/q decreases slowly, from 2.1 at q = 13 to 1.70 at q = 997. The proof of Theorem 6.1 shows more: the non-zero invariant factors of S₀ − uJ are 1, 2, q and 2q up to units at the primes not dividing (q²+1)/2. For S₀ itself the theorem gives the whole Smith normal form.
+
+**Theorem 6.4** (*prose; steps checked for q = 3, 5, 7*). For an odd prime q the non-zero invariant factors of S₀ = A₀ + (q+1)I are 1, q, 2q and 2q(q+1) with multiplicities C(q+2,3) + 1, f − C(q+2,3) − q², q² − 1 and 1. Equivalently, the torsion subgroup of Z^v/S₀Z^v is isomorphic to (Z/q)^{f−c} × (Z/2)^{q²−1} × Z/2(q+1), where c = C(q+2,3).
+
+Proof. Let G be the torsion subgroup of Z^v/S₀Z^v. It is the direct sum of cyclic groups of orders d_i, the non-zero invariant factors of S₀, and there are f+1 of them. By Proposition 4.2 and Theorem 6.1, |G| = ∏d_i = (q+1)²(2q)^f/det(L₀)² = (q+1)·2^{q²}·q^{f−c}, because f−g = q². For a prime ℓ, the number of the d_i divisible by ℓ is f+1 minus the rank of S₀ modulo ℓ. Modulo q we have S₀ ≡ A₀ + I = H, of rank c+1 by Hamada's formula, as in the proof of Theorem 6.1. So f−c of the d_i are divisible by q, and since the q-part of |G| is q^{f−c}, each of them is divisible by q exactly once. Two elements of G. If S₀x = k1 with x ∈ Z^v, then x ∈ L_B and k = m(q+1), where m = 1ᵀx/(q²+1) is an integer, since N₀x = m1; and m = 1 occurs, for x = w. So the class of 1 has order exactly q+1 in G. Next let l be a t.i. line. Then S₀1_l = 1 + 2q1_l, so y = 1 + q1_l satisfies 2y = 1 + S₀1_l. If ky ∈ S₀Z^v, then k1 = 2ky − kS₀1_l ∈ S₀Z^v, so q+1 divides k; then k = 2k′ and ky = k′1 + k′S₀1_l, so q+1 divides k′. Conversely 2(q+1)y = (q+1)1 + (q+1)S₀1_l ∈ S₀Z^v, since the class of 1 has order q+1; so the class of y has order exactly 2(q+1). Modulo 2 we have S₀ ≡ A₀, of rank g+1 [2, 3], so q² of the d_i are even, and the 2-part of |G| is 2^{q²+a}, where 2^a is the 2-part of q+1. The Sylow 2-subgroup of G is therefore a direct sum of q² non-trivial cyclic groups, of order 2^{q²+a} in all, and it contains an element of order 2^{a+1}, a multiple of y. This forces the type (2^{a+1}, 2, …, 2). For an odd prime ℓ dividing q+1 the ℓ-part of |G| is the ℓ-part of q+1, and the class of 1 generates a cyclic group of order q+1; so the Sylow ℓ-subgroup is cyclic. No other prime divides |G|. So G ≅ (Z/q)^{f−c} × (Z/2)^{q²−1} × Z/2(q+1); as f−c−q² = q(q−1)(2q−1)/6 ≥ q for q ≥ 3, the invariant factors are 2q(q+1) once, 2q another q²−1 times, q another f−c−q² times, and 1 for the remaining c+1. The table shows these invariant factors for the primes q ≤ 17, and the steps of the proof (the two elements and their orders) were checked for q = 3, 5, 7 (snf_proof_check.py). The same argument gives the invariant factors of the model for every q.
+
+**Corollary 6.5** (*prose; multiplicity arithmetic Lean: `cor65_mult`*). For every prime q ≡ 13, 17 (mod 20) the non-zero invariant factors of T + qI are 1, q, 2q and 2q(q+1), with multiplicities N₁+1, 5q−N₁, 8 and 1.
+
+Proof. Let G be the torsion subgroup of Z^M/(T+qI)Z^M. There are 5q+10 non-zero invariant factors, and |G| = (q+1)²(2q)^{5q+9}/det(L)² = (q+1)·2⁹·q^{5q+9−N₁} by Propositions 4.2 and 6.3. The rank of T+qI modulo q is N₁+1 (Proposition 6.2), so 5q+9−N₁ invariant factors are divisible by q, each exactly once. Modulo 2, T+qI ≡ T+I is the restriction of A₀ to Φ, of rank dim eC = 5q+1 by the proof of Proposition 6.3; also N₁ ≤ 5q, since modulo q we have T ≡ T − qI of rational rank 5q+1, so 5q−N₁ ≥ 0; thus nine invariant factors are even, and as the 2-part of |G| is 2¹⁰, eight of them are divisible by 2 once and one by 4. If (T+qI)x = k1 with x ∈ Z^M, then x, as a function on the points, is an integer weighted m-ovoid with k = m(q+1), and m = 1 occurs for x₁; so the class of 1 has order q+1, and the Sylow subgroups of G for the odd primes dividing q+1 are cyclic. Hence G ≅ (Z/q)^{5q+9−N₁} × (Z/2)⁸ × Z/2(q+1). These are the invariant factors found by computation for the eight primes q ≤ 137 (Section 6.2), where a = N₁+1.
+
+The matrix S₀ is A₀ − sI for the smallest eigenvalue s = −(q+1) of the collinearity graph. The elementary divisors of the adjacency matrix A₀ and of the Laplacian q(q+1)I − A₀ of this and the other polar graphs are computed in [16], for all prime powers q; we have read its statements (Theorems 4–5, Tables 1–6) and not its proofs in detail. Its theorems are stated for these two matrices, and A₀ − sI occurs there as a tool; we do not know whether the statement for S₀ can be read off from its results or methods. The count below uses only Theorem 6.1. For a prime power q = p^e the proof of that theorem gives in the same way det(L₀)² = (q+1)·2^{q(q²+1)/2}·p^κ, where κ is ef minus the sum of the p-adic valuations of the non-zero invariant factors of S₀ − uJ; for q = 9 the table gives κ = 328. For q = 9 the pattern is different, as it must be because the rank of A₀ + I modulo 3 is 101; here log₁₀ det(L₀) = 134.29 and the count gives P₀(9,3) ≈ 10^{30.5}. The group PΓSp(4,9) has order 6.9·10⁹, so this is some 10²¹ classes of 3-ovoids of W(3,9), against the six classes that have an automorphism of order 5 [4]. So the count predicts that almost all 3-ovoids of W(3,9) have trivial stabiliser; whether there is one with trivial stabiliser is a question left open in [3].
+
+Table 5. The whole quadrangle, q prime, q ≡ 1 (mod 4): predicted numbers P₀(q,m) = vol B_g(r_m)/det(L₀) of m-ovoids of W(3,q), with r_m² = vp(1−p) and the determinant of Theorem 6.1.
+
+| q | log₁₀ det(L₀) | log₁₀ P₀(q,3) | log₁₀ P₀(q,(q+1)/2−2) | log₁₀ P₀(q,(q+1)/2) | smallest m with P₀ > 1 |
+|---|---|---|---|---|---|
+| 5 | 22.4 | 9.3 | 1.0 | 9.3 | 1 |
+| 13 | 420.3 | 15.5 | 89.9 | 110.3 | 3 |
+| 17 | 967.8 | −105.8 | 181.7 | 208.9 | 4 |
+| 29 | 5125.1 | −2060.1 | 600.9 | 648.5 | 9 |
+| 37 | 10981.5 | −5829.9 | 905.2 | 966.6 | 12 |
+| 41 | 15142.4 | −8840.8 | 1025.9 | 1094.1 | 14 |
+| 53 | 33827.2 | −24092.6 | 1063.4 | 1152.4 | 20 |
+| 61 | 52536.1 | −40973.6 | 628.4 | 731.2 | 26 |
+| 73 | 92193.3 | −79616.0 | −1141.1 | −1017.5 | none |
+| 89 | 171472.7 | −163277.2 | −6591.2 | −6439.8 | none |
+| 97 | 224505.4 | −222146.3 | −11108.6 | −10943.4 | none |
+
+By Theorem 6.1, det(L₀)^{1/g} is about √2·q^{1/6}, which passes √(πe) near q = 70: among the odd primes q < 1000, P₀(q,(q+1)/2) > 1 exactly for q ≤ 67 (the ratio decreases slowly; this is checked for the primes below 1000, not proved for all q). So the count predicts the following for primes q ≡ 1 (mod 4).
+
+- There are m-ovoids without symmetry for all m in an interval around (q+1)/2, and their number is enormous for moderate q; the interval is 3 ≤ m ≤ 11 for q = 13 and 4 ≤ m ≤ 14 for q = 17, it becomes narrower in proportion as q grows (m/(q+1) ≥ 0.30 for q = 29, ≥ 0.37 for q = 53, ≥ 0.42 for q = 61), and it is empty for q ≥ 73 (among the primes checked below 1000). At q = 5 the count predicts ovoids (log₁₀ P₀(5,1) = 1.0, log₁₀ P₀(5,3) = 9.3), which do not exist, a calibration failure like those for q ≡ 3 (mod 4): the count ignores obstructions and none of the known ones is of asymptotic size.
+- In particular (q+1)/2 − 2-ovoids are predicted for q = 13, 17, 29, 37, 41, 53, 61. The examples of [4] for q = 13, 17 are of this kind, and so, by the count for q = 9 above, is the 3-ovoid of [3]; they were found where a group made the search possible. For q ≥ 73 the count predicts no m-ovoid at all of this generic kind, for any m, although (q+1)/2-ovoids and m-ovoids for even m exist for every q [10, 6]: those have structure. An infinite family of (q+1)/2 − 2-ovoids, if there is one, must have structure as well, and the known examples are no evidence for it.
+- P₀(13,3) ≈ 10^{15.5}: some 10⁴ classes of 3-ovoids of W(3,13) under a group of order 1.4·10¹¹, if almost all have trivial stabiliser (dividing by the group order makes this assumption; the count does not prove it). This is the smallest open case of [4]. The lists of Section 5 and Section 7 show that such sets do not have the symmetries that we could test.
+- P₀(17,3) ≈ 10^{−106}: no 3-ovoid of W(3,17) is predicted, and P₀(17,5) ≈ 10⁹¹.
+- The sets with a symmetry are a vanishing part of what is predicted: the 14 classes of 5-ovoids of W(3,13) with an automorphism of order 17 are 1.1·10¹¹ sets, and P₀(13,5) ≈ 10⁹⁰ (under the same generic-orbit assumption).
+
+These are predictions of a count that ignores obstructions. For q ≡ 3 (mod 4) the same count predicts m-ovoids with m odd, for instance P₀(7,3) ≈ 10²⁰, and there are none [3]. For W(3,3) the enumeration in L₀ (rank 15) gives 432 two-ovoids and no ovoid, while P₀(3,2) ≈ 10^{2.1} and P₀(3,1) ≈ 10^{1.2}. So a positive prediction for q ≡ 1 (mod 4) means only that no obstruction of size is visible; the one obstruction we know (no ovoids for odd q) is not visible to the count, as the q = 5 row shows.
+
+## 7. Other groups for q = 13
+
+The same tools apply to any group. Table 6 lists some subgroups H of odd order of PGSp(4,13), in coordinates where B(x,y) = x₀y₁ − x₁y₀ + x₂y₃ − x₃y₂; s is an element of order 7 of SL(2,13), d = diag(3,9) has order 3, and s ⊕ d acts on ⟨e₀,e₁⟩ ⊕ ⟨e₂,e₃⟩. For a group H the m-ovoids are the 0/1 vectors x on the V point orbits with E x = m1, where E is the line-orbit coefficient matrix; the lattice is the integer kernel of E (rank n = V − rank E), the enumeration is Fincke–Pohst around the projection of (1/2)1, and the count uses the exact squared radius r² = V/4 − d² of the centre to the affine solution space, where d is the distance of (1/2)1 to it (latmodel.py); the formula r_m² = vp(1−p) is the equal-orbit special case. These are unweighted orbit coordinates: the point count is Σ_i s_i x_i, not V·(mean of x), so these numbers do not follow by substitution in the equal-orbit formula.
+
+Table 6. H-invariant m-ovoids of W(3,13) for some groups H. "none": complete enumeration; "no integer solution": the line equations have integer solutions only if 7 | m; "none by [4]": excluded by the cited theorem; 10^x: heuristic prediction of the count, enumeration not feasible. The two order-21 rows are different models (a cyclic group generated by d ⊕ s, and a cyclic group in GL(2,13) acting on a t.i. line). The 3² row at m = 5 has a theorem-based exclusion "none by [4]" as well as its prediction, and the last row at m = 5 has the prediction 10^{16.7} against none by [4].
+
+| H | generators | orbits | rank | m = 3 | m = 5 |
+|---|---|---|---|---|---|
+| cyclic, 21 | d ⊕ s | 120 | 57 | none | none |
+| 7² | s ⊕ 1, 1 ⊕ s | 52 | 25 | no integer solution | no integer solution |
+| cyclic, 7 | s ⊕ s^k, k = 1, 2, 3 | 340 | 157 | no integer solution | no integer solution |
+| cyclic, 21 | in GL(2,13) on a t.i. line | 116 | 53 | no integer solution | no integer solution |
+| cyclic, 13 | a transvection | 352 | 169 | none | none |
+| cyclic, 7 | s ⊕ 1 (type (C1)) | 352 | 169 | 10^{−0.4} | 10^{10.6} |
+| cyclic, 5 | the subgroup of order 5 of C | 476 | 221 | 10^{1.6} | 10^{16.5} |
+| 3² | d ⊕ 1, 1 ⊕ d | 284 | 129 | none | 10^{6.6}; none by [4] |
+| cyclic, 13 | u ⊕ u, u = (1 1; 0 1) | 196 | 85 | 10^{10.9}; none by [4] | 10^{16.7}; none by [4] |
+
+The cases with no integer solution are covered by [4, Theorem 1.4(a)]: an element of prime order r | q+1 without fixed points forces r | m. Here the lattice computation finds the condition by itself. For the first order-21 model (cyclic, generated by d ⊕ s) the complete list has 496, 4128 and 20032 solutions for m = 4, 6, 7 and none for m = 1, 2, 3, 5 (the second order-21 model, in GL(2,13), has no integer solution for m = 3, 5); the absence for m = 3, 5 is in [4, Proposition 8.3]. For the last line, g = 1 + N with rank N = 2 has order 13; the count predicts 10¹¹ invariant 3-ovoids, and there are none by [4, Theorem 1.3], which says that an element of order p of PGSp(4,p) stabilises a non-trivial m-ovoid only if m = (p+1)/2. That theorem uses the fixed points of g. For a transvection the lattice has a large determinant and the enumeration confirms the theorem at once. The group 3² contains d ⊕ d, which fixes two skew t.i. lines pointwise, so that m = (q+1)/2 by [4, Theorem 1.4(b)]; the enumeration, of about 10¹⁰ nodes, agrees for m = 3, and at m = 5 there is none by [4, Theorem 1.4(b)] as well as the prediction 10^{6.6}. For m = 3 the prediction is below 1 for the order-7 element type (C1) (10^{−0.4}) and about 40 sets for the order-5 group (10^{1.6}); for m = 5 the predictions are large (10^{10.6} to 10^{16.7}) against none known, and no finite multiplicative error is meaningful there; the searches of [4] in the model of order 7 failed.
+
+**A transvection for q = 9** (*prose + computation*). For W(3,9) and the group of order 3 generated by a transvection, the model of [4, Section 9] has 334 orbits, L has rank 153 and log₁₀ det(L) = 58.94, and the count gives 10^{0.0}, 10^{8.4}, 10^{12.6} and 10^{13.9} for m = 2, 3, 4, 5. By [4, Proposition 9.4] there is no invariant 2-ovoid, there is an invariant 5-ovoid, and the case m = 3 is open. The count suggests that there are invariant 3-ovoids. We could not decide it: the full enumeration has about 10²³ nodes, and the pruned search of Section 6.2 found nothing in five minutes, which means little, because in this model it does not find a 5-ovoid in a minute either. If there is no invariant 3-ovoid, then by [4, Corollary 9.3] every 3-ovoid of W(3,9) outside the six classes of [4, Theorem 9.2] has trivial stabiliser.
+
+## 8. Computations and checks
+
+**Programs.** All programs and data are in the supplement (folder ext5); README_C.md lists the commands. The model is built by cyc5.py (the same field and the same ω as cycmodel.py of [4]); lat5.py computes L as the kernel of T + qI by LLL (fplll [12] through fpylll), reduces it (BKZ with block size 24 for q = 13, 40 for q = 17), and enumerates the points of the coset in the ball with the Gram–Schmidt coefficients in extended precision; latmodel.py does the same for any orbit model given by its line equations; detL.py, detL2.py and full_det.py compute the Smith normal forms (FLINT [11]) and ranks; local_snf.py finds the invariant factors of S₀ one prime at a time, by elimination over Z/p^k with unit pivots and division by p when none is left, for the primes 2, p and the divisors of q+1 (no other prime can divide an invariant factor, since their product divides (q+1)²(2q)^f). For q = 3, 5, 7 the two programs give the same invariant factors.
+
+**What the lists depend on.** The enumeration is exhaustive if the Gram–Schmidt computation is accurate; this is floating-point arithmetic and not a formal proof. The following checks were made. (i) For q = 13, m = 2, 3, 4, 5, 6, 7 and q = 17, m = 3 the list was also obtained from the line equations of [4] instead of the plane equations (latmodel.py, which reduces a different basis), and for q = 13, m = 2, 3 and q = 17, m = 3 by the solver CP-SAT [17], with all solutions enumerated for m = 2 and infeasibility proved for m = 3 (enum_small.py, cpsat5.py); the results agree. For q = 17, m = 5 the enumeration was run twice, with two different reduced bases of L (BKZ with block sizes 40 and 24), with the same result. (ii) Every solution found was tested in integers against (T + qI)x = m(q+1)1. (iii) Every list is closed under the group Γ of order 40, which the enumeration does not use (post.py); a missing solution would have to be missing with its whole orbit. (iv) The 14 representatives for q = 13, m = 5 were converted to coordinates and checked on all t.i. lines by the independent program verify.c of [4], and their stabilisers in PGSp(4,13) were computed with nauty [15]. (v) The thirteen classes known before are among the 14. (vi) For q = 13, m ≤ 4 the numbers of enumeration nodes reported by fplll are about twice the estimates from the Gram–Schmidt lengths (for the longer runs its counter overflows), and the running times of the longer runs are in proportion. (vii) The 14 classes for q = 13, m = 5 are separated by the numbers of hyperbolic lines meeting them in 0 and 1 points (invariants.py). The enumerations took between a fraction of a second and 47 minutes on one core.
+
+**General statements.** Propositions 2.3, 2.6, 3.1 and 4.2 were also checked numerically: the trace and spectrum of T for q = 13, 17, 37; the two necessary conditions on all solutions; the identity (3.1) (with x̂(−k)) and the Gauss sums of Proposition 3.1(c) for q = 13; and the determinant formula against the Gram determinant of the reduced basis for q = 13 and q = 17 (log₁₀ det(L) = 25.395 and 33.724 by both). The proofs in Sections 2–4 and those of Theorems 6.1 and 6.4 were written by the author; the text was reviewed independently (layer 12) and the checks of Section 9 were re-run; mathematical corrections from the reviews were applied (equation (3.1), the proof of Proposition 4.2, the proofs of Theorem 6.1 and Proposition 6.3).
+
+**Literature.** The method of Section 4 is not new as a method: finding the 0/1 solutions of a system of linear equations by reducing the kernel lattice and enumerating lattice points is the approach of Wassermann and others to Kramer–Mesner systems in design theory and to market split problems [19], and computer searches for designs in polar spaces are in [14]. We did not find it applied to m-ovoids of W(3,q), nor the remark that the solutions are the nearest points to the centre of the cube used to count them, nor the lists of Section 5, nor the invariant factors of S₀; but the search was limited (Section 10).
+
+## 9. Verification
+
+**Prior-art gate.** The claim sheet was frozen before any Lean file: 32 rows (one per numbered statement and computation record of this paper), verdicts in `GATE.md` and the search log in `SCOUT.md`; `check_gate.py` passes. The decision is REFRAME: the only EXISTS-FULL row is Lemma 2.1 (already cited from [5]); the EXISTS-PARTIAL rows overlap with sources the paper cites or acknowledges ([1], [4], [5], [7], [16], [19], [14]); the new core (Propositions 2.3 multiplicities, 2.4, 2.6(a), 3.1, 4.1–4.2, Heuristic 4.3, Theorems 5.1–5.2 completeness and new classes, Theorems 6.1, 6.4, Propositions 6.2–6.3, Corollary 6.5, Tables 4–5) is NONE-FOUND subject to the gaps of Section 10.
+
+**Reproduced supplement.** The supplement zip was freshly unpacked and re-checked: `SHA256SUMS` 203/203 entries match. The supplement's own checks were freshly run in a copy: `checks.py` printed ALL CHECKS PASSED; `lat5.py enum 13 2` (22 solutions, 6 orbits), `13 3` (0 solutions), `13 4` (1126 solutions, 82 orbits), `13 5` (560 solutions, 14 Γ-orbits, 216 s; the shipped log says 247 s), `13 6` (22780 solutions, 1009 orbits), `13 7` (16280 solutions, 416 orbits, 1167 s), `17 2` (19 solutions, 6 orbits), `17 3` (0), `17 4` (466 solutions, 50 orbits), `17 5` with both reduced bases (0), `latmodel.py cyc_q17_j5.txt 5` (line-equation basis; 0 solutions complete, 1794 s), `post.py`, `export.py 13 5` and `verify.c` on all 14 representatives (all VERIFIED: 5-ovoid; 850 points on the 2380 ambient points, 2380 t.i. lines with 5 points each), and `export.py 13 7` with `verify.c` on all 416 representatives (all VERIFIED as 7-ovoids); `invariants.py 13 5` (14 different invariants); `detL.py 13 17`, `detL3.py 13 17 37 53 73 97`, `local_snf.py 3^1 5^1 7^1 3^2 11^1 13^1`, `full_det.py 3^1 5^1 7^1` (all PASS, common entries equal to the shipped files); `stickelberger_check.py` PASS; `snf_proof_check.py 3 5 7` PASS; `rank_check.py 3 5 7 11` and `rank_check_model.py 13 17`; `latmodel.py cyc_q13_j5.txt 2` (22 two-ovoids), `latmodel.py grp_q13_DS.txt 5` (0 solutions, complete); `prune_search.py cyc_q17_j5.txt 7 0.7` (finds a 7-ovoid at once). The reduced bases were regenerated from scratch (with the stored `.npy` files removed) and are byte-identical to the stored ones; the 202 files of `ext5` are reproduced as follows: 196 byte-identical; 3 enum JSONs differ in the timing/nodes fields only; 3 determinant JSONs differ only in the subset of q computed (common entries equal); the fresh copy adds the build artifact `verify`. The parent files (`SHA256SUMS`, `reading_notes.md`) are unchanged. `detL3.py` was run for six of the eight primes (13, 17, 37, 53, 73, 97; 113 and 137 are from the shipped `local_snf.json`), and `rank_check_model.py` for q = 13, 17 only (the eight Table 4 entries are from `detL3.py`). Independent re-implementation (`checks/independent_check.py`, no supplement import) confirms: the 14 classes of Section 5.1 satisfy |P⊥ ∩ O| = 5·14 − 13[P ∈ O] on all 2380 points of W(3,13); the 560 solutions split into 14 Γ-orbits of length 40 under an independently coded Γ; the exact integer Gram determinant of the reduced bases equals (q+1)·2^{5q}·q^{N₁}; ranks, N₁, Table 4 and the Theorem 6.1 and 6.4 formulas match. The full record is `REPRO.md` and `records/repro/`. The long enumerations were freshly run: q = 13, m = 7 gave 16280 solutions in 416 Γ-orbits (1167 s, class lists equal to the shipped ones) and all 416 representatives pass `verify.c` as 7-ovoids; q = 17, m = 5 gave 0 solutions with both reduced bases (2288 s and 2197 s on the two bases; `REPRO.md`). Not freshly run, reported in the supplement and checked against its stored output: `stab.py` (nauty), the parallel tempering runs, `local_snf.py 17^1` (56 minutes; the q = 17 invariant factors are checked from the shipped table), the model runs behind Table 6 (summaries in `survey13.log`), the q = 9 and W(3,3) values, and Table 5 beyond its formula. Not done in the supplement and not here: the q = 17, m ≥ 6 and q = 37 enumerations. The status table below follows this distinction. `NUMBERS.md` traces every number in the paper.
+
+**Lean development.** Lean 4.25.0 with Mathlib v4.25.0; repository commit `915e21a` (module `MOvoidC`, 361 lines in `Cyclic.lean` 254, `Arithmetic.lean` 38, `Bridge.lean` 66 and the root file; the battery ran at `ee29ea9`, and `915e21a` is comment-only (docstrings), after which `gate.sh` and `tests/tamper.sh` were re-run). The development has 27 distinct theorem/lemma declarations (15 in the cyclic frame, 3 arithmetic, 9 bridge lemmas) and 21 required gate declarations; `gate.sh` passes with 21 required declarations on standard axioms only; `tests/tamper.sh` rejects 6/6 planted statement defects.
+
+| check | result |
+|---|---|
+| `lake build MOvoidC` | exit 0, modules `MOvoidC`, `MOvoidC.Cyclic`, `MOvoidC.Arithmetic`, `MOvoidC.Bridge` |
+| axioms | `propext`, `Classical.choice`, `Quot.sound` only; no `sorryAx` |
+| `gate.sh` | PASS (21 declarations, standard axioms only) |
+| `tests/tamper.sh` | 6/6 rejected, tree restored |
+| conclusion mutations (layer 4) | 143 mutants: 141 rejected by error, 0 by timeout, 2 SURVIVED (`M_pos`, conclusion `0 < M q → 1 < M q`; `cube_term_ge`, `1 ≤ (2x−1)² → 1 ≤ (3x−1)²`: both mutated conclusions are still true statements, benign), 0 unattributed |
+| contradiction probe (layer 5) | no contradictions detected: 0 contradictory, 26 probed ok, 9 without hypotheses (35 statement records, as in layer 8: 27 distinct declarations with 8 bridge lemmas listed twice; 'no hypotheses' is a syntactic notion different from layer 8's 12 hypothesis-free witnesses), 0 invalid, 0 timeout |
+| hypothesis ablation (layer 6) | 38 jobs (the deletion test's outcome): 38 hypotheses reported needed, 0 unused, 0 skipped, 0 timeout, bad controls 0; this is a test outcome, not a claim of mathematical necessity (structure fields such as `hq` and `T_trace` and underscore-named hypotheses are not submitted to the deletion test; `_hy` in `coset_nearest` is unused by its proof) |
+| linter (layer 7) | 0 warnings in 4 files (library and scratch) |
+| satisfiability (layer 8) | 35 statement records (27 distinct theorem/lemma declarations; 8 bridge lemmas are listed twice by the statement builder): 14 SAT-CERTIFIED records (12 distinct declarations, hypothesis-free: `cor65_mult`, `thm64_total`, `bridge_thm64_total`, `cube_dist`, `cube_dist_eq_iff`, `bridge_cube_dist`, `bridge_cube_dist_eq_iff`, `sq_eq_one_iff_binary`, `cube_term_ge`, `M_pos`, `e0_sum`, `J_mulVec_e0`), 21 unresolved records (15 distinct declarations: `thm64_mult`, `sum_T_mulVec`, `A_one`, `sum_A_mulVec`, `card_of_solution`, `eigen_mult_arith`, `A_mul_x1`, `coset_solutions`, `coset_nearest`, `bridge_card_of_solution`, `bridge_A_mul_x1`, `bridge_coset_solutions`, `bridge_coset_nearest`, `bridge_eigen_mult_arith`, `bridge_thm64_mult`), 0 invalid; unresolved is recorded as unresolved (a search failing on `thm64_mult` or `eigen_mult_arith`, where q = 3, f = 24, c = 10 and q = 3, f = 24, n = 15 satisfy the hypotheses, is not evidence of unsatisfiability) |
+| bridge inventory (layer 9) | 12 notions, 1 flagged has-bridge, 11 flagged no-bridge by the heuristic (which does not see the explicit `Bridge.lean` bridges) |
+
+**What the Lean development proves.** The structure `CycFrame q` (`Cyclic.lean:38`) has the `M = 10(q+1)` classes and a matrix T over ℤ with the identities of Section 2, Proposition 2.3 and the proof of Proposition 4.1(a) as fields (no term of this type is constructed and no instance of W(3,q) is formalised; the field provenance is §2 for `T_symm`, the row sums for `T_one`, the proof of Proposition 4.1(a) for `T_sq`, Proposition 2.3 for `T_trace`). `sum_A_mulVec` (`Cyclic.lean:105`) and `card_of_solution` (`Cyclic.lean:117`) prove Σ x = 10m for any integer solution of (T+qI)x = m(q+1)1, the zero-frequency equation in the proof of Proposition 3.1(b). `eigen_mult_arith` (`Cyclic.lean:130`) takes two scalar equations as hypotheses and concludes f = 5q+9, n = 5q; it is not linked to the frame. `A_mul_x1` (`Cyclic.lean:147`) and `coset_solutions` (`Cyclic.lean:183`) are Proposition 4.1(a): x₁ = α(T−qI)e₀ + β1 satisfies Ax₁ = (q+1)1 and the integer solutions are the coset mx₁ + ker A (the existence of α, β with αK + β(q+1) = 1 is a hypothesis, not formalised). `cube_dist` (`Cyclic.lean:213`), `cube_dist_eq_iff` (`Cyclic.lean:229`) and `coset_nearest` (`Cyclic.lean:247`) are Proposition 4.1(b): Σ(2x_i−1)² ≥ M with equality iff x is 0/1. `thm64_mult` (`Arithmetic.lean:20`), `cor65_mult` (`Arithmetic.lean:30`) and `thm64_total` (`Arithmetic.lean:35`) check the multiplicity arithmetic of Theorem 6.4 and Corollary 6.5. `Bridge.lean` supplies the layer-10 bridges.
+
+**What is not proved in Lean.** No instance of the cyclic model or of W(3,q) is constructed; the field GF(q⁴), the trace τ, the classes and the equivalence of Lemma 2.2 are prose (the frame takes its matrix identities as fields); Propositions 2.4, 2.6, 2.7 are prose; the Gauss-sum criterion (Proposition 3.1) and Remark 3.2 are prose; the determinant-index argument (Proposition 4.2) is prose; the Smith normal forms (Theorem 6.4, Corollary 6.5) and the rank computations (Propositions 6.2, 6.3, Theorem 6.1) are prose — only their multiplicity arithmetic is formalised; the existence of α, β is a hypothesis; all numerical statements are reproduced computation or heuristic. The battery (layers 1–9) does not show that the formal statements express the prose; the bridges, anchors, reviews and blind restatement narrow that interpretation gap and do not close it.
+
+**Status of each numbered result.** *Lean* = a formal proof in the pinned tree; *reproduced computation* = re-run here and reproduced (the label *computer-assisted* on Theorems 1.1, 1.2, 5.1 and 5.2 means reproduced computation of an exhaustive search whose exhaustiveness rests on the floating-point Gram–Schmidt computation); *cited* = quoted from [4], [5] or a published paper; *prose* = paper proof, no Lean counterpart; *heuristic*.
+
+| result | status |
+|---|---|
+| Theorem 1.1, 1.2 (intro summaries) | same mixed status as Theorems 5.1 and 5.2 (1.1 = 5.1 + Table 1; 1.2 = 5.2 + Table 2) |
+| Theorem 5.1: enumerations, orbits, verify | reproduced computation: m = 1 (no ovoid for odd q, cited), 2, 3, 4, 5, 6, 7 freshly enumerated (13 2 gave 22 solutions, 6 orbits of lengths 10, 5, 2, 2, 2, 1 and seven C-invariant solutions); `verify.c` on the 14 and 416 representatives; independent geometric check on the 14 classes |
+| Theorem 5.1(c),(d),(e) structural clauses and full stabiliser | author's computation from the stored class lists (C-invariant counts, spread-half class, two 7-minus-2 classes), not independently re-derived; stabiliser order 17 is the author's nauty datum (not re-run); Proposition 2.7 gives only the stabiliser in the normaliser of ⟨g⟩ |
+| Theorem 1.2 / Theorem 5.2 / Table 2 | reproduced computation (fresh enumerations 17 2, 17 3, 17 4 and 17 5 twice with two reduced bases; orbit counts; `REPRO.md`) |
+| Lemma 2.1 | cited [5] |
+| Lemma 2.2 | prose; the related weight consequence `card_of_solution` is Lean (the zero-frequency equation in the proof of Proposition 3.1(b)) |
+| Proposition 2.3 | spectrum and trace prose; multiplicity arithmetic Lean (`eigen_mult_arith`: two scalar equations, no link to T) |
+| Proposition 2.4 | prose |
+| Lemma 2.5 | prose |
+| Proposition 2.6 | prose |
+| Proposition 2.7 | prose (uses [4]) |
+| Proposition 3.1 | prose; numerical check q = 13 |
+| Remark 3.2 | prose; numerical value q = 13 order 4 |
+| Proposition 4.1 | (a) Lean (`A_mul_x1`, `coset_solutions`); (b) first sentence Lean (`cube_dist`, `cube_dist_eq_iff`, `coset_nearest` = cube_dist ∧ cube_dist_eq_iff, hypothesis unused), the 'hence' sentence is prose; (c) prose |
+| Proposition 4.2 | prose |
+| Heuristic 4.3 | heuristic; prediction tables computed |
+| Theorem 6.1 | prose; formula checked against full_det / local_snf and independently |
+| Propositions 6.2, 6.3 | prose; ranks checked for q = 13, 17 and N₁ for the eight primes |
+| Theorem 6.4 | prose; multiplicity arithmetic Lean (`thm64_mult`); invariant factors computed for q ≤ 17 |
+| Corollary 6.5 | prose; `cor65_mult` is a ring identity for all integers (not connected to T); computed for the eight primes |
+| §6.2 Table 4 | reproduced computation: detL3.py for six primes, local_snf.json shipped (113, 137), common entries equal; independent check on Tables 4 and n=13,17 ranks |
+| §6.3 Table 5 | heuristic from the Theorem 6.1 formula and full_det/local_snf; spot-checked independently (q=5, 13, 17 rows) |
+| §6.3 q = 9 and W(3,3) values | author's computation in the supplement (local_snf, full_enum), not re-run; checked only for consistency with the formula |
+| §7 Table 6 (other groups) | author's computation in the supplement (survey13.log and lm_q13 json); only the order-21, m = 5 enumeration and the prune_search were freshly run |
+| §8 record | reproduced computation, `REPRO.md` |
+| classes of Section 5.1 | reproduced computation |
+
+**Layers 10–15.** Layer 10: `Bridge.lean` (12 bridge declarations: 3 definitions and 9 restatement lemmas; they are aliases, not identifications with finite geometry). Layer 11: every Lean name and every `File.lean:NN` anchor in this paper exists at the pinned commit and points at a declaration line (`namecheck.py` exit 0; statement sheet `STATEMENT_SHEET.md`). Layer 12: independent full-remit reviews of one frozen revision by other model families, dispatched concurrently, including the two-inventory check (`REVIEW_TRIAGE.md`). Layer 13: blind restatement of the formalised core from a prose extract by an independent model that wrote neither the Lean nor the paper; a statement comparison with `sorry` (not a proof), in `LAYER13_BLIND.md`. Layer 14: restatement audit `LAYER14.md`; layer 15: claim-by-claim table `LAYER15_CLAIMS.md` built from the signed gate.
+
+## 10. Prior art
+
+The gate searches were run on 2026-12-22, with the companion scout logs of 2026-12-21 (arXiv API: 28 queries plus a second pass for the rate-limited ones, including all:"m-ovoids" (18 records, listed in `SCOUT.md`), all:"m-ovoids" AND all:"lattice" (0), all:"ovoid" AND all:"lattice enumeration" (0), all:"ovoids" AND all:"closest vector" (0), all:"Smith normal form" AND all:"polar graphs" (0), all:"critical group" AND all:"polar graph" (1: 1706.08175), all:"Gauss sum" AND all:"ovoid" (0), all:"cyclic presentation" AND all:"ovoid" (1: 2410.04126), all:"m-ovoids" AND all:"W(3,13)" (0), AND all:"W(3,17)" (0); OpenAlex: 20 searches, including lattice enumeration m-ovoids, Smith normal form polar graphs / symplectic quadrangle, Gauss sums m-ovoids, cyclotomic classes ovoids, invariant factors symplectic quadrangle). Full texts read: Pantangi–Sin arXiv:1706.08175 (Theorem 4 and Table 1 give the Smith normal form of the adjacency matrix of Γ^s(q,m) = W(2m−1,q) and Tables 2–6 the other families; A − sI occurs there as a tool — Lemma 3, Lemma 8 — with no statement for A − sI), arXiv:2111.07350 (modular equality for elliptic quadrics only), arXiv:2410.04126 (cyclic presentation; the (q²+1)-th roots of unity form an elliptic quadric), arXiv:2508.08702 (Wassermann: market split by lattice enumeration), arXiv:2403.11188 (Kiermaier–Schmidt–Wassermann: designs in polar spaces). Mathlib v4.25.0 was searched for ovoids, generalised quadrangles and closest vectors (nothing). The claim sheet, verdicts and search gaps are in `GATE.md` and `SCOUT.md` (32 rows).
+
+| earlier work | what it covers | overlap with this paper |
+|---|---|---|
+| Bamberg–Kelly–Law–Penttila [5]; Bamberg–Law–Penttila [6]; Cossidente–Culbert–Ebert–Marino [10] (not read in full) | tight sets and m-ovoids; the intriguing-set identity; existence for even m [6] and for (q+1)/2 [10] | Lemma 2.1 cited; existence cited; no lattice criterion or list found; not compared with the classes |
+| Abdukhalikov–Ball–Ho–Popatia [1] | cyclic presentation of PG(3,q); elliptic quadrics | the model and the elliptic-quadric nature of E_j are from [1], [4] |
+| Pantangi–Sin [16]; Sin [18]; Brouwer–van Eijl [8]; Chandler–Sin–Xiang [9] (not read) | Smith normal forms and p-ranks of polar graphs and incidence matrices | Theorem 6.4's matrix S₀ = A₀ − sI occurs in [16] as a tool; no statement of its Smith normal form or of det(L₀) was found; [9] not read |
+| Wassermann [19]; Kiermaier–Schmidt–Wassermann [14] | lattice enumeration for 0/1 systems; computer searches for designs in polar spaces | the method of Section 4 is the known method [19, 14]; applied here to m-ovoids |
+| companion papers [3], [4] | parity obstruction, 3-ovoid of W(3,9); 5-ovoids of W(3,13), 7-ovoid of W(3,17), collineations | the model of Section 2 and the 13 known classes are [4]'s; this paper supersedes two statements of [4] (13 → exactly 14 classes; q = 17, m = 5, order 29 was open and is now none) |
+
+**What is new in this paper.** Written as a statement about the sources read (not a priority claim): the gate leaves NONE-FOUND for the explicit lattice criterion for the m-ovoids of the cyclic model (Proposition 4.1 and the explicit x₁, Proposition 4.2 for this model), the application of the standard determinant-index argument (Proposition 4.2) to the kernel lattice, the determinant and Smith-normal-form statements (Theorem 6.1, Theorem 6.4, Corollary 6.5, Propositions 6.2–6.3; subject to the gaps below — [9] was not read and [16] gives A and the Laplacian, with A − sI only as a tool), the Gauss-sum criterion (Proposition 3.1(b),(c); part (a) is the standard character sum), the structural facts (Propositions 2.3, 2.4, 2.6(a); Proposition 2.7 is a corollary of [4]), the complete lists (Theorems 5.1, 5.2 including the 14th class, the 416 classes of 7-ovoids and the absence of 3- and 5-ovoids with order 29), and the heuristic count. Lemma 2.5 is elementary and may well be known (the counting identities for m-ovoids against elliptic quadrics are standard in the intriguing-set literature [5], [6]). The method is Wassermann's ([19] for market split problems, [14] for design-theoretic lattice enumeration); the model and the 13 known 5-ovoids are those of [4]; Lemma 2.1 is [5]; the spectral inputs are the standard parameters of the symplectic graph (see [8]) and the Gauss sums are standard ([7]).
+
+**Coverage limits.** Chandler–Sin–Xiang [9] was not read (its statements concern the permutation module of Sp(4,q) in odd characteristic and may bear on Theorem 6.4); Sin [18] and Brouwer–van Eijl [8] were read at metadata/notes level; [16] was read in the arXiv version (its Theorems 4–5, Tables 1–6 and §§2, 6 state results for A and the Laplacian; whether the statements for A − sI follow from its methods is not settled here); [6] and [10] were not re-read; the companion drafts [3], [4] are unpublished; no zbMATH/Scopus search, no GitHub code search, no theses search beyond arXiv/OpenAlex; the OpenAlex record of a Lean formalisation of arXiv:2111.07350 was not opened (an elliptic-quadric statement cannot cover W(3,q)). An OpenAlex title search for the p-rank of Sp(4,p) quadrangles (2026-12-22, after a review question) returned `The p-rank of the Sp(4, p) Generalized Quadrangle` (2000, metadata only, not read); it concerns the defining-characteristic rank of the incidence matrix, no Smith normal form of S₀ was seen. Note that this is the point–line incidence matrix, not the point–plane incidence matrix of Hamada's formula. The arXiv queries `all:"Gauss sum" AND all:"ovoid"` and `all:"cyclotomic classes" AND all:"ovoid"` returned 0 and 1 records; the cyclotomic-construction and hemisystem literature was searched only by these queries, so Proposition 3.1 is claimed only as not found in the sources searched. These gaps are recorded in `GATE.md`.
+
+## 11. Limits
+
+The general statements of Sections 2–4 and 6 are ordinary proofs, short, and have not been read by a human referee before this verification (the independent reviews of Section 9 are AI model reviews, not human referees); the independent checks recorded in Section 9 are numerical and formal (weight identity, Proposition 4.1, multiplicity arithmetic), not a formalisation of GF(q⁴) or of the Smith normal forms. The lists of Section 5 rest on an enumeration with floating-point Gram–Schmidt coefficients (fplll): they are exhaustive if that computation is accurate, and the checks (i)–(vii) of Section 8 make an error implausible but do not remove the dependence (the even-gap argument protects returned points, not a discarded branch; there is no formal completeness certificate, and for q = 17, m = 5 there is no witness to check). The full stabiliser order 17 (q = 13, m = 5) is the author's nauty datum (not re-run); no order-29 stabiliser claim is made. Tables and statements not freshly re-run are marked in the status table of Section 9. The counts of Section 6 are heuristic (the Gaussian heuristic), used only for orders of magnitude; they ignore symmetry, congruence obstructions and special structure, and the q = 37 search failed. Several statements rest on the unpublished companion drafts [3], [4]: Proposition 2.7, the 13 known classes, the q = 9 calibration row and the Section 7 exclusions (cited to [4]), and the 2-rank input rank₂(A₀) = g+1 used in Theorem 6.1, Proposition 6.3, Theorem 6.4 and Corollary 6.5 (cited to [3] for general q, checked by computation for q ≤ 17). A reader cannot verify these from this paper alone. Nothing is claimed about a family of (q+1)/2 − 2-ovoids. The Lean development formalises an abstract cyclic frame with the Proposition 2.3 identities as fields; the battery (layers 1–9) does not show that the formal statements express the prose.
+
+## 12. Acknowledgements and use of AI
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts, to run the prior-art searches, the numerical checks and the verification battery, and to draft this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper, checked each numbered statement against its informal counterpart by hand, and takes responsibility for all content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean formalisation, the paper says so in its verification section.
+
+## References
+
+References keep the draft numbering.
+
+* [1] K. Abdukhalikov, S. Ball, D. Ho, T. Popatia, *Ovoids in the cyclic presentation of PG(3, q)*, arXiv:2410.04126, 2024; Des. Codes Cryptogr. (2025), doi:10.1007/s10623-025-01695-9.
+* [2] B. Bagchi, A. E. Brouwer, H. A. Wilbrink, *Notes on binary codes related to the O(5, q) generalized quadrangle for odd q*, Geom. Dedicata 39 (1991) 339–355.
+* [3] J. Bald, *A parity obstruction for m-ovoids of W(3, q), q odd, and a 3-ovoid of W(3, 9)*, draft, December 2026.
+* [4] J. Bald, *m-ovoids of W(3, q) with m odd for q ≡ 1 (mod 4): new examples, a classification for q = 9, and collineations*, draft, December 2026.
+* [5] J. Bamberg, S. Kelly, M. Law, T. Penttila, *Tight sets and m-ovoids of finite polar spaces*, J. Combin. Theory Ser. A 114 (2007) 1293–1314, doi:10.1016/j.jcta.2007.01.009.
+* [6] J. Bamberg, M. Law, T. Penttila, *Tight sets and m-ovoids of generalised quadrangles*, Combinatorica 29 (2009) 1–17, doi:10.1007/s00493-009-2179-x.
+* [7] B. C. Berndt, R. J. Evans, K. S. Williams, *Gauss and Jacobi Sums*, Wiley, 1998.
+* [8] A. E. Brouwer, C. A. van Eijl, *On the p-rank of the adjacency matrices of strongly regular graphs*, J. Algebraic Combin. 1 (1992) 329–346.
+* [9] D. B. Chandler, P. Sin, Q. Xiang, *The permutation action of finite symplectic groups of odd characteristic on their standard modules*, J. Algebra 318 (2007) 871–892.
+* [10] A. Cossidente, C. Culbert, G. L. Ebert, G. Marino, *On m-ovoids of W₃(q)*, Finite Fields Appl. 14 (2008) 76–84, doi:10.1016/j.ffa.2006.04.001.
+* [11] The FLINT team, *FLINT: Fast Library for Number Theory*, https://flintlib.org; used through python-flint.
+* [12] The FPLLL development team, *fplll, a lattice reduction library*, https://github.com/fplll/fplll; used through fpylll 0.6.4.
+* [13] N. Hamada, *The rank of the incidence matrix of points and d-flats in finite geometries*, J. Sci. Hiroshima Univ. Ser. A-I 32 (1968) 381–396.
+* [14] M. Kiermaier, K.-U. Schmidt, A. Wassermann, *Designs in finite classical polar spaces*, Des. Codes Cryptogr. (2024), doi:10.1007/s10623-024-01491-x; arXiv:2403.11188.
+* [15] B. D. McKay, A. Piperno, *Practical graph isomorphism, II*, J. Symbolic Comput. 60 (2014) 94–112; used through pynauty.
+* [16] V. R. T. Pantangi, P. Sin, *Smith and critical groups of polar graphs*, J. Combin. Theory Ser. A (2019), doi:10.1016/j.jcta.2019.05.008; arXiv:1706.08175.
+* [17] L. Perron, F. Didier, *CP-SAT, Google OR-Tools*, https://developers.google.com/optimization/cp/cp_solver.
+* [18] P. Sin, *Smith normal forms of incidence matrices*, Sci. China Math. 56 (2013), doi:10.1007/s11425-013-4643-8.
+* [19] A. Wassermann, *Solving the market split problem with lattice enumeration*, arXiv:2508.08702, 2025.
+* [20] U. Fincke, M. Pohst, *Improved methods for calculating vectors of short length in a lattice, including a complexity analysis*, Math. Comp. 44 (1985) 463–471.
+
+VERIFICATION RECORD (verbatim):
+
+# VERIFICATION — PaperMOvoidC
+
+Pinned revision: `PAPER.md` of revision r6 (final; sha256 in `records/frozen_revision_r6.txt`);
+Lean tree commit `915e21a9f52f6ac6479d04ad8085160a090c76bd` (battery at `ee29ea98959bae8a20cfbd3ead7aed84bfde4679`,
+records `records/battery_ee29ea9/`; `915e21a` is a comment-only docstring commit (after `354a496`, which fixed the `A_mul_x1`
+and `5q+10` docstrings, and the coset_nearest docstring) on which `gate.sh` and `tests/tamper.sh` were re-run; earlier pin history:
+first pin `02c95037453f2ea6acb3888968b8ff299f590b7f` 16:52–17:03 UTC, where layer 6 reported two
+unused hypotheses of `thm64_total` and layer 7 two linter warnings; `thm64_total` was restated
+without hypotheses, `bridge_thm64_total` added, and the full battery re-run at `ee29ea9`
+17:05–17:19 UTC). Lean 4.25.0 with Mathlib
+v4.25.0; modules `MOvoidC`, `MOvoidC.Cyclic`, `MOvoidC.Arithmetic`, `MOvoidC.Bridge`; 361 lines
+in four files (`Cyclic.lean` 254, `Arithmetic.lean` 38, `Bridge.lean` 66, `MOvoidC.lean` 3;
+27 distinct theorem/lemma declarations, 21 required gate declarations; 361 lines).
+
+## Lean (layers 1–9; `records/battery_ee29ea9/`)
+
+| check | result |
+|---|---|
+| `lake build MOvoidC` | exit 0, modules `MOvoidC`, `MOvoidC.Cyclic`, `MOvoidC.Arithmetic`, `MOvoidC.Bridge` |
+| `gate.sh` | PASS (21 declarations, standard axioms only); sweep of all `MOvoidC` constants standard |
+| axioms of the headline declarations | `propext`, `Classical.choice`, `Quot.sound` only; no `sorryAx` |
+| `tests/tamper.sh` (six planted statement defects) | 6/6 rejected, tree restored |
+| theorem statements audited | 35 statement records = 27 distinct theorem/lemma declarations plus 8 bridge lemmas listed twice by the statement builder |
+| conclusion mutations (layer 4) | 143 mutants: 141 rejected by error, 0 by heartbeat timeout, **2 SURVIVED**, 0 unattributed: `M_pos` (`0 < M q` → `1 < M q`, still true) and `cube_term_ge` (`1 ≤ (2x−1)²` → `1 ≤ (3x−1)²`, still true); both benign, the mutated conclusions are true statements |
+| contradiction probe (layer 5) | no contradictions detected: 0 contradictory, 26 probed ok, 9 without hypotheses, 0 invalid, 0 timeout |
+| hypothesis ablation (layer 6) | 38 jobs: 38 needed, 0 unused, 0 skipped, 0 timeout, bad controls 0 |
+| linter (layer 7) | 0 warnings in 4 files (library and scratch) |
+| satisfiability (layer 8) | 35 statement records: 14 SAT-CERTIFIED (hypothesis-free: `cor65_mult`, `thm64_total`, `bridge_thm64_total`, `cube_dist`, `cube_dist_eq_iff`, `bridge_cube_dist`, `bridge_cube_dist_eq_iff`, `sq_eq_one_iff_binary`, `cube_term_ge`, `M_pos`, `e0_sum`, `J_mulVec_e0`), 21 unresolved (15 distinct declarations: the bridge theorems carrying a `G : CycFrame q` binder, `thm64_mult`, `sum_T_mulVec`, `A_one`, `sum_A_mulVec`, `card_of_solution`, `eigen_mult_arith`, `A_mul_x1`, `coset_solutions`, `coset_nearest`), 0 stmt-invalid; unresolved is recorded as unresolved, not as a pass |
+| bridge inventory (layer 9) | 12 notions, 1 flagged has-bridge, 11 flagged no-bridge by the heuristic (which does not see the explicit `Bridge.lean` bridges) |
+
+**What the Lean development proves.** `CycFrame q` (`Cyclic.lean:38`) carries `M = 10(q+1)`
+classes, the matrix `T` over ℤ with the identities of Section 2, Proposition 2.3 and the proof of Proposition 4.1(a) as fields (the 2-rank input rank₂(A₀)=g+1 is taken from [3] for general q) (`T_symm`,
+`T_one`, `T_sq`, `T_trace`), `A = T + q•1`, `IsSol m x := A *ᵥ x = m(q+1)1`, `IsBinary`,
+`e0`, `oneVec` and `x1 α β`. Proved: `sum_T_mulVec` and `sum_A_mulVec` (the row-sum identity
+Σ_b (A x)_b = (q+1)² Σ x), `card_of_solution` (Σ x = 10m for any integer solution — the weight
+step); `eigen_mult_arith` (f = 5q+9, n = 5q from the trace equation); `A_mul_x1` (x₁ satisfies
+A x₁ = (q+1)1) and `coset_solutions` (the solutions are the coset m x₁ + ker A) — Proposition
+4.1(a); `cube_dist`, `cube_dist_eq_iff`, `coset_nearest` (Σ(2x_i−1)² ≥ M with equality iff x is
+0/1) — Proposition 4.1(b); `thm64_mult` and `thm64_total` (Theorem 6.4 multiplicities sum to
+f+1 and f−c−q² ≥ q), `cor65_mult` (Corollary 6.5 multiplicities sum to 5q+10). `Bridge.lean`
+gives the layer-10 bridges (3 definitions and 9 bridge lemmas).
+
+**What is not proved in Lean.** No instance of the cyclic model or of W(3,q) is constructed and
+no satisfiability witness for `CycFrame q` is given; the construction of GF(q⁴), τ, T and the
+classes and the equivalence of Lemma 2.2 are prose; Propositions 2.4, 2.6, 2.7 and Lemma 2.5 are
+prose; Proposition 3.1 and Remark 3.2 (Gauss sums) are prose; the determinant-index argument
+(Proposition 4.2) is prose; the existence of α, β with αK + β(q+1) = 1 is a hypothesis; the
+Smith normal forms (Theorem 6.4, Corollary 6.5) and the rank computations (Theorem 6.1,
+Propositions 6.2, 6.3) are prose — only the multiplicity arithmetic is formalised; all numerical
+statements are reproduced computation, cited or heuristic.
+
+## Reproduced computations (`records/repro/`, `REPRO.md`, `NUMBERS.md`)
+
+- Supplement zip sha256 `d2014ce3…` freshly unpacked: `SHA256SUMS` 203/203 OK (204 files).
+- `checks.py`: ALL CHECKS PASSED (40 checks). `lat5.py enum 13 2` (22 solutions, 6 orbits), `13 3` (0 solutions, 3 s), `13 4`
+  (1126 solutions, 82 orbits, 34 s), `13 5` (560 solutions, 14 Γ-orbits of length 40, 216 s);
+  `post.py`; `export.py 13 5`; `verify.c` on the 14 representatives (all VERIFIED);
+  `invariants.py 13 5` (14 different invariants); `detL.py 13 17`, `detL3.py 13 17 37 53 73 97`,
+  `local_snf.py 3^1 5^1 7^1 3^2 11^1 13^1`, `full_det.py 3^1 5^1 7^1` (all PASS; common entries
+  equal to the shipped files); `stickelberger_check.py` PASS; `snf_proof_check.py 3 5 7` PASS;
+  `rank_check.py 3 5 7 11`; `rank_check_model.py 13 17`; `latmodel.py cyc_q13_j5.txt 2` (22
+  two-ovoids); `latmodel.py grp_q13_DS.txt 5` (0 solutions complete); `prune_search.py
+  cyc_q17_j5.txt 7 0.7` (finds a 7-ovoid).
+- Fresh lattice bases (stored `.npy` removed): regenerated bases byte-identical to the stored ones.
+  of the 202 files in ext5, 196 are byte-identical, 3 enum JSONs differ only in timing/nodes, 3 determinant
+  JSONs only in the subset of q (common entries equal); the fresh copy adds the build artifact `verify`; the 2 parent files
+  (SHA256SUMS, reading_notes.md) are unchanged (204 files in all).
+- Freshly run enumerations: q = 13 m = 2, 3, 4, 5, 6, 7; q = 17 m = 2, 3, 4, 5 (m = 5 twice, two
+  bases). Orbit counts matched (13 4: 82; 13 5: 14; 13 6: 1009; 13 7: 416; 17 2: 6; 17 4: 50).
+  Reported in the supplement, not freshly run: q = 17 m ≥ 6, q = 37, `stab.py` (nauty), the
+  parallel tempering runs, `local_snf.py 17^1`, the model runs behind Table 6.
+- Long enumerations on the compute host: `lat5.py enum 13 7` → 16280 solutions, 416 Γ-orbits
+  (398 of size 40, 18 of size 20), 1167 s, class lists equal to the shipped `classes_q13_m7.json`;
+  `export.py 13 7` and `verify.c` on all 416 representatives → 416/416 VERIFIED (7-ovoid, 2380
+  lines). `lat5.py enum 17 5` and `lat5.py enum 17 5` with `LATFILE=lat_q17_bkz24.npy` → both 0 solutions
+  (2288 s, 2197 s); `latmodel.py cyc_q17_j5.txt 5` (line-equation basis) → 0 solutions complete
+  (1794 s).
+- Independent re-implementation `checks/independent_check.py` (no supplement import): ALL
+  INDEPENDENT CHECKS PASSED — the 14 classes satisfy the point-⊥ criterion on all 2380 points;
+  560 solutions in 14 Γ-orbits; q=13,17 ranks/N₁; exact integer Gram determinant = (q+1)·2^{5q}·q^{N₁};
+  Table 4; Theorem 6.1 and 6.4 formulas against `full_det.json`/`local_snf.json`.
+- Not re-run: the q=17, m ≥ 6 and q=37 enumerations (not in the supplement either); `stab.py`
+  (nauty) and the parallel tempering runs; `local_snf.py 17^1` (56 min; the q=17 invariant
+  factors are checked from the shipped table in the independent check).
+
+## Layers 10–15
+
+Layer 10: `Bridge.lean` — 3 definitions (`bridge_IsSol`, `bridge_IsBinary`, `bridge_A`) and 9
+bridge lemmas. Layer 11: `namecheck.py` exit 0 (31 line anchors resolve to declaration lines, all
+backticked Lean names exist at the pin; `STATEMENT_SHEET.md`). Layer 12: independent full-remit
+reviews by other model families on one frozen revision, concurrently dispatched;
+`REVIEW_TRIAGE.md`. Layer 13: blind restatement from a prose extract by an independent model
+(`LAYER13_BLIND.md`, `layer13/`, `records/PaperMOvoidCBlind.lean`: 10 statements, 0 errors, 10
+sorry warnings). Layer 14: `LAYER14.md`. Layer 15: `LAYER15_CLAIMS.md`.
+
+
+STATEMENT SHEET (paper <-> Lean correspondence):
+
+# STATEMENT SHEET — PaperMOvoidC (paper ↔ Lean correspondence, pin `915e21a`)
+
+Pinned tree: `lean/` (commit `915e21a1...`; the battery ran at `ee29ea989...`; `915e21a` is comment-only (docstrings); modules `MOvoidC.Cyclic`, `MOvoidC.Arithmetic`, `MOvoidC.Bridge`, root `MOvoidC.lean`, 361 lines in the four files). Every Lean declaration named below exists at the pinned commit; line anchors are in `PAPER.md` §9.
+
+## Formalised (Lean)
+
+`CycFrame q` (`Cyclic.lean:38`): an abstract cyclic model of `W(3,q)` as in Section 2 of the
+paper — `M = 10(q+1)` classes (`M q`, `K q`), a matrix `T : Matrix (Fin (M q)) (Fin (M q)) ℤ`
+with the identities of Section 2, Proposition 2.3 and the proof of Proposition 4.1(a) as fields: `T_symm : Tᵀ = T`, `T_one : T *ᵥ 1 = (q²+q+1)1`,
+`T_sq : T * T = q² • 1 + (K(q+1)) • J`, `T_trace : trace T = q²+10q+1`; `hq : 2 ≤ q`.
+`A = T + q•1` (`Cyclic.lean:54`), `IsSol m x := A *ᵥ x = m(q+1)1` (`Cyclic.lean:58`),
+`IsBinary x := ∀ i, x i = 0 ∨ x i = 1` (`Cyclic.lean:62`), `e0 q` (`Cyclic.lean:65`),
+`oneVec q` (`Cyclic.lean:68`), `x1 α β := α • ((T − q•1) *ᵥ e0) + β • oneVec` (`Cyclic.lean:136`).
+The structure is not shown to be inhabited in Lean and no instance of `W(3,q)` is constructed.
+
+| paper item | Lean declaration | statement |
+|---|---|---|
+| Lemma 2.2 / weight identity | `sum_T_mulVec` (`Cyclic.lean:78`), `sum_A_mulVec` (`Cyclic.lean:105`), `card_of_solution` (`Cyclic.lean:117`) | `∑_b (A *ᵥ x)_b = (q+1)² ∑_i x_i`; `IsSol m x → ∑ x_i = 10m` |
+| Proposition 2.3, multiplicities | `eigen_mult_arith` (`Cyclic.lean:130`) | `0 < q → f+n = 10q+9 → (q²+q+1)+qf−qn = q²+10q+1 → f = 5q+9 ∧ n = 5q` |
+| Proposition 4.1(a) explicit x₁ | `A_mul_x1` (`Cyclic.lean:147`) | `αK + β(q+1) = 1 → A *ᵥ x1 α β = (q+1)1` |
+| Proposition 4.1(a) coset | `coset_solutions` (`Cyclic.lean:183`) | `αK + β(q+1) = 1 → (IsSol m x ↔ A *ᵥ (x − m • x1 α β) = 0)` |
+| Proposition 4.1(b) distance | `cube_dist` (`Cyclic.lean:213`), `cube_dist_eq_iff` (`Cyclic.lean:229`) | `M ≤ ∑ (2x_i−1)²`, equality iff `IsBinary x` |
+| Proposition 4.1(b) nearest | `coset_nearest` (`Cyclic.lean:247`) | both of the above for any solution `IsSol m y` (the hypothesis is not used in the conclusion) |
+| Theorem 6.4 multiplicities | `thm64_mult` (`Arithmetic.lean:20`), `thm64_total` (`Arithmetic.lean:35`) | for `3 ≤ q`, `2f = q(q+1)²`, `6c = q(q+1)(q+2)`: `(c+1)+(f−c−q²)+(q²−1)+1 = f+1` and `q ≤ f−c−q²`; `thm64_total` is the telescoping sum identity for all integers q, f, c |
+| Corollary 6.5 multiplicities | `cor65_mult` (`Arithmetic.lean:30`) | `(n1+1)+(5q−n1)+8+1 = 5q+10` |
+| layer 10 bridges | `bridge_IsSol` (`Bridge.lean:18`), `bridge_IsBinary` (`Bridge.lean:22`), `bridge_A` (`Bridge.lean:25`), `bridge_card_of_solution` (`Bridge.lean:27`), `bridge_A_mul_x1` (`Bridge.lean:30`), `bridge_coset_solutions` (`Bridge.lean:34`), `bridge_cube_dist` (`Bridge.lean:39`), `bridge_cube_dist_eq_iff` (`Bridge.lean:42`), `bridge_coset_nearest` (`Bridge.lean:46`), `bridge_eigen_mult_arith` (`Bridge.lean:52`), `bridge_thm64_mult` (`Bridge.lean:57`), `bridge_thm64_total` (`Bridge.lean:62`) | restatements under prose names |
+
+## Not formalised
+
+The construction of the cyclic model (GF(q⁴), θ, τ, T, the classes, the equivalence of Lemma 2.2);
+Propositions 2.4, 2.6, 2.7; Lemma 2.5; Proposition 3.1 and Remark 3.2 (Gauss sums); the determinant-index
+argument of Proposition 4.2; the existence of α, β with αK + β(q+1) = 1; the Smith normal forms
+(Theorem 6.4, Corollary 6.5) and the rank computations (Propositions 6.2, 6.3, Theorem 6.1); all
+numerical statements (Theorems 1.1, 5.1, 5.2, Tables 1–6) — reproduced computation, cited or heuristic;
+Heuristic 4.3; Section 7; Section 8.
+
+## Status labels used in the paper
+
+Lean; reproduced computation; cited; prose; heuristic.
+
+
+LEAN SOURCES (pinned commit; read the statements and check what is actually claimed):
+
+
+
+--- lean/MOvoidC/Cyclic.lean ---
+import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Trace
+
+/-!
+# `MOvoidC.Cyclic`: the cyclic model of W(3,q) — coset and cube arithmetic
+
+An abstract finite model of the cyclic classes: the matrix `T` of the cyclic model
+(`M = 10(q+1)` classes) with the identities of Section 2, Proposition 2.3 and the proof of
+Proposition 4.1(a) (`T` symmetric, row sums `q^2+q+1`, `T^2 = q^2 I + K(q+1) J`, trace `q^2+10q+1`).
+Proved here:
+* `sum_A_mulVec`, `card_of_solution`: every integer solution of `(T+qI)x = m(q+1)1` has
+  weight `sum x = 10 m` (a weight identity for integer solutions of the frame equation);
+* `eigen_mult_arith`: the multiplicities `f = 5q+9`, `n = 5q` from two scalar trace equations
+  (not linked to the frame);
+* `A_mul_x1` (given `T_sq` as a field): Proposition 4.1(a), the explicit solution
+  `x1 = alpha (T - qI) e0 + beta 1`;
+* `coset_solutions`: the integer solutions are exactly the coset `m x1 + L`, `L = ker A`;
+* `cube_dist`, `cube_dist_eq_iff`, `coset_nearest`: the universal lower bound and equality
+  test of Proposition 4.1(b) (no attainment claim).
+-/
+
+open Finset Matrix
+open scoped BigOperators
+
+namespace MOvoidC
+
+/-- `M = 10(q+1)`, the number of classes. -/
+def M (q : ℕ) : ℕ := 10 * (q + 1)
+
+/-- `K = (q^2+1)/10`, the size of a class. -/
+def K (q : ℕ) : ℕ := (q * q + 1) / 10
+
+/-- A finite cyclic model of `W(3,q)` as in Section 2 of the paper: `M` classes and the
+matrix `T` with the identities of Proposition 2.3. -/
+structure CycFrame (q : ℕ) where
+  hq : 2 ≤ q
+  T : Matrix (Fin (M q)) (Fin (M q)) ℤ
+  T_symm : Tᵀ = T
+  T_one : T *ᵥ (fun _ => (1 : ℤ)) = fun _ => ((q : ℤ) ^ 2 + (q : ℤ) + 1)
+  T_sq : T * T = (q : ℤ) ^ 2 • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ)
+      + (((K q : ℤ) * ((q : ℤ) + 1)) • (Matrix.of fun _ _ => (1 : ℤ)))
+  T_trace : Matrix.trace T = (q : ℤ) ^ 2 + 10 * (q : ℤ) + 1
+
+namespace CycFrame
+
+variable {q : ℕ} (G : CycFrame q)
+
+lemma M_pos (q : ℕ) : 0 < M q := by unfold M; omega
+
+/-- `A = T + q I`. -/
+def A : Matrix (Fin (M q)) (Fin (M q)) ℤ :=
+  G.T + (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ)
+
+/-- The indicator vector `x` solves the model equations for `m`. -/
+def IsSol (m : ℕ) (x : Fin (M q) → ℤ) : Prop :=
+  G.A *ᵥ x = fun _ => (m : ℤ) * ((q : ℤ) + 1)
+
+/-- `x` is a 0/1 vector. -/
+def IsBinary {q : ℕ} (x : Fin (M q) → ℤ) : Prop := ∀ i, x i = 0 ∨ x i = 1
+
+/-- The first standard basis vector (index 0), written without a `NeZero` instance. -/
+def e0 (q : ℕ) : Fin (M q) → ℤ := fun i => if i.val = 0 then 1 else 0
+
+/-- The constant-1 vector. -/
+def oneVec (q : ℕ) : Fin (M q) → ℤ := fun _ => 1
+
+lemma e0_sum (q : ℕ) : (∑ j : Fin (M q), e0 q j) = 1 := by
+  rw [Finset.sum_eq_single (⟨0, by unfold M; omega⟩ : Fin (M q))]
+  · simp [e0]
+  · intro j _ hj
+    have hj0 : j.val ≠ 0 := fun h => hj (Fin.ext h)
+    simp [e0, hj0]
+  · simp
+
+lemma sum_T_mulVec (x : Fin (M q) → ℤ) :
+    (∑ b : Fin (M q), (G.T *ᵥ x) b)
+      = ((q : ℤ) ^ 2 + (q : ℤ) + 1) * (∑ i : Fin (M q), x i) := by
+  have hcol : ∀ i : Fin (M q), (∑ b : Fin (M q), G.T b i) = (q : ℤ) ^ 2 + (q : ℤ) + 1 := by
+    intro i
+    have hrow := congr_fun G.T_one i
+    simp only [Matrix.mulVec, dotProduct, mul_one] at hrow
+    rw [← hrow]
+    refine Finset.sum_congr rfl (fun b _ => ?_)
+    have hh := congr_fun (congr_fun G.T_symm i) b
+    simpa [Matrix.transpose_apply] using hh
+  simp only [Matrix.mulVec, dotProduct]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_mul]
+  rw [Finset.sum_congr rfl (fun i _ => by rw [hcol i])]
+  rw [← Finset.mul_sum]
+
+lemma A_one : G.A *ᵥ oneVec q = fun _ => ((q : ℤ) + 1) ^ 2 := by
+  funext b
+  have h1 : (G.A *ᵥ oneVec q) b = (G.T *ᵥ oneVec q) b + (q : ℤ) * (oneVec q b) := by
+    simp [A, Matrix.add_mulVec, Matrix.smul_mulVec]
+  rw [h1]
+  have h2 : (G.T *ᵥ oneVec q) b = (q : ℤ) ^ 2 + (q : ℤ) + 1 := congr_fun G.T_one b
+  rw [h2]
+  simp [oneVec]
+  ring
+
+lemma sum_A_mulVec (x : Fin (M q) → ℤ) :
+    (∑ b : Fin (M q), (G.A *ᵥ x) b)
+      = ((q : ℤ) + 1) ^ 2 * (∑ i : Fin (M q), x i) := by
+  have hsplit : ∀ b : Fin (M q), (G.A *ᵥ x) b = (G.T *ᵥ x) b + (q : ℤ) * x b := by
+    intro b
+    simp [A, Matrix.add_mulVec, Matrix.smul_mulVec]
+  simp_rw [hsplit, Finset.sum_add_distrib]
+  rw [G.sum_T_mulVec x, ← Finset.mul_sum]
+  ring
+
+/-- Lemma 2.2 + first step of Proposition 2.6(a): every integer solution of
+`(T+qI)x = m(q+1)1` has `sum x = 10 m`. -/
+theorem card_of_solution {m : ℕ} {x : Fin (M q) → ℤ} (h : G.IsSol m x) :
+    (∑ i : Fin (M q), x i) = 10 * (m : ℤ) := by
+  have hsum := G.sum_A_mulVec x
+  rw [h] at hsum
+  have hL : (∑ _b : Fin (M q), (m : ℤ) * ((q : ℤ) + 1))
+      = ((q : ℤ) + 1) ^ 2 * (10 * (m : ℤ)) := by
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, M, nsmul_eq_mul]
+    push_cast; ring
+  rw [hL] at hsum
+  exact mul_left_cancel₀ (by positivity : ((q : ℤ) + 1) ^ 2 ≠ 0) hsum.symm
+
+/-- Proposition 2.3: the multiplicities of the eigenvalues `q` and `-q` of `T` from the
+trace identity, with `f + n = M - 1` and `tr T = (q^2+q+1) + q f - q n`. -/
+theorem eigen_mult_arith {f n : ℤ} (hq : 0 < q) (hsum : f + n = 10 * q + 9)
+    (htr : ((q : ℤ) ^ 2 + q + 1) + q * f + (-q) * n = (q : ℤ) ^ 2 + 10 * q + 1) :
+    f = 5 * q + 9 ∧ n = 5 * q := by
+  constructor <;> nlinarith
+
+/-- `x1 = alpha (T - qI) e0 + beta 1`, the explicit weighted 1-ovoid of Proposition 4.1(a). -/
+def x1 (α β : ℤ) : Fin (M q) → ℤ :=
+  α • ((G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ)) *ᵥ e0 q)
+    + β • oneVec q
+
+lemma J_mulVec_e0 (q : ℕ) :
+    (Matrix.of (fun (_ _ : Fin (M q)) => (1 : ℤ)) : Matrix (Fin (M q)) (Fin (M q)) ℤ) *ᵥ e0 q
+      = oneVec q := by
+  funext b
+  simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, one_mul, oneVec]
+  simpa [oneVec] using e0_sum q
+
+lemma A_mul_x1 {α β : ℤ} (hαβ : α * (K q : ℤ) + β * ((q : ℤ) + 1) = 1) :
+    G.A *ᵥ G.x1 α β = fun _ => ((q : ℤ) + 1) := by
+  -- the key matrix factorisation A (T - qI) = K(q+1) J
+  have hfactor : G.A * (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ))
+      = ((K q : ℤ) * ((q : ℤ) + 1)) • (Matrix.of fun _ _ => (1 : ℤ)) := by
+    have h1 : G.T * (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ))
+        = G.T * G.T - (q : ℤ) • G.T := by
+      rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one]
+    have h2 : ((q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ)) *
+          (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ))
+        = (q : ℤ) • G.T - ((q : ℤ) ^ 2) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ) := by
+      rw [Matrix.smul_mul, Matrix.one_mul, smul_sub, smul_smul]
+      simp [sq]
+    calc G.A * (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ))
+        = G.T * (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ))
+            + ((q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ)) *
+              (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ)) := by
+          rw [A, Matrix.add_mul]
+      _ = G.T * G.T - (q : ℤ) • G.T + ((q : ℤ) • G.T - ((q : ℤ) ^ 2) • 1) := by
+          rw [h1, h2]
+      _ = ((K q : ℤ) * ((q : ℤ) + 1)) • (Matrix.of fun _ _ => (1 : ℤ)) := by
+          rw [G.T_sq]; abel
+  have hx : G.A *ᵥ G.x1 α β
+      = α • ((G.A * (G.T - (q : ℤ) • (1 : Matrix (Fin (M q)) (Fin (M q)) ℤ))) *ᵥ e0 q)
+        + β • (G.A *ᵥ oneVec q) := by
+    simp only [x1, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_mulVec]
+  rw [hx, hfactor]
+  funext b
+  have hJ : ((Matrix.of (fun (_ _ : Fin (M q)) => (1 : ℤ)) : Matrix (Fin (M q)) (Fin (M q)) ℤ) *ᵥ e0 q) b = 1 := by
+    rw [J_mulVec_e0 q]; rfl
+  have hA1 : (G.A *ᵥ oneVec q) b = ((q : ℤ) + 1) ^ 2 := by rw [G.A_one]
+  simp only [Matrix.mulVec_smul, Matrix.mulVec_add, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+    Matrix.smul_mulVec, hJ, mul_one, hA1]
+  linear_combination ((q : ℤ) + 1) * hαβ
+
+/-- Proposition 4.1(a): the integer solutions are exactly the coset `m x1 + L`, `L = ker A`. -/
+theorem coset_solutions {α β : ℤ} (hαβ : α * (K q : ℤ) + β * ((q : ℤ) + 1) = 1)
+    (m : ℕ) (x : Fin (M q) → ℤ) :
+    G.IsSol m x ↔ G.A *ᵥ (x - (m : ℤ) • G.x1 α β) = 0 := by
+  have hx1 := G.A_mul_x1 hαβ
+  constructor
+  · intro h
+    rw [Matrix.mulVec_sub, Matrix.mulVec_smul, h, hx1]
+    funext b; simp
+  · intro h
+    have h' : G.A *ᵥ x = G.A *ᵥ ((m : ℤ) • G.x1 α β) := by
+      calc G.A *ᵥ x
+          = G.A *ᵥ ((m : ℤ) • G.x1 α β) + G.A *ᵥ (x - (m : ℤ) • G.x1 α β) := by
+              rw [← Matrix.mulVec_add, add_sub_cancel]
+        _ = G.A *ᵥ ((m : ℤ) • G.x1 α β) := by rw [h, add_zero]
+    show G.A *ᵥ x = fun _ => (m : ℤ) * ((q : ℤ) + 1)
+    rw [h', Matrix.mulVec_smul, hx1]
+    funext b
+    simp [oneVec, mul_comm, mul_left_comm]
+
+/-! ### Proposition 4.1(b): the distance to the centre of the cube -/
+
+lemma cube_term_ge (x : ℤ) : (1 : ℤ) ≤ (2 * x - 1) ^ 2 := by
+  have h : 0 ≤ x * (x - 1) := by
+    by_cases hx : 1 ≤ x
+    · exact mul_nonneg (by omega) (by omega)
+    · have hx2 : x ≤ 0 := by omega
+      exact mul_nonneg_of_nonpos_of_nonpos hx2 (by omega)
+  nlinarith
+
+/-- `4 |x - 1/2|^2 = sum (2x_i - 1)^2 >= M` for every integer vector. -/
+theorem cube_dist (x : Fin (M q) → ℤ) :
+    (M q : ℤ) ≤ ∑ i : Fin (M q), (2 * x i - 1) ^ 2 := by
+  calc (M q : ℤ) = ∑ _i : Fin (M q), (1 : ℤ) := by simp
+    _ ≤ ∑ i : Fin (M q), (2 * x i - 1) ^ 2 :=
+        Finset.sum_le_sum (fun i _ => cube_term_ge (x i))
+
+lemma sq_eq_one_iff_binary (x : ℤ) : (2 * x - 1) ^ 2 = 1 ↔ x = 0 ∨ x = 1 := by
+  constructor
+  · intro h
+    have h0 : x * (x - 1) = 0 := by nlinarith
+    rcases mul_eq_zero.mp h0 with h1 | h1
+    · left; exact h1
+    · right; omega
+  · rintro (rfl | rfl) <;> norm_num
+
+/-- Equality in Proposition 4.1(b) holds exactly for 0/1 vectors. -/
+theorem cube_dist_eq_iff (x : Fin (M q) → ℤ) :
+    (∑ i : Fin (M q), (2 * x i - 1) ^ 2) = (M q : ℤ) ↔ IsBinary x := by
+  constructor
+  · intro h i
+    have hnonneg : ∀ j ∈ (Finset.univ : Finset (Fin (M q))),
+        (0 : ℤ) ≤ (2 * x j - 1) ^ 2 - 1 := fun j _ => by linarith [cube_term_ge (x j)]
+    have hzero : ∑ j : Fin (M q), ((2 * x j - 1) ^ 2 - 1) = 0 := by
+      rw [Finset.sum_sub_distrib, h]; simp
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hzero i (Finset.mem_univ i)
+    have := (sq_eq_one_iff_binary (x i)).mp (by linarith)
+    exact this
+  · intro hb
+    have h1 : ∀ i, (2 * x i - 1) ^ 2 = 1 := fun i => (sq_eq_one_iff_binary (x i)).mpr (hb i)
+    simp [h1]
+
+/-- The universal bound and equality test of Proposition 4.1(b): `Σ (2y_i-1)² ≥ M` for every
+integer vector, with equality iff `y` is 0/1.  The hypothesis `_hy` (that `y` solves the model
+equations) is not used; the statement does not assert attainment by a coset. -/
+theorem coset_nearest (m : ℕ) (y : Fin (M q) → ℤ) (_hy : G.IsSol m y) :
+    (M q : ℤ) ≤ ∑ i : Fin (M q), (2 * y i - 1) ^ 2 ∧
+      ((∑ i : Fin (M q), (2 * y i - 1) ^ 2) = (M q : ℤ) ↔ IsBinary y) :=
+  ⟨cube_dist y, cube_dist_eq_iff y⟩
+
+end CycFrame
+
+end MOvoidC
+
+
+--- lean/MOvoidC/Arithmetic.lean ---
+import Mathlib.Tactic
+
+/-!
+# `MOvoidC.Arithmetic`: integer identities for the Smith normal forms
+
+The paper's invariant-factor theorems are stated multiplicatively.  Their discrete content is
+the arithmetic of the multiplicities, collected here:
+
+* Theorem 6.4: the non-zero invariant factors of `S_0 = A_0 + (q+1) I` have multiplicities
+  `c+1`, `f - c - q^2`, `q^2 - 1`, `1`, with `f = q(q+1)^2/2`, `c = C(q+2,3)`; they sum to
+  `f+1` and the middle multiplicity is at least `q`.
+* Corollary 6.5: the multiplicities `N_1 + 1`, `5q - N_1`, `8`, `1` of `1, q, 2q, 2q(q+1)`
+  sum to `5q + 10`.
+-/
+
+namespace MOvoidC
+
+/-- Theorem 6.4 multiplicity arithmetic: `(c+1) + (f-c-q^2) + (q^2-1) + 1 = f + 1` and
+`f - c - q^2 >= q` for odd `q >= 3`. -/
+theorem thm64_mult (q f c : ℤ) (hq : 3 ≤ q) (hf : 2 * f = q * (q + 1) ^ 2)
+    (hc : 6 * c = q * (q + 1) * (q + 2)) :
+    (c + 1) + (f - c - q ^ 2) + (q ^ 2 - 1) + 1 = f + 1 ∧ q ≤ f - c - q ^ 2 := by
+  constructor
+  · ring
+  · have h6 : 6 * (f - c - q ^ 2) = q * (q - 1) * (2 * q - 1) := by nlinarith
+    nlinarith [h6, hq]
+
+/-- Corollary 6.5 multiplicity arithmetic: the multiplicities sum to the `5q+10`
+non-zero invariant factors of `T + qI`. -/
+theorem cor65_mult (q n1 : ℤ) :
+    (n1 + 1) + (5 * q - n1) + 8 + 1 = 5 * q + 10 := by ring
+
+/-- The multiplicities of Theorem 6.4 sum to the `f+1` non-zero invariant factors: a
+telescoping identity (it holds for all integers `q, f, c`). -/
+theorem thm64_total (q f c : ℤ) :
+    (c + 1) + (f - c - q ^ 2) + (q ^ 2 - 1) + 1 = f + 1 := by ring
+
+end MOvoidC
+
+
+--- lean/MOvoidC/Bridge.lean ---
+import MOvoidC.Cyclic
+import MOvoidC.Arithmetic
+
+/-!
+# `MOvoidC.Bridge`: layer-10 definition bridges
+
+Restatements of the local definitions and theorems under names that match the prose of the
+paper (the model equation of Lemma 2.2, the 0/1 condition of Proposition 4.1(b), the
+solutions coset of Proposition 4.1(a), the distance to the centre of the cube).
+They connect the local definitions to the prose notions, not to a finite-field model.
+-/
+
+namespace MOvoidC
+
+open Matrix
+
+/-- The model equations `(T + qI) x = m(q+1) 1` of Lemma 2.2. -/
+def bridge_IsSol {q : ℕ} (G : CycFrame q) (m : ℕ) (x : Fin (M q) → ℤ) : Prop :=
+  G.IsSol m x
+
+/-- The 0/1 condition on an indicator vector. -/
+def bridge_IsBinary {q : ℕ} (x : Fin (M q) → ℤ) : Prop := CycFrame.IsBinary x
+
+/-- The matrix `A = T + qI` of Section 4. -/
+def bridge_A {q : ℕ} (G : CycFrame q) : Matrix (Fin (M q)) (Fin (M q)) ℤ := G.A
+
+theorem bridge_card_of_solution {q : ℕ} (G : CycFrame q) {m : ℕ} {x : Fin (M q) → ℤ}
+    (h : bridge_IsSol G m x) : (∑ i, x i) = 10 * (m : ℤ) := G.card_of_solution h
+
+theorem bridge_A_mul_x1 {q : ℕ} (G : CycFrame q) {α β : ℤ}
+    (hαβ : α * (K q : ℤ) + β * ((q : ℤ) + 1) = 1) :
+    bridge_A G *ᵥ G.x1 α β = fun _ => ((q : ℤ) + 1) := G.A_mul_x1 hαβ
+
+theorem bridge_coset_solutions {q : ℕ} (G : CycFrame q) {α β : ℤ}
+    (hαβ : α * (K q : ℤ) + β * ((q : ℤ) + 1) = 1) (m : ℕ) (x : Fin (M q) → ℤ) :
+    bridge_IsSol G m x ↔
+      bridge_A G *ᵥ (x - (m : ℤ) • G.x1 α β) = 0 := G.coset_solutions hαβ m x
+
+theorem bridge_cube_dist {q : ℕ} (x : Fin (M q) → ℤ) :
+    (M q : ℤ) ≤ ∑ i : Fin (M q), (2 * x i - 1) ^ 2 := CycFrame.cube_dist x
+
+theorem bridge_cube_dist_eq_iff {q : ℕ} (x : Fin (M q) → ℤ) :
+    (∑ i : Fin (M q), (2 * x i - 1) ^ 2) = (M q : ℤ) ↔ bridge_IsBinary x :=
+  CycFrame.cube_dist_eq_iff x
+
+theorem bridge_coset_nearest {q : ℕ} (G : CycFrame q) (m : ℕ) (y : Fin (M q) → ℤ)
+    (hy : bridge_IsSol G m y) :
+    (M q : ℤ) ≤ ∑ i : Fin (M q), (2 * y i - 1) ^ 2 ∧
+      ((∑ i : Fin (M q), (2 * y i - 1) ^ 2) = (M q : ℤ) ↔ bridge_IsBinary y) := by
+  simpa [bridge_IsBinary, bridge_IsSol] using G.coset_nearest m y hy
+
+theorem bridge_eigen_mult_arith {q : ℕ} {f n : ℤ} (hq : 0 < q) (hsum : f + n = 10 * q + 9)
+    (htr : ((q : ℤ) ^ 2 + q + 1) + q * f + (-q) * n = (q : ℤ) ^ 2 + 10 * q + 1) :
+    f = 5 * q + 9 ∧ n = 5 * q :=
+  CycFrame.eigen_mult_arith hq hsum htr
+
+theorem bridge_thm64_mult (q f c : ℤ) (hq : 3 ≤ q) (hf : 2 * f = q * (q + 1) ^ 2)
+    (hc : 6 * c = q * (q + 1) * (q + 2)) :
+    (c + 1) + (f - c - q ^ 2) + (q ^ 2 - 1) + 1 = f + 1 ∧ q ≤ f - c - q ^ 2 :=
+  thm64_mult q f c hq hf hc
+
+theorem bridge_thm64_total (q f c : ℤ) :
+    (c + 1) + (f - c - q ^ 2) + (q ^ 2 - 1) + 1 = f + 1 :=
+  thm64_total q f c
+
+end MOvoidC
+
+
+--- lean/MOvoidC.lean ---
+import MOvoidC.Cyclic
+import MOvoidC.Arithmetic
+import MOvoidC.Bridge
+
+
+YOUR REMIT — check all of it, and report findings:
+
+(A) Mathematics. Is every numbered statement TRUE as stated, with its hypotheses? Attack the proofs of
+Lemma 2.1, Lemma 2.2, Proposition 2.3, Proposition 2.4, Lemma 2.5, Proposition 2.6, Proposition 2.7,
+Proposition 3.1, Remark 3.2, Proposition 4.1, Proposition 4.2, Heuristic 4.3, Theorem 5.1, Theorem 5.2,
+Theorem 6.1, Proposition 6.2, Proposition 6.3, Theorem 6.4, Corollary 6.5, the tables 1–6 and the
+statements of Section 7. Look for missing hypotheses (q prime, q ≡ 1 mod 4, q² ≡ −1 mod 5, q odd),
+wrong quantifiers, edge cases, parity and sign slips, unsupported steps, and numbers in the tables or
+prose that do not match the formulas (check for instance det(L)² = (q+1)·2^{5q}·q^{N₁} and
+det(L₀)² = (q+1)·2^{q(q²+1)/2}·q^{C(q+2,3)}, the multiplicities in Theorem 6.4 and Corollary 6.5, the
+N₁ definition and the table values). Check the proof of Theorem 6.1 (the factor (q²+1)/(q+1) and the
+2-adic and q-adic valuations), of Theorem 6.4 (the orders of 1 and y) and of Proposition 6.3.
+
+(B) The Lean <-> paper correspondence. Do the Lean declarations say exactly what the paper claims they
+say? In particular: `sum_A_mulVec` and `card_of_solution` against the weight statement; `eigen_mult_arith`
+against Proposition 2.3; `A_mul_x1` and `coset_solutions` against Proposition 4.1(a); `cube_dist`,
+`cube_dist_eq_iff`, `coset_nearest` against Proposition 4.1(b); `thm64_mult`, `cor65_mult`, `thm64_total`
+against the multiplicity arithmetic of Theorem 6.4 and Corollary 6.5. Does the abstract frame `CycFrame q`
+carry the identities of Proposition 2.3 as fields (is that stated honestly in Sections 1.1–1.2 and 9)?
+The Lean statements are the authority for what is proved; the paper must not claim more. Note any
+mismatch of domain, hypotheses or conclusion.
+
+(C) Labelling and verification record. Every numbered result must carry an accurate label (Lean,
+reproduced computation, cited, prose, heuristic) in the statements, the text, and the status table in
+Section 9. Is any label missing or wrong? Does Section 9 claim any layer or number that VERIFICATION.md
+or the battery record does not support? Are the independent-check and reproduction claims supported by
+what is described?
+
+(D) Numbers and the two-inventory check. Inventory 1: every numbered result against every numbered
+cross-reference (all references resolve to a printed statement of that number and kind; no two statements
+share a number; no residual numbering of the draft survives). Inventory 2: the records against the paper
+(battery counts, reproduction counts, status table, table values). Does any sentence claim more than the
+records support?
+
+(E) Prior art. Is Section 10 correctly scoped? Is any novelty claim too strong given the cited sources?
+Is the overlap table (Bamberg–Kelly–Law–Penttila, Bamberg–Law–Penttila, Cossidente et al,
+Abdukhalikov–Ball–Ho–Popatia, Pantangi–Sin, Sin, Brouwer–van Eijl, Chandler–Sin–Xiang, Wassermann,
+Kiermaier–Schmidt–Wassermann, companion papers) accurate, and is the coverage-limits paragraph honest?
+The gate marked Lemma 2.1 as EXISTS-FULL and several rows EXISTS-PARTIAL; check that the paper does not
+claim them as new.
+
+(F) Consistency and presentation. Abstract against the body (including word count and no citations),
+tables against the text, references cited in the text and vice versa, the house format rules (British
+spelling, Unicode mathematics in running text, no machine or host names, no version token).
+
+(G) The computational claims. Are the stated reproduction results coherent with the supplement README and
+with the text: the enumeration counts (q = 13: m = 3, 4, 5, 7; q = 17: m = 3, 4, 5), the 14 classes and
+their invariants, det(L) and S₀ invariant factors, the q = 37 statements, Table 6?
+
+(H) The interpretation gap. Does the paper say plainly what the Lean battery does not establish, and is
+the blind re-formalisation / definition-bridge / review apparatus described without overclaiming?
+
+OUTPUT FORMAT. Start with one line: "**Verdict: <accept | minor revision | major revision>**" and one
+sentence. Then a numbered list of findings, each: "**F<n> (<major|minor|informational>) — <section>.**
+<what is wrong> <why it matters> <the concrete fix>". Be specific and terse; quote the offending
+phrase. If you find no issue in a category, say so in one line ("Checked: ...; no issue."). Do not invent
+problems; do not praise.

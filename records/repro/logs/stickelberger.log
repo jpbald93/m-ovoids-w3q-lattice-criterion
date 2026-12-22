@@ -1,0 +1,66 @@
+q=13: N1 = 27; invariant factors 1 of T+qI: 28; equal to N1+1
+q=17: N1 = 33; invariant factors 1 of T+qI: 34; equal to N1+1
+q=37: N1 = 67; invariant factors 1 of T+qI: 68; equal to N1+1
+q=53: N1 = 95; invariant factors 1 of T+qI: 96; equal to N1+1
+q=73: N1 = 129; invariant factors 1 of T+qI: 130; equal to N1+1
+q=97: N1 = 169; invariant factors 1 of T+qI: 170; equal to N1+1
+q=13: rank_q(T) = 28, rank_q(T + qI - ((q+1)/10)J) = 27, N1 = 27: as claimed
+q=17: rank_q(T) = 34, rank_q(T + qI - ((q+1)/10)J) = 33, N1 = 33: as claimed
+family q < 1000 (log10 det(L) from det(L)^2 = (q+1) 2^(5q) q^N1, Proposition 6.3):
+  q=13: N1 = 27 = 7q/4 +4.25; log10 det(L) = 25.395; log10 P(q,(q+1)/2) = 4.8
+  q=17: N1 = 33 = 7q/4 +3.25; log10 det(L) = 33.724; log10 P(q,(q+1)/2) = 5.7
+  q=37: N1 = 67 = 7q/4 +2.25; log10 det(L) = 81.170; log10 P(q,(q+1)/2) = 4.7
+  q=53: N1 = 95 = 7q/4 +2.25; log10 det(L) = 122.656; log10 P(q,(q+1)/2) = 0.4
+  q=73: N1 = 129 = 7q/4 +1.25; log10 det(L) = 176.057; log10 P(q,(q+1)/2) = -6.5
+  q=97: N1 = 169 = 7q/4 -0.75; log10 det(L) = 241.878; log10 P(q,(q+1)/2) = -16.5
+  q=113: N1 = 197 = 7q/4 -0.75; log10 det(L) = 288.298; log10 P(q,(q+1)/2) = -25.7
+  q=137: N1 = 237 = 7q/4 -2.75; log10 det(L) = 357.374; log10 P(q,(q+1)/2) = -38.9
+  q=157: N1 = 271 = 7q/4 -3.75; log10 det(L) = 416.798; log10 P(q,(q+1)/2) = -51.8
+  q=173: N1 = 299 = 7q/4 -3.75; log10 det(L) = 465.904; log10 P(q,(q+1)/2) = -63.7
+  q=193: N1 = 333 = 7q/4 -4.75; log10 det(L) = 526.936; log10 P(q,(q+1)/2) = -78.2
+  q=197: N1 = 339 = 7q/4 -5.75; log10 det(L) = 538.318; log10 P(q,(q+1)/2) = -80.2
+  q=233: N1 = 401 = 7q/4 -6.75; log10 det(L) = 651.189; log10 P(q,(q+1)/2) = -109.3
+  q=257: N1 = 441 = 7q/4 -8.75; log10 det(L) = 726.008; log10 P(q,(q+1)/2) = -128.3
+  q=277: N1 = 475 = 7q/4 -9.75; log10 det(L) = 789.774; log10 P(q,(q+1)/2) = -145.5
+  q=293: N1 = 503 = 7q/4 -9.75; log10 det(L) = 842.156; log10 P(q,(q+1)/2) = -160.6
+  q=313: N1 = 537 = 7q/4 -10.75; log10 det(L) = 906.858; log10 P(q,(q+1)/2) = -178.8
+  q=317: N1 = 543 = 7q/4 -11.75; log10 det(L) = 918.855; log10 P(q,(q+1)/2) = -181.5
+  q=337: N1 = 577 = 7q/4 -12.75; log10 det(L) = 984.103; log10 P(q,(q+1)/2) = -200.1
+  q=353: N1 = 605 = 7q/4 -12.75; log10 det(L) = 1037.635; log10 P(q,(q+1)/2) = -216.4
+  q=373: N1 = 639 = 7q/4 -13.75; log10 det(L) = 1103.658; log10 P(q,(q+1)/2) = -235.9
+  q=397: N1 = 679 = 7q/4 -15.75; log10 det(L) = 1182.362; log10 P(q,(q+1)/2) = -258.7
+  q=433: N1 = 741 = 7q/4 -16.75; log10 det(L) = 1304.002; log10 P(q,(q+1)/2) = -296.5
+  q=457: N1 = 781 = 7q/4 -18.75; log10 det(L) = 1383.954; log10 P(q,(q+1)/2) = -320.6
+  q=557: N1 = 951 = 7q/4 -23.75; log10 det(L) = 1726.212; log10 P(q,(q+1)/2) = -430.1
+  q=577: N1 = 985 = 7q/4 -24.75; log10 det(L) = 1795.496; log10 P(q,(q+1)/2) = -452.8
+  q=593: N1 = 1013 = 7q/4 -24.75; log10 det(L) = 1852.216; log10 P(q,(q+1)/2) = -472.2
+  q=613: N1 = 1047 = 7q/4 -25.75; log10 det(L) = 1921.958; log10 P(q,(q+1)/2) = -495.4
+  q=617: N1 = 1053 = 7q/4 -26.75; log10 det(L) = 1934.819; log10 P(q,(q+1)/2) = -499.0
+  q=653: N1 = 1115 = 7q/4 -27.75; log10 det(L) = 2062.153; log10 P(q,(q+1)/2) = -542.5
+  q=673: N1 = 1149 = 7q/4 -28.75; log10 det(L) = 2132.592; log10 P(q,(q+1)/2) = -566.4
+  q=677: N1 = 1155 = 7q/4 -29.75; log10 det(L) = 2145.574; log10 P(q,(q+1)/2) = -570.0
+  q=733: N1 = 1251 = 7q/4 -31.75; log10 det(L) = 2345.193; log10 P(q,(q+1)/2) = -639.3
+  q=757: N1 = 1291 = 7q/4 -33.75; log10 det(L) = 2429.595; log10 P(q,(q+1)/2) = -667.8
+  q=773: N1 = 1319 = 7q/4 -33.75; log10 det(L) = 2487.939; log10 P(q,(q+1)/2) = -688.9
+  q=797: N1 = 1359 = 7q/4 -35.75; log10 det(L) = 2572.794; log10 P(q,(q+1)/2) = -717.9
+  q=853: N1 = 1455 = 7q/4 -37.75; log10 det(L) = 2775.678; log10 P(q,(q+1)/2) = -790.4
+  q=857: N1 = 1461 = 7q/4 -38.75; log10 det(L) = 2788.966; log10 P(q,(q+1)/2) = -794.3
+  q=877: N1 = 1495 = 7q/4 -39.75; log10 det(L) = 2861.372; log10 P(q,(q+1)/2) = -820.2
+  q=937: N1 = 1597 = 7q/4 -42.75; log10 det(L) = 3079.583; log10 P(q,(q+1)/2) = -898.7
+  q=953: N1 = 1625 = 7q/4 -42.75; log10 det(L) = 3139.207; log10 P(q,(q+1)/2) = -921.0
+  q=977: N1 = 1665 = 7q/4 -44.75; log10 det(L) = 3225.848; log10 P(q,(q+1)/2) = -951.8
+  q=997: N1 = 1699 = 7q/4 -45.75; log10 det(L) = 3299.208; log10 P(q,(q+1)/2) = -978.6
+q=13: log10 det(L) from the formula 25.395, from the invariant factors 25.395: equal
+q=17: log10 det(L) from the formula 33.724, from the invariant factors 33.724: equal
+q=37: log10 det(L) from the formula 81.170, from the invariant factors 81.170: equal
+q=53: log10 det(L) from the formula 122.656, from the invariant factors 122.656: equal
+q=73: log10 det(L) from the formula 176.057, from the invariant factors 176.057: equal
+q=97: log10 det(L) from the formula 241.878, from the invariant factors 241.878: equal
+q=13: computed invariant factors of T+qI {'1': 28, '13': 38, '26': 8, '364': 1}: as in Corollary 6.5
+q=17: computed invariant factors of T+qI {'1': 34, '17': 52, '34': 8, '612': 1}: as in Corollary 6.5
+q=37: computed invariant factors of T+qI {'1': 68, '37': 118, '74': 8, '2812': 1}: as in Corollary 6.5
+q=53: computed invariant factors of T+qI {'1': 96, '53': 170, '106': 8, '5724': 1}: as in Corollary 6.5
+q=73: computed invariant factors of T+qI {'1': 130, '73': 236, '146': 8, '10804': 1}: as in Corollary 6.5
+q=97: computed invariant factors of T+qI {'1': 170, '97': 316, '194': 8, '19012': 1}: as in Corollary 6.5
+primes of the family below 1000 with prediction >= 1 at m=(q+1)/2: [13, 17, 37, 53]
+PASS

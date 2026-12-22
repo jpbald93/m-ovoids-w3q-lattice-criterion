@@ -1,0 +1,1664 @@
+Designs in finite classical polar spaces
+Michael Kiermaier∗
+
+Kai-Uwe Schmidt†
+
+Alfred Wassermann‡
+
+arXiv:2403.11188v3 [math.CO] 1 Oct 2025
+
+October 2, 2025
+
+Combinatorial designs have been studied for nearly 200 years. Fifty years
+ago, Cameron, Delsarte, and Ray-Chaudhury started investigating their qanalogs, also known as subspace designs or designs over finite fields.
+Designs can be defined analogously in finite classical polar spaces, too.
+The definition includes the m-regular systems from projective geometry as
+the special case where the blocks are generators of the polar space. The
+first nontrivial such designs for t > 1 were found by De Bruyn and Vanhove in 2012, and some more designs appeared recently in the PhD thesis of
+Lansdown.
+In this article, we investigate the theory of classical and subspace designs
+for applicability to designs in polar spaces, explicitly allowing arbitrary block
+dimensions. In this way, we obtain divisibility conditions on the parameters,
+derived and residual designs, intersection numbers and an analog of Fisher’s
+inequality. We classify the parameters of symmetric designs. Furthermore,
+we conduct a computer search to construct designs of strength t = 2, resulting
+in designs for more than 140 previously unknown parameter sets in various
+classical polar spaces over F2 and F3 .
+
+Keywords. Finite classical polar spaces, design theory, m-regular systems,
+Galois geometries.
+
+∗
+
+Department of Mathematics, University of Bayreuth, 95447 Bayreuth, Germany
+email: michael.kiermaier@uni-bayreuth.de
+homepage: https://mathe2.uni-bayreuth.de/michaelk/
+†
+Department of Mathematics, Paderborn University, 33098 Paderborn, Germany
+‡
+Department of Mathematics
+University of Bayreuth, 95447 Bayreuth, Germany
+email: alfred.wassermann@uni-bayreuth.de
+
+1
+
+1 Introduction
+The classification of non-degenerate sesquilinear and non-singular quadratic forms on
+vector spaces over a finite field gives rise to the finite classical polar spaces. Fixing such
+a form on a finite ambient vector space V , the polar space Q is formed by all subspaces
+of V which are totally isotropic or totally singular. The subspaces of maximal dimension
+are called generators and their dimension is called the rank of Q. The type of the form
+together with the order q of the base field will be called the type Q of Q.
+A set S of generators of Q such that each point of Q is incident with exactly λ
+elements of S is called a λ-spread. The study of these objects goes back to Segre (1965)
+[30]. Segre’s work already contains a generalization replacing the points by subspaces of
+arbitrary dimension t, known as a λ-regular system with regard to (t − 1)-spaces. This
+definition clearly is related to the notion of combinatorial designs [12] and subspace
+designs [8], where the ambient subset (or subspace) lattice has been replaced by the
+subspaces of the polar space Q, and it is covered by Delsarte’s designs in association
+schemes, see Vanhove [32, pp. 39, 81, 193].
+This naturally leads us to the following full adaption of the notion of a design to polar
+spaces. A t-(r, k, λ)Q design is a set D of k-dimensional subspaces of the ambient polar
+space Q of type Q such that every t-dimensional subspace of Q is incident with exactly
+λ elements (called blocks) of D. A design with λ = 1 is called Steiner system. The
+λ-regular systems with regard to the (t − 1)-spaces form the special case k = r.
+Apart from the elementary cases of trivial designs and designs coming from LatinGreek halvings, hitherto only very few concrete constructions of designs in polar spaces
+of strength t ≥ 2 have been known. De Bruyn and Vanhove (2012) constructed designs
+with parameters 2-(3, 3, 2)Ω(3) and 2-(3, 3, 2)Ω− (2) , and showed the non-existence of 2(3, 3, 2)Sp(3) design [15]. In the sequel, Bamberg and Lansdown [3, 26] constructed 2(3, 3, (q + 1)/2)Ω(q) designs for q ∈ {5, 7, 11}. Non-existence results for Steiner systems
+in polar spaces have been shown in [29], see Theorem 20. By the recent non-constructive
+result [35], nontrivial t-(r, k, λ)Q designs exist for all values of t and all types Q, provided
+that k > 21
+2 t and r is large enough.
+In this article, we investigate the theory of classical and subspace designs for their
+applicability to designs in polar spaces. After collecting the required preliminaries in
+Section 2, Section 3 states the definition of a design D in a polar space and gives the
+first basic results, including the supplementary (Lemma 4) and the reduced (Lemma 5)
+design of D. The latter leads to the notion of admissible parameters. In Section 4, we
+construct derived (Theorem 6) and residual (Theorem 7) designs of D. Equations for the
+intersection numbers of D are computed in Section 5 (Theorems 11 and 12) and yield a
+uniqueness result for the Latin-Greek halvings (Lemma 14) in hyperbolic polar spaces.
+In Section 6, we show that the Gram matrix of the point-block incidence matrix of a
+design D of strength t ≥ 2 is related to the adjacency matrix of the collinearity graph of
+the ambient polar space. This leads to an analog of Fisher’s inequality (Theorem 18),
+which in turn yields the classification of all t-(r, r, 1)Ω+ (q) Steiner systems of strength
+t ≥ 2 (Theorem 19) by elementary means. In the computational part in Section 7, we
+construct designs with t = 2 for more than 140 previously unknown parameter sets in
+
+2
+
+various classical polar spaces over F2 and F3 . Among these are the first nontrivial 2designs where the block dimension k is strictly smaller than the rank r of the ambient
+polar space. We conclude the article stating a few open problems and suggestions for
+further research in Section 8.
+
+2 Preliminaries
+Throughout this article, q ≥ 2 will denote a prime power and V a vector space over Fq
+of finite dimension v. The lattice PG(V ) ∼
+= PG(n − 1, q) of all subspaces of V is a finite
+projective space of algebraic dimension n and geometric dimension n − 1. For subspaces
+of projective and polar spaces, the word dimension will always denote the algebraic
+dimension, as the resulting formulas tend to be simpler and closer to the classical theory
+of
+V block designs. The set of all Fq -subspaces of V of dimension k will be denoted by
+k q . Its cardinality is given by the Gaussian binomial coefficient
+ v v−i+1
+Yq
+−1
+
+ 
+ 
+
+for k ∈ {0, . . . , v};
+V
+v
+i
+#
+=
+= i=1 q − 1
+k q
+k q 
+
+0
+otherwise.
+ 
+We will make use of the abbreviation [v]q = v1 q , which is known as the q-analog of the
+number v. The subspaces of algebraic dimension 1 will be called points, of dimension 2
+lines, of dimension 3 planes and dimension v − 1 hyperplanes.
+For a subspace U of V of dimension u, V /U is the ambient vector space of a projective
+space over Fq of dimension v− u. As a consequence, the number of subspaces of V of
+v−u
+dimension k containing U is k−u
+.
+q
+For an introduction to finite polar spaces, we refer to [14, 2]. Table 1 shows all
+classical polar spaces of rank r ≥ 1 over the finite field Fq up to isomorphism. It will
+be convenient to collect all finite classical polar spaces Q which only differ (possibly)
+in their rank r (but not in the type of the underlying form nor the number q) into the
+type Q. The table includes the symbol we will use for the type, as well as a parameter
+ϵ which allows a uniform treatment of all types of polar spaces in counting formulas.
+Note that the Hermitian polar spaces only exist for squares q. For even q, there is
+an isomorphism Ω(2t + 1) ∼
+= Sp(2r, q). For the readers’ convenience, the second last
+column lists an alternative set of symbols that are sometimes found in the literature (for
+example [29]). Each polar space has a natural embedding into a projective geometry
+PG(V ). The column n lists the (algebraic) dimension dim(V ) of this geometry, and
+column G contains the collineation group, see e.g. [10, Section 2.3.5].
+In the following, Q will always denote a finite classical polar space over Fq of rank r ≥
+1, Q will denote its type and ϵ will be its parameter as listed in Table 1. Corresponding
+to the notation
+k will be
+Q for vector spaces, the set of all subspacesrof
+ Q of dimension
+Q
+:=
+denoted by k Q , and its cardinality will be denoted by k Q
+# k Q . Two distinct
+Q
+′
+′
+points P, P ∈ 1 Q are called collinear if the line ⟨P, P ⟩ is contained in Q. For a
+subspace U of the polar space Q, the symbol U ⊥ denotes the orthogonal subspace of U
+
+3
+
+name
+symplectic
+Hermitian
+Hermitian
+hyperbolic
+parabolic
+elliptic
+
+Table 1: Finite classical polar spaces of rank r
+symbol Q
+type Q n
+ϵ
+alternative symbols
+Sp(2r, q)
+Sp(q)
+2r
+0
+Cr
+W2r−1 (q)
+U (2r, q)
+U + (q) 2r
+−1/2 2 A2r−1 H2r−1 (q)
+2A
+U (2r + 1, q)
+U − (q) 2r + 1 +1/2
+H2r (q)
+2r
++
++
+Ω (2r, q)
+Ω (q)
+2r
+−1
+Dr
+Q+
+2r−1 (q)
+Ω(2r + 1, q)
+Ω(q)
+2r + 1 0
+Br
+Q2r (q)
+2D
+Ω− (2r + 2, q) Ω− (q)
+2r + 2 +1
+Q−
+r+1
+2r+1 (q)
+
+G
+PΓSp2r (q)
+√
+PΓU2r ( q)
+√
+PΓU2r+1 ( q)
+PΓO+
+2r (q)
+PΓO2r+1 (q)
+PΓO−
+2r+2 (q)
+
+in V with respect to the underlying form. Note that dim(U ) + dim(U ⊥ ) = n, and for all
+subspaces U of Q we have U ⊆ U ⊥ .
+A hyperplane H of the ambient vector space V is either degenerate or non-degenerate
+with respect to the underlying form.
+The degenerate hyperplanes are exactly the ones
+
+Q
+⊥
+of the form H = P with P ∈ 1 Q . Moreover, all subspaces of Q contained in H pass
+through the point P , and after modding out P , the resulting set of spaces is a polar
+space of the same type Q and rank one less. For non-degenerate hyperplanes H, the
+restriction of Q to H is again a polar space.
+We need some basic counting formulas in the subspace poset of finite classical polar
+spaces. A useful observation is that for a given subspace U of dimension u in the poset
+of all subspaces of the finite polar space Q, the interval below U is the finite projective
+space PG(U ) ∼
+= PG(u − 1, q), and the interval above U is the finite polar space U ⊥ /U ,
+which is of the same type Q and of rank r − u. Therefore, counting subspaces below
+U just resembles counting in finite projective spaces as discussed above. For counting
+subspaces above U , we prepare the following lemma.
+Lemma 1.
+(a) The number of k-dimensional subspaces of Q is equal to
+ 
+ 
+r
+r
+=
+·
+k Q
+k q
+
+r
+Y
+
+(q i+ϵ + 1).
+
+i=r−k+1
+
+(b) The number of k-dimensional subspaces of Q containing a fixed u-dimensional
+subspace is
+
+
+
+
+r−u
+Y
+r−u
+r−u
+=
+·
+(q i+ϵ + 1).
+k−u q
+k−u Q
+i=r−k+1
+
+Proof. Part (a) is found in [9, Lemma 9.4.1]. For an u-dimensional subspace U , Part (b)
+follows from an application of Part (a) to the quotient polar space U ⊥ /U , which is of
+the same type Q and of rank u less compared to the original polar space Q.
+
+Again, we define the abbreviation [r]Q = 1r Q = [r]q · (q r+ϵ + 1). Table 2 lists the
+polar spaces Q′ arising from non-degenerate hyperplanes of the ambient vector space
+
+4
+
+of Q, together with the rank r′ and the parameter ϵ′ of Q′ . Note that in all cases,
+r−r′ ∈ {0, 1} and ϵ′ = ϵ+2(r−r′ )−1. We remark that
+ the symplectic space Q = Sp(2r, q)
+does not show up in the table, since its point set Q
+1 Q equals the full point set of PG(V )
+(as all vectors are isotropic) and therefore, all hyperplanes are degenerate.
+Table 2: Polar spaces Q′ arising from non-degenerate hyperplanes of Q.
+Q
+U (2r + 1, q)
+U (2r, q)
+Ω+ (2r, q)
+Ω(2r + 1, q)
+Ω(2r + 1, q)
+Ω− (2r + 2, q)
+
+ϵ
++1/2
+−1/2
+−1
+0
+−1/2
++1
+
+Q′
+U (2r, q)
+U (2(r − 1) + 1, q)
+Ω(2(r − 1) + 1, q)
+Ω+ (2r, q)
+Ω− (2(r − 1) + 2, q)
+Ω(2r + 1, q)
+
+r′
+r
+r−1
+r−1
+r
+r−1
+r
+
+ϵ′
+−1/2
++1/2
+0
+−1
++1/2
+0
+
+The collinearity graph of a polar space Q has the points of Q as vertex set, with two
+of them being adjacent if they are collinear. This graph is known to be strongly regular
+with the parameters (v, k, λ, µ) where [18]
+
+
+
+
+
+
+ 
+r−1
+r−2
+r−1
+r
+2
+,
+k=q·
+,
+λ=q−1+q ·
+,
+µ=
+.
+v=
+1 Q
+1 Q
+1 Q
+1 Q
+From these parameters, the eigenvalues can be computed as θ0 = k with multiplicity
+m0 = 1 and the two zeroes θ1 , θ2 of the quadratic equation θ2 − (λ − µ)θ − (k − µ) = 0.
+The remaining multiplicities m1 and m2 are then determined by the system of linear
+equations θ1 m1 + θ2 m2 = −1 and m1 + m2 = v − 1. This leads [10, Theorem 2.2.12] to
+the eigenvalues
+θ0 = k,
+
+θ1 = q r−1 − 1,
+
+θ2 = −(q r+ϵ−1 + 1),
+
+with multiplicities
+m0 = 1,
+ 
+q r+ϵ−1 + 1 r
+m1 = q
+·
+·
+qϵ + 1
+1 q
+
+
+r+ϵ
+q
++1 r−1
+m2 = q · ϵ
+·
+.
+q +1
+1 q
+ϵ+1
+
+and
+
+3 Designs in polar spaces
+Since the early 1970s, the notion of combinatorial block designs has been generalized to
+subspace designs, which are designs in finite projective spaces and can be understood
+as a q-analog of the classical situation. Many results in classical block designs turned
+
+5
+
+out to have a generalization for subspace designs. We refer the reader to [12] for a
+comprehensive treatment of combinatorial designs and [8] for an introduction and an
+overview to subspace designs.
+The theory of subspace designs will serve as a blueprint for our investigation of designs
+in finite classical polar spaces. As we will see, parts of the basic theory can also be applied
+in this situation, while others apparently do not have a direct adaption. Again, Q will
+denote a finite classical polar space over Fq of rank r ≥ 1, Q will denote its type and ϵ
+will is its parameter as listed in Table 1.
+Definition 2. Let t, k ∈ {0, . . . , r} and λ be a non-negative integer. A set D of subspaces
+of Q of (algebraic) dimension k is called a t-(r, k, λ)Q design (or a t-(r, k, λ) design in
+Q) if every subspace T of Q of (algebraic) dimension t is contained in exactly λ elements
+of D.
+The elements of D are called blocks and the number t is called the strength of the
+design D. In the case λ = 1, D is called a Steiner system.
+We remark that our definition doesn’t allow repeated blocks, so in design theory terminology, all designs are considered to be simple. Steiner systems with t = 1 are called
+spreads and are well-studied objects, compare [14].
+In finite geometry, designs with parameters t-(r, r, λ)Q , i. e. the dimensions of the
+blocks equal the rank of the polar space, were already studied by Segre [30] under the
+name λ-regular systems with respect to (t − 1)-spaces. λ-regular systems with respect to
+points are called λ-spreads, see [13] and [10, Sec.
+Q 2.2.7].
+Of course, the empty design D = ∅ ⊆ k Q is a t-(r, k, 0)q design for all values
+t ∈ {0, . . . , k}.
+The following two lemmas are a direct consequence of Lemma 1(b).
+Lemma 3. The complete design consisting of all k-dimensional subspaces of Q is a
+t-(r, k, λmax )Q design with
+
+
+
+
+
+r−t
+r−t
+λmax =
+=
+·
+k−t Q
+k−t q
+
+r−t
+Y
+
+(q i+ϵ + 1).
+
+i=r−k+1
+
+ 
+Lemma 4. Let D be a t-(r, k, λ)Q design. The supplementary design D∁ = Q
+k Q \ D is
+r−t
+a design with the parameters t-(r, k, k−t Q − λ)Q .
+By the last lemma, only the range λ ∈ {1, . . . , ⌊λmax /2⌋} is relevant for the investiga
+tion of designs. Designs D with λ = λmax /2 are called halvings as they split Q
+k Q into
+two “halves” D and D∁ which both are designs with the same parameters. In the case
+r = k halvings are also called hemisystems [13].
+The empty and the complete design are supplementary to each other. They are called
+the trivial designs.
+
+6
+
+Lemma 5. Let D be a t-(r, k, λ)Q design. Then for each s ∈ {0, . . . , t}, D is an s(r, k, λs )Q design with
+r−s
+r−s
+r−s
+Y
+t−s Q
+t−s q
+λs := λ · k−s = λ · k−s ·
+(q i+ϵ + 1).
+t−s q
+
+t−s q
+
+i=r−t+1
+
+In particular, the number of blocks of D is given by #D = λ0 .
+ 
+Proof. Let s ∈ {0, . . . , t}, S ∈ Qt Q and λS the number of blocks of D containing S.
+ 
+Double counting the set X of all pairs (T, B) ∈ Qt Q × D with S ⊆ T ⊆ B gives
+
+
+
+
+r−s
+k−s
+#X =
+·λ
+and
+#X = λS ·
+.
+t−s Q
+t−s q
+Therefore
+
+
+
+ 
+
+r−s
+k−s
+λS =
+/
+·λ
+t−s Q t−s q
+
+does not depend on the choice of S.
+For s = t − 1, the resulting design of Lemma 5 is called the reduced design of D.
+The number λ1 is called the replication number of D. We remark that λt = λ. For
+a t-(r, k, λ)Q design, the numbers λ0 , . . . , λt clearly must be integers. If these integrality conditions are satisfied, the parameters t-(r, k, λ)Q will be called admissible. If for
+admissible parameters a design exists, the parameters are called realizable.
+For fixed Q, r, k and t, the set of the admissible parameters will have the form
+t-(r, k, λ)Q with λ ∈ {0, ∆λ , 2∆λ , . . . , λmax }, where
+(
+)
+
+r − s k − s 
+k−s
+∆λ = lcm
+/ gcd
+,
+| s ∈ {0, . . . , t} .
+t−s q
+t−s Q t−s q
+In the important case k = r we always get ∆λ = 1, implying that the integrality
+conditions do not give any further restrictions on the parameters.
+
+4 Derived and residual designs
+Now we investigate the restriction of designs to hyperplanes H. Because of [20], resulting
+constructions can be seen as a polar space analog of the derived (Theorem 6) and the
+residual (Theorem 7) design.
+We start
+with the easier case of a degenerate hyperplane H. Here H = P ⊥ with
+
+Q
+P ∈ 1 Q and we want to mod out P to get a polar space.
+Theorem 6. Let D be a t-(r, k, λ)Q design of strength t ≥ 1 and let P be a point in Q.
+Then
+DerP (D) = {B/P ∈ D | P ⊆ B}
+is a (t − 1)-(r − 1, k − 1, λ)Q design in the ambient polar space P ⊥ /P . It is called the
+derived design of D in P .
+
+7
+
+Proof. By the theory of polar spaces, DerP (D) is contained in Q′ = P ⊥ /P , which is a
+ Q′ 
+polar space of rank r − 1 and the same type Q as Q. Let T ′ ∈ t−1
+. Then T ′ = T /P
+Q
+Q
+with T ∈ t Q and P ⊆ T . By the representation B ′ = B/P with P ⊆ B, the elements
+B ′ ∈ DerP (D) with T ′ ⊆ B ′ are in bijective correspondence with the blocks B ∈ D with
+T ⊆ B. As D is a t-design, their number equals λ.
+It remains the case of non-degenerate hyperplanes H.
+Theorem 7. Let D be a t-(r, k, λ)Q design and let H be a non-degenerate hyperplane of
+V . The restriction of Q to H is a polar space Q′ of some rank r′ ∈ {r, r − 1} and some
+type Q′ .
+Then ResH (D) = {B ∈ D | B ⊆ H} is a (t − 1)-(r′ , k, λ′ )Q′ -design with
+
+λ′ =
+
+
+[r − t + 1]q (q r−k+ϵ + 1)
+
+
+λ
+
+
+[k − t + 1]q
+
+if r′ = r;
+
+
+
+(q r−t+1+ϵ + 1) [r − k]q
+
+
+λ
+[k − t + 1]q
+
+if r′ = r − 1.
+
+It is called the residual design of D in H.
+ Q′ 
+Proof. Let T ′ ∈ t−1
+and Λ = {B ′ ∈ ResH (D) | T ′ ⊆ B ′ }. We count the set
+Q′
+ 
+o
+n
+Q
+X = (T, B) ∈
+× D | T ⊆ B and T ∩ H = T ′
+t Q
+in two ways.
+′
+By T ∩ H = T ′ , the
+Q involved ′subspaces T necessarily contain T . By Lemma 1(b), the
+number of all T̄ ∈ t Q with T ⊆ T̄ is [r − t + 1]Q . Again by Lemma 1(b), the number
+of these T̄ contained in H is [r′ − t + 1]Q′ . The possible subspaces T are exactly the
+remaining α := [r − t + 1]Q − [r′ − t + 1]Q′ subspaces T̄ , as by the dimension formula
+they intersect H in dimension t − 1, which means T̄ ∩ H = T ′ . Each such T is contained
+in exactly λ blocks of D. Hence #X = αλ.
+On the other hand, there are λt−1 ways to select B ∈ D with T ′ ⊆ B. By the
+dimension formula, either B ⊆ H (equivalently, B ∈ Λ) or dim(B ∩ H) = k − 1. Only
+in the latter case, B can be part of a pair in X. Fixing such a block B, we want
+to determine the number β of T ∈ Bt q with T ∩ H = T ′ . These T are of the form
+  
+
+T ′ + P with P ∈ B1 q \ B∩H
+. As there are [k]q − [k − 1]q = q k−1 choices for P , and any
+1
+q
+k−1
+
+[t]q −[t − 1]q = q t−1 of them generate the same space T = T ′ +P , we get β = qqt−1 = q k−t .
+Therefore, #X = (λt−1 − #Λ)q k−t .
+
+8
+
+Equating these two expressions for #X and using Lemma 5, we find
+#Λ = λt−1 −
+
+α
+q k−t
+
+λ
+
+
+1  k−t [r − t + 1]Q
+′
+′
+−
+[r
+−
+t
++
+1]
++
+[r
+−
+t
++
+1]
+q
+Q
+Q λ
+[k − t + 1]q
+q k−t
+µ
+=
+λ
+[k − t + 1]q q k−t
+=
+
+with
+µ = [k − t + 1]q [r′ − t + 1]Q′ − [k − t]q [r − t + 1]Q .
+ Q′ 
+Since #Λ does not depend on the choice of T ′ ∈ t−1
+, we get that ResH (D) is a
+Q′
+′
+′
+′
+(t − 1)-(r , k, λ )Q′ design with λ = #Λ.
+Let ϵ′ be the parameter of Q′ . For r′ = r, we have ϵ′ = ϵ − 1 and thus
+
+[r − t + 1]q  k−t+1
+(q
+− 1) (q r−t+ϵ + 1) − (q k−t − 1) (q r−t+1+ϵ + 1)
+q−1
+q k−t+1 − q r−t+ϵ − q k−t + q r−t+1+ϵ
+= [r − t + 1]q
+q−1
+k−t r−k+ϵ
+= [r − t + 1]q q
+(q
++ 1).
+
+µ=
+
+For r′ = r − 1, we have ϵ′ = ϵ + 1 and therefore
+
+q r−t+1+ϵ + 1  k−t+1
+r−t
+k−t
+r−t+1
+(q
+−
+1)(q
+−
+1)
+−
+(q
+−
+1)(q
+−
+1)
+(q − 1)2
+−q k−t+1 − q r−t + q k−t + q r−t+1
+= (q r−t+1+ϵ + 1)
+(q − 1)2
+
+µ=
+
+= (q r−t+1+ϵ + 1) q k−t [r − k]q .
+This gives the stated expressions for λ′ = #Λ.
+Remark 8. In the important case k = r, the formula in Theorem 7 simplifies to
+(
+(q ϵ + 1)λ if r′ = r;
+λ′ =
+0
+if r′ = r − 1.
+The value 0 for r′ = r − 1 has the following explanation. Here, Q′ does not contain any
+subspaces of rank r and thus, ResH (D) will be the empty design. Therefore, for k = r
+we would like to apply Theorem 7 for hyperplanes with r′ = r (which exist only for
+the types U − (q), Ω(q) and Ω− (q)). For this situation, the construction of Theorem 7 is
+already found in [13, Thm. 3.3].
+
+9
+
+Theorem 9 ([13, Thm. 3.3]). Assume Q is embedded as a non-degenerate hyperplane
+in a polar space Q̄ of rank r + 1. Denote the type of Q̄ by Q̄. Let D be a t-(r, r, λ)Q
+design in Q and
+
+
+Q̄
+D̄ = {K̄ ∈
+| K̄ contains a block of D}.
+r + 1 Q̄
+Then D̄ is a t-(r + 1, r + 1, (1 + q ϵ )λ)Q̄ design.
+In the theorem, the possible combinations for (Q, Q̄) are (Ω− (2r+2, q), Ω(2(r+1)+1, q)),
+(Ω(2r + 1, q), Ω+ (2(r + 1), q) and (U (2r + 1, q), U (2(r + 1), q)). The construction is based
+on the fact that in these situations, every generator of Q̄ contains a unique generator
+of Q. We remark that our residual design in Theorem 7 is the derived design of D̄ in
+Theorem 9.
+Remark 10. While the polar space version of the derived design in Theorem 6 is a
+straightforward generalization of the subspace version in [20], our approach to the residual design in polar spaces in Theorem 7 feels somewhat more distant. The reason is
+that it involves a change of the type of the ambient polar space. One might look for a
+similar construction where the ambient space is restricted to a proper subspace U of the
+same type. The largest possible and hence natural choice of such a subspace is U = L⊥
+with a hyperbolic line L. Restricting the polar space Q to U , the rank drops by one.
+Therefore, for a meaningful definition, one would expect that also the strength of the
+resulting notion of a residual design drops by one compared to the starting design on
+Q.1
+However, this is not generally the case. We checked computationally that for the
+constructed 2-(4, 3, 3)Ω+ (2) design (see Section 7.1), only 15 out of the 4320 hyperbolic
+lines lead to a 1-(3, 3, 2)Ω+ (2) design, and for the constructed 2-(4, 3, 6)Ω(2) design, no
+hyperbolic line leads to a 1-design.
+So far, we have analogs of the supplementary, the reduced, the derived and the residual
+design in polar spaces. In the theory of block and subspace designs, there is a further
+general construction, the dual (or complementary) design. However, we did not find a
+convincing counterpart of that construction. Our feeling is that there might not be such
+a thing, since the classical construction of the dual design is based on the fact that the
+underlying subset resp. subspace lattice is self-dual, which however is not true for the
+poset of all subspaces of a polar space.
+
+1
+
+The residual of a classical t-(v, k, λ) design on a v-element set V has the parameters (t−1)-(v −1, k, λ′ )
+with a certain value λ′ . In the polar space setting, the role of v is taken over by the rank r. Hence,
+we would expect that the residual of a t-(r, k, λ)Q polar space design has the parameters (t − 1)(r − 1, k, λ′′ )Q .
+
+10
+
+5 Intersection numbers
+Another classical topic in the theory of combinatorial and subspace designs are the
+intersection numbers, which describe the intersection sizes of the blocks of a design with
+a fixed subspace S. For combinatorial designs they have been originally defined in [27]
+for blocks S and independently as “i-Treffer” for general sets S in [28].
+Lemma 5 allows us to develop the corresponding result for designs in polar spaces. In
+fact, the statements and the proofs can be done almost literally in the same way as for
+subspace designs in [21].
+For a fixed t-(r, k, λ)Q design D in the polar space Q and a subspace S of Q, we define
+the i-th intersection number (i ∈ {0, . . . , k}) as
+αi (S) = #{B ∈ D | dim(B ∩ S) = i}.
+If the space S is clear from the context, we use the abbreviation αi = αi (S).
+First, we derive a polar space counterpart of the intersection equations or Mendelsohn
+equations, see [27, Th. 1], [28, Satz 2] for classical designs and [21, Th. 2.4] for subspace
+designs.
+Theorem 11 (Intersection equations). Let D be a t-(r, k, λ)Q subspace design and
+S a subspace of Q of dimension s = dim(S). For i ∈ {0, . . . , t} we have the following
+equation on the intersection numbers of S with respect to D:
+s  
+X
+j
+j=i
+
+i q
+
+αj =
+
+ 
+s
+λi .
+i q
+
+ 
+Proof. We count the set X of all pairs (I, B) ∈ Vi q × B with I ≤ B ∩ S in two ways:
+ 
+
+On the one hand, there are si q possibilities for the choice of I ∈ Si q . By Lemma 5,
+there are λi blocks B such that I ≤ B, which shows that #X equals the right-hand side
+of the stated equation. On the other hand, fixing a block B, the number of i-subspaces
+I of B ∩ S is dim(B∩S)
+. Summing over the possibilities for j = dim(B ∩ S), we see that
+i
+q
+#X also equals the left-hand side of the stated equation.
+The intersection equations can be read as a linear system of equations Ax = b on the
+intersection vector
+x = (α0 , α1 , . . . , αk ). The left (t + 1) × (t + 1) square part of the
+
+matrix A = ( ji q )ij (i ∈ {0, . . . , t} and j ∈ {0, . . . , k}) is called the upper triangular q
+
+j−i  
+.
+Pascal matrix, which is known to be invertible with inverse matrix (−1)j−i q ( 2 ) j
+i q ij
+
+Left-multiplication of the equation system with this inverse yields a parameterization of
+the intersection numbers α0 , . . . , αt by αt+1 , . . . , αk . In this way, we get a counterpart of
+the Köhler equations, see [24, Satz 1] for classical designs and [21, Th. 2.6] for subspace
+designs.
+
+11
+
+Theorem 12 (Köhler equations). Let D be a t-(r, k, λ)Q subspace design and S a
+subspace of V of dimension s = dim(S). For i ∈ {0, . . . , t}, a parametrization of the
+intersection number αi by αt+1 , . . . , αk is given by
+  X
+
+
+
+t
+k   
+X
+s
+s−i
+j
+j−i−1
+j−i (j−i
+t+1−i (t+1−i
+)
+)
+2
+2
+αi =
+(−1) q
+λj + (−1)
+q
+αj .
+i q
+j−i q
+i q
+t−i q
+j=i
+
+j=t+1
+
+Corollary 13. Let D be a t-(r, k, 1)Q Steiner system. Let S ∈ D be a block. Then the
+intersection vector of S is uniquely determined by αk = 1, αt+1 = . . . = αk−1 = 0 and
+the values αi (i ∈ {0, . . . , t}) as in Theorem 12.
+Proof. Clearly, αk = 1. Assume that αj ̸= 0 for a j ∈ {t + 1, . . . , k − 1}. Then there
+exists a block B ∈ D, B ̸= S with dim(B ∩ S) = j > t. Now any t-subspace of B ∩ S is
+contained in the two blocks B ̸= S in contradiction to λ = 1.
+So αt+1 = . . . = αk−1 = 0, and the λi with i ∈ {0, . . . , t} are determined by Theorem 12.
+In hyperbolic polar spaces Ω+ (q), there is a unique partition of the generators into
+two parts, commonly called Latins and Greeks, which are a design with the parameters
+(r − 1)-(r, r, 1)Ω+ (q) , see e.g. [14]. We will call them legs of the Latin-Greek halvings, or
+simply the Latin-Greek halvings. (Note that by λmax = q 1+ϵ + 1 = 2, they are halvings.)
+For two generators B and B ′ , the number r − dim(B ∩ B ′ ) is even if and only if B and
+B ′ are contained in the same leg of the Latin-Greek halving. Hence the intersection
+numbers of the Latin-Greek halving with respect to a block S have the property αi = 0
+if r − i is odd.
+The theory of intersection numbers yields the following uniqueness result.
+Lemma 14. Let D be a (r − 1)-(r, r, 1)Ω+ (q) Steiner system. Then D is a Latin-Greek
+halving.
+Proof. Let S be a block of D. By Corollary 13, the intersection vector of S is uniquely determined by the parameters of the Steiner system D, and hence it equals the corresponding intersection vector of the blocks of the Latin-Greek halving. Therefore αi (S) = 0 if
+r − i is odd. This implies that D contains only (and then all the) blocks from the same
+leg as S.
+
+6 Fisher’s inequality and symmetric designs
+For combinatorial designs, a classical result is Fisher’s inequality [4, 12], which states
+that a t-(v, k, λ) design of strength t ≥ 2 has at least as many blocks as points. In the
+case of equality, a design is called symmetric. For subspace designs, Fisher’s inequality
+has been proven in [11], also showing that there are no symmetric subspace designs
+of strength t ≥ 2. For generalizations of Fisher’s inequality for classical and subspace
+designs, see [22].
+
+12
+
+The natural question in our situation is if there exist designs such that
+number of blocks < number of points of the ambient polar space.
+
+(1)
+
+Moreover, we would also like to investigate the equality case, where the corresponding
+designs are called symmetric. We start by looking at the consequences of Lemma 5.
+Lemma 15. For r ≥ t ≥ 2 and λ ∈ {1, . . . , λmax }, the admissible parameters t-(r, k, λ)Q
+such that the number of blocks is less or equal than the number of points of Q, are given
+by
+• 2-(r, r, 1)Ω(q) and 2-(r, r, 1)W (q) with r ≥ 2,
+√
+• 2-(r, r, λ)U + (q) with λ = 1 for r = 2, or λ ∈ {1, . . . , q} for r ≥ 3,
+• 2-(r, r, λ)Ω+ (q) with λ = 1 for r = 2, or λ ∈ {1, 2} for r = 3, or λ ∈ {1, . . . , q + 1}
+for r ≥ 4,
+• 3-(r, r, 1)Ω+ (q) with r ∈ {3, 4},
+where equality occurs precisely for
+• 2-(2, 2, 1)Ω(q) and 2-(2, 2, 1)W (q) ,
+• 3-(4, 4, 1)Ω+ (q) and its reduced parameters 2-(4, 4, q + 1)Ω+ (q) .
+Proof. The
+condition “number of blocks less or equal than number of points” means
+
+λ0 ≤ 1r Q , which (using t ≥ 1) is equivalent to
+λ≤
+
+1
+q k − 1 (q k−1 − 1) · · · (q k−t+1 − 1)
+· r−1
+· r+ϵ−t+1
+r−t+1
+q − 1 (q
+− 1) · · · (q
+− 1) (q
++ 1) · · · (q r+ϵ−1 + 1)
+
+The right-hand side is strictly decreasing in r, ϵ, and t and strictly increasing in k. In
+the case k = r − 1 we get (using t ≥ 2)
+λ≤
+
+1
+q r−t − 1
+1
+· r+ϵ−1
+·
+< 1,
+q−1 q
++ 1 (q r+ϵ−t+1 + 1) · · · (q r+ϵ−2 + 1)
+
+such that we can restrict ourselves to the case k = r, where the investigated inequality
+simplifies to
+qr − 1
+1
+λ≤
+· r+ϵ−t+1
+.
+q − 1 (q
++ 1) · · · (q r+ϵ−1 + 1)
+We consider the following cases:
+• For t ≥ 4 we have r ≥ 4 and thus
+(q r+ϵ−3 + 1)(q r+ϵ−2 + 1)(q r+ϵ−1 + 1)
+≥ (q 0 + 1) · q 1 · q r−2 = 2q r−1 >
+which implies λ < 1.
+
+13
+
+qr − 1
+,
+q−1
+
+• In the case t = 3 and ϵ = − 12 (so r ≥ 3 and q ≥ 4) we have
+(q r+ϵ−2 + 1)(q r+ϵ−1 + 1) ≥ (q 1/2 + 1) · q r−3/2
+qr − 1
+√
+= q r−1 + qq r−2 ≥ q r−1 + 2q r−2 >
+.
+q−1
+• In the case t = 3 and ϵ ≥ 0 (so r ≥ 3) we have
+(q r+ϵ−2 + 1)(q r+ϵ−1 + 1) ≥ q · q r−1 = q r >
+
+qr − 1
+.
+q−1
+
+• For t = 3 and ϵ = −1 the inequality simplifies to
+λ≤
+
+qr − 1
+.
+(q − 1)(q r−3 + 1)(q r−2 + 1)
+r
+
+−1
+For r ≥ 5, (q r−3 + 1)(q r−2 + 1) > q 2 · q r−2 = q r > qq−1
+and thus λ < 1.
+4
+
+q −1
+For r = 4, we get λ ≤ (q−1)(q+1)(q
+2 +1) = 1, and λ = 1 is an equality case.
+
+For r = 3, we compute λmax = 1 and verify that the inequality holds for λ = 1.
+There remain the cases with t = 2, where the investigated inequality simplifies further
+to
+λ≤
+
+qr − 1
+=: λ̄.
+(q − 1)(q r+ϵ−1 + 1)
+
+The actual upper bound for λ will be min(⌊λ̄⌋, λmax ), and there is an equality case if
+and only if λ = λ̄ ∈ Z.
+• For ϵ ≥ 21 we have
+(q − 1)(q r+ϵ−1 + 1) > (q − 1)q r+ϵ−1 ≥ q r > q r − 1
+where the “≥” step follows from q − 1 ≥ 1 for ϵ = 1 and from q − 1 ≥
+(where we have q ≥ 4). So λ̄ < 1.
+
+√
+q for ϵ = 12
+
+• For ϵ = 0, we get
+λ̄ =
+
+q r−1 + q r−2 + . . . + 1
+q r−2 + . . . + q
+qr − 1
+≤
+=
+1
++
+.
+(q − 1)(q r−1 + 1)
+q r−1 + 1
+q r−1 + 1
+
+For r = 2, λ̄ = 1 (and we get the equality case λ = 1), and for r ≥ 3, 1 < λ̄ < 2.
+2
+
+q −1
+√q+1
+√
+• For ϵ = − 21 and r = 2 we have λmax = 1 and λ̄ = (q−1)(
+q+1) = q+1 > 1.
+
+14
+
+• For ϵ = − 12 and r ≥ 3,
+λ̄ =
+
+qr − 1
+(q − 1)(q r−3/2 + 1)
+√
+√
+√ 2r √ 2r−2
+q + q
++ ... + 1 √
+( q 2r−4 + . . . + 1) − q
+= q+
+=
+√ 2r−3
+√ 2r−3
+q
++1
+q
++1
+
+√
+√
+√
+is strictly between q and q + 1. Hence λ ≤ q. Furthermore, note that
+√
+λmax = (q 1/2 + 1) · · · (q r−5/2 + 1) > q = λ̄.
+r
+
+−1
+• For ϵ = −1 and r = 2 we have λ̄ = qq−1
+> 1 and λmax = 1.
+
+• For ϵ = −1 and r ≥ 3,
+λ̄ =
+
+q r−1 + q r−2 + . . . + 1
+(q r−2 + . . . + q 2 ) + 1
+=
+q
++
+.
+q r−2 + 1
+q r−2 + 1
+
+For r = 3, this shows q < λ̄ < q + 1. For r ≥ 4, we compute further
+λ̄ = q + 1 +
+
+q r−3 + . . . + q 2
+.
+q r−2 + 1
+
+For r = 4, we get the equality case λ̄ = q+1, and for r ≥ 5 we have q+1 < λ̄ < q+2.
+Furthermore, we note that λmax = 2 for r = 3 and λmax = 2(q + 1) · · · (q r−2 + 1) >
+q + 1 for r ≥ 4.
+Remark 16. The equality cases in Lemma 15 show that symmetric designs in polar
+spaces can only exist in a few sporadic cases.
+• The respective complete designs are the unique designs with parameters 2-(2, 2, 1)Ω(q)
+and 2-(2, 2, 1)W (q) .
+• The respective Latin-Greek design is the unique symmetric design with the parameters 3-(4, 4, 1)Ω+ (q) , see Lemma 14.
+• Its reduced design is symmetric with the parameters 2-(4, 4, q + 1)Ω+ (q) . We would
+like to point out that this design is not necessarily unique, as we found symmetric
+2-(4, 4, 3)Ω+ (2) designs whose block intersection vectors differ from the one of the
+Latin-Greek halving.
+Furthermore, Lemma 15 lists candidates for the parameters of designs in polar spaces
+for which inequality (1) holds. We see that such designs can only exist for types Ω+ (q)
+and U + (q). Known examples are the complete 2-(2, 2, 1)Ω+ (q) and the Latin-Greek 2(3, 3, 1)Ω+ (q) designs.
+
+15
+
+The common textbook proof of Fisher’s inequality for classical and subspace designs
+uses Bose’s elegant argument based on the rank of the point-block incidence matrix N
+[4]. We follow this approach for our case of designs in polar spaces.
+For a combinatorial 2-(v, k, λ) design (or a subspace design) it is easy to see that
+N N ⊤ = (λ1 − λ)I + λJ ,
+where J is the all-one matrix. Now, let D be a 2-(r, k, λ)Q design
+and let N be the
+Q
+point-block incidence matrix of D. Then for two points x, y ∈ 1 Q we have
+
+
+λ1
+⊤
+(N N )xy = λ
+
+
+0
+
+for x = y;
+if x and y collinear;
+otherwise.
+
+It follows that
+N N ⊤ = λ1 I + λ · A ,
+where A is the adjacency matrix of the collinearity graph of the polar space.
+The equation for N N ⊤ = λ1 I + λ · A for designs in polar spaces is a straightforward
+generalization of the equation N N ⊤ = (λ1 − λ)I + λJ for subspace designs, since J − I
+can be regarded as the adjacency matrix of the collinearity graph, i.e. the complete
+graph, in PG(V, q).
+Lemma 17. Let D be a t-(r, k, λ)Q design of strength t ≥ 2. Then the rank of the
+point-block incidence matrix N of D is
+(
+1 + m1 for k = r;
+rk(N ) = r
+for k < r.
+1 Q
+Proof. The eigenvalues µi of N N ⊤ can be derived from the eigenvalues θi of A as
+µi = λ1 + λθi
+with multiplicities mi , i = 0, 1, 2, see also [1]. Since λ, λ1 > 0 also µ0 , µ1 > 0 and a
+simple calculation shows that µ2 = 0 if and only if k = r, independent from λ. In this
+case, the rank of the matrices N N ⊤ and hence N over the real numbers is equal to
+1 + m1 . In all other cases, the matrix N N ⊤ and hence N has full rank.
+Theorem 18 (Fisher’s inequality for designs in polar spaces).
+
+Let D be a t-(r, k, λ)Q design of strength t ≥ 2. If k < r, then λ0 ≥ 1r Q , i.e. the
+number of blocks is greater or equal than the number of points in the polar space. If
+k = r, then λ0 ≥ 1 + m1 .
+
+Proof. Let N be the point-block incidence matrix of D. Since N is a 1r Q × λ0 matrix,
+
+rk N ≤ λ0 . If k < r, by Lemma 17 the matrix N has full rank, i.e. rk N = 1r Q . If r = k,
+rk N = 1 + m1 .
+
+16
+
+For k < r, Fisher’s inequality follows already from Lemma 15. However, for k = r,
+Fisher’s inequality 18 sharpens Lemma 15, which leads to the following classification
+result.
+Theorem 19. Let D be a t-(r, r, 1)Ω+ (q) Steiner system of strength t ≥ 2. Then D is
+either a complete or a Latin-Greek design.
+Proof. If t = r, D is a complete design, and if t = r − 1, D is a Latin-Greek design by
+Lemma 14.
+For t ≤ r − 2, by Theorem 6 the (t − 2)-fold derived design of D is a Steiner system
+with the parameters 2-(r′ , r′ , 1)Ω+ (q) where r′ = r − t + 2 ≥ 4, such that we may assume
+t = 2 and r ≥ 4. Comparing
+m1 =
+
+q(q r−2 + 1)(q r − 1)
+q2 − 1
+
+and
+
+λ0 = (q r−2 + 1)(q r−1 + 1).
+
+we get
+q(q r − 1)
+m1
+q r+1 − q
+= r−1
+=
+> 1,
+λ0
+q
++ 1)(q 2 − 1)
+q r+1 − q r−1 + q 2 − 1
+where in the last step we used r ≥ 4. Hence m1 > λ0 , which is a contradiction to Fisher’s
+inequality 18.
+An important part of our proof of Theorem 19 is to show the non-existence of t(r, r, 1)Ω+ (q) designs with t ≥ 2 and r ≥ 4. This result follows also from non-existence
+stated in Theorem 20 below, which has been proven by Schmidt and Weiß using the
+machinery of association schemes. Our argument based on Fisher’s inequality provides
+an elementary proof of that special case.
+Theorem 20 (Schmidt, Weiß [29]). Suppose there exists a Steiner system t-(r, r, 1)Q
+with t ∈ {2, . . . , r − 1}. Then one of the following holds
+(a) t = 2 and r odd and Q is either U (q) or Ω− (q),
+(b) t = r − 1 and q ̸= 2 and Q is either U (q) or Ω− (q),
+(c) t = r − 1 and Q = Ω+ (q).
+For other non-existence results see [13]. As t-(r, r, λ)Q designs are t-designs in association schemes (compare [32], [13, Prop 2.2]), Delsarte’s general theory can be applied
+and gives the following stronger version of Fisher’s inequality.
+Theorem 21 (Delsarte [16, Thm 5.19]). For every t-(r, r, λ)Q design D we have
+⌊t/2⌋
+
+#D ≥
+
+X
+
+µi ,
+
+i=0
+
+where µi is the i-th multiplicity of the corresponding association scheme.
+
+17
+
+For polar spaces, the multiplicities µi have been determined by Stanton [31, Cor. 5.5].
+For t = 2, 3, Delsarte’s theorem gives #D ≥ 1 + µ1 and µ1 equals the multiplicity m1 of
+one of the eigenvalues of the collinearity graph in Theorem 18.
+K.-U. Schmidt was confident that Delsarte’s inequality for designs in polar spaces could
+be extended to k < r, too. Moreover, Delsarte’s inequality is a special case of the linear
+programming bound for designs in association schemes, and he conjectured that the
+linear programming bound allows to extend the non-existence results in Theorem 20 from
+t
+λ = 1 to something like λ ≤ q (2) . This conjecture is supported by our computational
+results in Section 7.1. Unfortunately, after his tragic, untimely death his latest results
+in this regard seem to be lost.
+
+7 Computational construction of designs
+For the construction of designs we use the well-known approach to choose a group G and
+search for G-invariant designs. Thus, instead of searching for individual k-subspaces the
+design has to be composed of G-orbits on the k-subspaces. This approach applied to
+combinatorial designs is commonly attributed to Kramer and Mesner [25] and has been
+used there with great success.
+For a subgroup G of the collineation group of a polar space Q, the set of blocks of
+a G-invariant
+Q t-(r, k, λ)Q design (G ≤ Aut(Q)) is the disjoint union of orbits of G on
+the set k Q of k-dimensional subspaces of Q. To obtain an appropriate selection of
+ 
+G
+orbits of G on Q
+k Q we consider the incidence matrix At,k whose rows are indexed by the
+G-orbits on the set of t-subspaces of Q and whose columns are indexed by the orbits on
+G and K G is defined
+G
+k-subspaces. The entry aG
+T,K of At,k corresponding to the orbits T
+by
+′
+G
+′
+aG
+T,K := #{K ∈ K | T ≤ K }.
+Now the theorem by Kramer and Mesner, originally formulated for combinatorial designs,
+can be applied to designs in polar spaces as well:
+Theorem 22 (Kramer, Mesner [25]). Let Q be a polar space and G be a subgroup of
+its collineation group. There exists a G-invariant t-(r, k, λ)Q design if and only if there
+is a 0/1-vector x satisfying
+ 
+λ
+ .. 
+G
+At,k · x =  .  .
+(2)
+λ
+The question now is which are the promising groups that can be prescribed in Theorem
+22? For combinatorial designs, cyclic groups have turned out to be promising candidates
+for prescribed groups in Theorem 22. For subspace designs, the Singer cycle and its
+normalizer, and subgroups thereof are good candidates [7]. For designs in polar spaces,
+it is not yet clear if there are exceptionally promising groups to be used for Theorem 22.
+With these previous experiences in mind, we constructed all cyclic subgroups of the
+automorphism group of each polar space together with its normalizer using MAGMA
+
+18
+
+[5]. The cyclic groups and random subgroups of their normalizers were prescribed as
+automorphism groups in Theorem 22.
+The systems of Diophantine linear equations (2) were attempted to be solved by the
+third author’s software solvediophant [33, 34]. The parameters for which designs have
+been found are listed in Section 7.1. In small cases, exhaustive non-existence results
+could be achieved. So far, no designs could be found in the Hermitian polar spaces.
+However, this seems rather to be due to the huge size of the search space than due to
+the scarcity of designs.
+
+7.1 Results
+Table 3 lists the parameters of the constructed designs. An asterisk indicates that
+a design with these parameters can be constructed from a Latin-Greek halving, after
+possibly applying one or several repeated transitions to the derived and/or reduced
+design. An italic number indicates that the parameters of that design have not been
+found by the computer search but can be constructed via Theorem 9 from another
+known design (including the newly constructed designs). For all listed parameters the
+realizability result is new, except the ones marked by an asterisk, the designs in Ω− (8, 2)
+and Ω(7, 3) found by De Bruyn and Vanhove [15], and their descendants in Ω(9, 2),
+Ω+ (10, 2) and Ω+ (8, 3) in terms of Theorem 9. We have published the constructed
+designs in the open-source research data repository [23].
+
+8 Open questions and future work
+We would like to conclude this article by pointing out some open questions and suggestions for future work.
+In the theory of combinatorial and subspace designs, the numbers λi,j of a t-design D
+play an important role. They can be defined in two variants (which coincide in the case
+of combinatorial designs). Let i, j be non-negative integers with i + j ≤ t. For subspaces
+I, J with dim(I) = i and dim(J) = j, the number of blocks B ∈ D containing I and
+having trivial intersection with J only depends on i and j and yields the first variant
+of λi,j . Similarly, for subspaces I, J with dim(I) = i and codim(J) = j, the number of
+blocks B ∈ D with I ⊆ B ⊆ J only depends on i and j, which gives the second variant.
+It might be interesting to investigate this concept for designs in polar spaces.
+For combinatorial and subspace designs, a large set is a partition of the set of all
+k-subspaces of the ambient space into N t-designs of the same size. Large sets generalize
+the notion of a halving (and thus of hemisystems in polar spaces), which are given by
+the case N = 2. An important application of large sets of combinatorial and subspace
+designs is the construction of infinite series of designs, see [19, 6]. Maybe this strategy
+can also be applied to large sets of designs in polar spaces.
+One could further investigate symmetric 2-(4, 4, q + 1)Ω+ (q) designs, which are the only
+parameters where the symmetric designs in polar spaces have not been fully classified in
+Section 6. Moreover, we would like to ask if inequality (1) allows any designs in U + (q),
+and if it allows any non-complete and non-Latin-Greek designs in Ω+ (q).
+
+19
+
+Table 3: List of known realizable 2-(r, k, λ)Q designs for q = 2, 3
+q
+2
+
+3
+q
+2
+
+3
+
+q
+2
+
+3
+
+q
+2
+3
+
+r
+3
+4
+4
+5
+3
+
+k
+3
+3
+4
+5
+3
+
+∆λ
+1
+3
+1
+1
+1
+
+λmax
+5
+27
+45
+765
+10
+
+∄λ
+1
+
+r
+3
+4
+4
+5
+
+k
+3
+3
+4
+5
+
+∆λ
+1
+1
+1
+1
+
+λmax
+3
+15
+15
+135
+
+∄λ
+1
+
+6
+3
+4
+
+6
+3
+4
+
+1
+1
+1
+
+2295
+4
+40
+
+1
+1
+1
+
+1
+1
+1
+
+1
+1
+
+r
+3
+4
+4
+5
+6
+
+k
+3
+3
+4
+5
+6
+
+∆λ
+1
+3
+1
+1
+1
+
+λmax
+2
+9
+6
+30
+270
+
+∄λ
+-
+
+7
+3
+4
+5
+
+7
+3
+4
+5
+
+1
+1
+1
+1
+
+4590
+2
+8
+80
+
+1
+1
+1
+
+1,2
+1
+1
+
+r
+
+k
+
+∆λ
+
+λmax
+
+∄λ
+
+3
+4
+
+3
+4
+
+1
+1
+
+4
+40
+
+1, 2
+1
+
+Ω− (2r + 2, q)
+∃λ
+2 (De Bruyn, Vanhove)
+6, 9, 12
+9, 11, 12, 14, 15, 16, 18, 19, 21
+240, 245, 275, 280, 315, 360
+2, 5
+Ω(2r + 1, q)
+∃λ
+6, 7
+5, 6, 7
+21, 24, 27, 29, 30, 32, 33, 35, 36, 39, 40, 42,
+45, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58,
+60, 61, 62, 63, 64, 65, 66
+720, 735, 825, 840, 945, 1080
+2 (De Bruyn, Vanhove)
+8, 20
+Ω+ (2r, q)
+∃λ
+1∗
+3
+3∗
+6, 8, 10, 12, 14, 15∗
+32, 40, 42, 45, 48, 50, 51, 52, 53, 54, 56, 57,
+58, 60, 62, 63, 64, 65, 66, 67, 69, 70, 72, 74,
+75, 77, 78, 79, 80, 81, 84, 85, 86, 87, 88, 90,
+91, 92, 93, 94, 95, 96, 98, 99, 100, 102, 103,
+104, 105, 106, 107, 108, 109, 110, 111, 112,
+114, 115, 116, 117, 118, 119, 120, 121, 122,
+123, 124, 125, 126, 127, 128, 129, 130, 132,
+133, 134, 135∗
+1440, 1470, 1650, 1680, 1890, 2160
+1∗
+4∗
+8, 16, 32, 40∗
+Sp (2r, q)
+∃λ
+see Ω(2r + 1, 2)
+- (2 by De Bruyn, Vanhove)
+20
+
+20
+
+For q odd, it is an open question whether a spread in Ω− (2r + 2, q), r ≥ 3 exists [17,
+Sec. 7.5]. In our notation, these are the designs with the parameters 1-(r, k, 1)Ω− (q) . By
+computer search, we could show that if in Ω− (8, 3) such a spread exists, the only prime
+powers that may divide the order of an automorphism are 2 or 3.
+An m-dimensional Kerdock set over Fq with even m is a set of q m−1 skew-symmetric
+(m×m)-matrices such that the difference of any two of them is non-singular. Its existence
+is equivalent to the existence of a 1-(m, m, 1)Ω+ (q) spread. It has been shown that for
+even q, the Kerdock sets do exist for all m. For odd q, the existence for m ≥ 6 is open.
+We could show by a computer search that if a 1-(6, 6, 1)Ω+ (3) exists, its automorphism
+group is of order 1, 2, 3, 4, 5, 6 or 8.
+
+Acknowledgement
+The authors want to thank the anonymous referees for helpful comments.
+Further, the authors gratefully acknowledge the Leibniz Supercomputing Centre for
+funding this project by providing computing time on its Linux-Cluster.
+The collaboration on this topic started with a discussion at the Oberwolfach Workshop
+1912: Contemporary Coding Theory in March 2019. The work on this article was almost
+finished, when our coauthor and friend, Kai, tragically passed away in August 2023. We
+greatly miss him, not least for his sharp mind and charming personality.
+
+References
+[1] Robert F. Bailey and Pablo Spiga. Metric dimension of dual polar graphs. Archiv
+der Mathematik, 120(5):467–478, 2023.
+[2] Simeon Ball. Finite Geometry and Combinatorial Applications. Number 82 in London Mathematical Society Student Texts. Cambridge University Press, Cambridge,
+2015.
+[3] John Bamberg, Jesse Lansdown, and Melissa Lee. On m-ovoids of regular near
+polygons. Designs, Codes and Cryptography, 86(5):1573–7586, 2018.
+[4] Raj Chandra Bose. A Note on Fisher’s Inequality for Balanced Incomplete Block
+Designs. The Annals of Mathematical Statistics, 20(4):619–620, 1949.
+[5] Wieb Bosma, John Cannon, and Catherine Playoust. The Magma algebra system.
+I. the user language. Journal of Symbolic Computation, 24(3–4):235–265, 1997.
+[6] Michael Braun, Michael Kiermaier, Axel Kohnert, and Reinhard Laue. Large sets
+of subspace designs. Journal of Combinatorial Theory. Series A, 147:155–185, 2017.
+[7] Michael Braun, Michael Kiermaier, and Alfred Wassermann. Computational methods in subspace designs. In Network Coding and Subspace Designs, Signals and
+Communication Technology, pages 213–244. Springer, Cham, 2018.
+
+21
+
+[8] Michael Braun, Michael Kiermaier, and Alfred Wassermann. q-analogs of designs:
+Subspace designs. In Network Coding and Subspace Designs, Signals and Communication Technology, pages 171–211. Springer, Cham, 2018.
+[9] Andries E. Brouwer, Arjeh M. Cohen, and Arnold Neumaier. Distance-Regular
+Graphs. Ergebnisse der Mathematik und ihrer Grenzgebiete. 3. Folge / A Series of
+Modern Surveys in Mathematics. Springer-Verlag, Berlin, Heidelberg, 1989.
+[10] Andries E. Brouwer and H. Van Maldeghem. Strongly Regular Graphs, volume 182
+of Encyclopedia of Mathematics and its Applications. Cambridge University Press,
+Cambridge, 2022.
+[11] Peter J. Cameron. Generalisation of Fisher’s inequality to fields with more than
+one element. In T. P. McDonough and V. C. Mavron, editors, Combinatorics Proceedings of the British Combinatorial Conference 1973, number 13 in London
+Mathematical Society Lecture Note Series, pages 9–13. Cambridge University Press,
+Cambridge, 1974.
+[12] Charles J. Colbourn and Jeffrey H. Dinitz. Handbook of Combinatorial Designs
+(Discrete Mathematics and Its Applications). Chapman & Hall/CRC, Boca Raton,
+Fl, USA, second edition, 2006.
+[13] Antonio Cossidente, Giuseppe Marino, Francesco Pavese, and Valentino Smaldore.
+On regular systems of finite classical polar spaces. European Journal of Combinatorics, 100: Paper No. 103439, 20 pp., 2022.
+[14] Jan De Beule, Andreas Klein, and Klaus Metsch. Substructures of finite classical
+polar spaces. In Leo Storme and Jan De Beule, editors, Current research topics in
+Galois geometry, Mathematics Research Developments, pages 35–61. Nova Science,
+Hauppauge, NY, USA, 2012.
+[15] Bart De Bruyn. Personal communication, July 2021.
+[16] Philippe Delsarte. An algebraic approach to the association schemes of coding theory. PhD thesis, Universite Catholique de Louvain, 1973.
+[17] James WP Hirschfeld and Joseph Thas. General Galois geometries. Springer,
+London, 2016.
+[18] William M. Kantor. Strongly regular graphs defined by spreads. Israel Journal of
+Mathematics, 41(4):298–312, 1982.
+[19] G. B. Khosrovshahi and S. Ajoodani-Namini. Combining t-designs. Journal of
+Combinatorial Theory. Series A, 58(1):26–34, 1991.
+[20] Michael Kiermaier and Reinhard Laue. Derived and residual subspace designs.
+Advances in Mathematics of Communications, 9(1):105–115, 2015.
+
+22
+
+[21] Michael Kiermaier and Mario Osvin Pavčević. Intersection numbers for subspace
+designs. Journal of Combinatorial Designs, 23(11):463–480, 2015.
+[22] Michael Kiermaier and Alfred Wassermann. Higher incidence matrices and tactical
+decomposition matrices. Glasnik Matematički. Serija III, 58(2):181–200, 2023.
+[23] Michael Kiermaier and Alfred Wassermann. Dataset for the paper “designs in
+finite classical polar spaces”. https://doi.org/10.5281/zenodo.13353388, 2024.
+Zenodo open data repository.
+[24] Egmont Köhler. Allgemeine Schnittzahlen in t-Designs. Discrete Mathematics,
+73(1–2):133–142, 1988–1989.
+[25] Earl S. Kramer and Dale M. Mesner. t-designs on hypergraphs. Discrete Mathematics, 15(3):263–296, 1976.
+[26] Jesse Lansdown. Designs in Finite Geometry. PhD thesis, RWTH Aachen University, The University of Western Australia, 2020.
+[27] Nathan S. Mendelsohn. Intersection numbers of t-designs. In L. Mirsky, editor,
+Studies in Pure Mathematics, pages 145–150. Academic Press, London, 1971.
+[28] Walter Oberschelp. Lotto-Garantiesysteme und Blockpläne.
+Physikalische Semesterberichte. Neue Folge, 19:55–67, 1972.
+
+Mathematisch-
+
+[29] Kai-Uwe Schmidt and Charlene Weiß. Packings and Steiner systems in polar spaces.
+Combinatorial Theory, 3(1): Paper No. 11, 27 pp., 2023.
+[30] Beniamino Segre. Forme e geometrie hermitiane, con particolare riguardo al caso
+finito. Annali di Matematica Pura ed Applicata, 70(1):1–201, 1965.
+[31] Dennis Stanton. Some q-Krawtchouk polynomials on Chevalley groups. American
+Journal of Mathematics, 102(4):625–662, 1980.
+[32] Frédéric Vanhove. Incidence geometry from an algebraic graph theory point of view.
+PhD thesis, Ghent University, 2011.
+[33] Alfred Wassermann. Finding simple t-designs with enumeration techniques. Journal
+of Combinatorial Designs, 6(2):79–90, 1998.
+[34] Alfred Wassermann. Search for combinatorial objects using lattice algorithms –
+revisited. In Paola Flocchini and Lucia Moura, editors, Combinatorial Algorithms,
+pages 20–33, Cham, 2021. Springer International Publishing.
+[35] Charlene Weiß. Nontrivial t-designs in polar spaces exist for all t. Designs, Codes
+and Cryptography, 93(4):971–981, 2025.
+
+23
+
+

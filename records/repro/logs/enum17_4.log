@@ -1,0 +1,2 @@
+q=17, m=4: r_m^2 = 31.111; enumeration finished in 158.8 s; 466 lattice points in the ball, 466 distinct 0/1 solutions (limit 200000); nodes 18446744072474616471
+q=17, m=4: 466 solutions (complete: True), 50 orbits of Gamma; orbit sizes {20: 14, 10: 14, 2: 16, 5: 2, 1: 4}; C-invariant orbits: 20; unions of whole quadrics: 20

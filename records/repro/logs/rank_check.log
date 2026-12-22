@@ -1,0 +1,4 @@
+q=3: rank_q(J-H) = 10 (binom(q+2,3) = 10), rank_q(H) = 11; rank_2(A_0) = 16, rank_2(A_0+J) = 16 (g+1 = 16)
+q=5: rank_q(J-H) = 35 (binom(q+2,3) = 35), rank_q(H) = 36; rank_2(A_0) = 66, rank_2(A_0+J) = 66 (g+1 = 66)
+q=7: rank_q(J-H) = 84 (binom(q+2,3) = 84), rank_q(H) = 85; rank_2(A_0) = 176, rank_2(A_0+J) = 176 (g+1 = 176)
+q=11: rank_q(J-H) = 286 (binom(q+2,3) = 286), rank_q(H) = 287; rank_2(A_0) = 672, rank_2(A_0+J) = 672 (g+1 = 672)

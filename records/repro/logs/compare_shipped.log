@@ -1,0 +1,7 @@
+files compared: 204 identical bytes: 196 json identical except timing/nodes: 3
+json timing-field-only differences: ['enum_q13_m3.json', 'enum_q13_m4.json', 'enum_q13_m5.json']
+substantive differences: ['detL.json', 'detL3.json', 'local_snf.json']
+missing in one: ['__pycache__', 'verify']
+detL.json common q keys: ['13', '17'] all values equal (ignoring seconds): True
+detL3.json common q keys: ['13', '17', '37', '53', '73', '97'] all values equal (ignoring seconds): True
+local_snf.json common q keys: ['3', '5', '7', '9', '11', '13', '17'] all values equal (ignoring seconds): True

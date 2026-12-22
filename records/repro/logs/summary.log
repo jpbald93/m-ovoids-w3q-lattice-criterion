@@ -1,0 +1,40 @@
+=== checks: python3 checks.py start 16:41:31
+checks exit=0 end 16:41:33
+=== enum13_3: python3 lat5.py enum 13 3 start 16:41:33
+enum13_3 exit=0 end 16:41:36
+=== enum13_4: python3 lat5.py enum 13 4 start 16:41:36
+enum13_4 exit=0 end 16:42:10
+=== post13_4: python3 post.py 13 4 start 16:42:10
+post13_4 exit=0 end 16:42:10
+=== enum13_5: python3 lat5.py enum 13 5 start 16:42:10
+enum13_5 exit=0 end 16:45:47
+=== post13_5: python3 post.py 13 5 start 16:45:47
+post13_5 exit=0 end 16:45:47
+=== export13_5: python3 export.py 13 5 start 16:45:47
+export13_5 exit=0 end 16:45:47
+=== verify_reps done 16:45:47
+=== invariants13_5: python3 invariants.py 13 5 start 16:45:47
+invariants13_5 exit=0 end 16:45:49
+=== detL: python3 detL.py 13 17 start 16:45:49
+detL exit=0 end 16:45:50
+=== detL3: python3 detL3.py 13 17 37 53 73 97 start 16:45:50
+detL3 exit=0 end 16:45:56
+=== local_snf: python3 local_snf.py 3^1 5^1 7^1 3^2 11^1 13^1 start 16:45:56
+local_snf exit=0 end 16:47:25
+=== full_det: python3 full_det.py 3^1 5^1 7^1 start 16:47:25
+full_det exit=0 end 16:47:48
+=== stickelberger: python3 stickelberger_check.py start 16:47:48
+stickelberger exit=0 end 16:47:48
+=== snf_proof_check: python3 snf_proof_check.py 3 5 7 start 16:47:48
+snf_proof_check exit=0 end 16:48:21
+=== rank_check: python3 rank_check.py 3 5 7 11 start 16:48:21
+rank_check exit=0 end 16:48:28
+=== rank_check_model: python3 rank_check_model.py 13 17 start 16:48:28
+rank_check_model exit=0 end 16:48:28
+=== latmodel_j5: python3 latmodel.py cyc_q13_j5.txt 2 start 16:48:28
+latmodel_j5 exit=0 end 16:48:29
+=== count13: python3 lat5.py count 13 start 16:48:29
+count13 exit=0 end 16:48:29
+=== count17: python3 lat5.py count 17 start 16:48:29
+count17 exit=0 end 16:48:29
+ALL DONE 16:48:29
